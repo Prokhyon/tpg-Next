@@ -246,3 +246,77 @@ extension TrafficSituation {
         return text
     }
 }
+
+/// La perturbation la plus importante d'un trajet suivi (régulier ou enregistré), en une ligne
+/// qui ouvre sa fiche, avec « n autres » s'il y en a plus. Sous la carte, avec les actions :
+/// un bouton dans celui qui ouvre l'itinéraire ne répondrait pas toujours.
+struct TripSituationsButton: View {
+    let situations: [TrafficSituation]
+    @State private var showsSheet = false
+
+    var body: some View {
+        if let first = situations.first {
+            Button { showsSheet = true } label: {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: first.summary.text() ?? String(localized: "Perturbation"))
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                        if situations.count > 1 {
+                            Text("\(situations.count - 1) autres perturbations")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } icon: {
+                    Image(systemName: first.symbol)
+                }
+                .font(.footnote)
+                .foregroundStyle(first.tint)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Affiche le détail")
+            .sheet(isPresented: $showsSheet) {
+                if situations.count == 1 {
+                    SituationSheet(situation: first)
+                } else {
+                    SituationsListSheet(situations: situations)
+                }
+            }
+        }
+    }
+}
+
+/// Toutes les perturbations d'un trajet, chacune ouvrant sa fiche.
+struct SituationsListSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let situations: [TrafficSituation]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                SituationsCard(situations: situations, title: nil, limit: situations.count)
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+            }
+            .readableScrollContent()
+            .navigationTitle("Perturbations")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("OK") { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+extension RegularTripsModel.LiveState {
+    /// Les perturbations du trajet tel qu'OJP vient de le donner. Rien sans réponse du jour :
+    /// l'itinéraire prévu garde les numéros de son enregistrement, qui ne disent plus rien.
+    var situations: [TrafficSituation] {
+        guard case .found(let match, _) = self else { return [] }
+        return OJPSituations.shared.situations(for: match.trip.legs.map(\.situationIDs))
+    }
+}

@@ -671,9 +671,15 @@ struct ContentView: View {
             case "seed":
                 // tpgnext://seed?names=Travail,Sport : favoris, lieux et trajets réguliers de
                 // démonstration (captures), nommés dans la langue de la capture.
-                let names = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value?
-                    .split(separator: ",").map(String.init) ?? []
-                Task { @MainActor in await seedCaptureData(names: names) }
+                // `plans=96011:10,1120:…` : à la place, un trajet régulier par paire d'arrêts
+                // (numéros de sloid), dans 30 min (perturbations d'un trajet, par exemple).
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                let names = items.first { $0.name == "names" }?.value?.split(separator: ",").map(String.init) ?? []
+                let pairs = items.first { $0.name == "plans" }?.value?.split(separator: ",").compactMap { pair -> (String, String)? in
+                    let parts = pair.split(separator: ":").map(String.init)
+                    return parts.count == 2 ? (parts[0], parts[1]) : nil
+                }
+                Task { @MainActor in await seedCaptureData(names: names, pairs: pairs) }
             case "guide":
                 // tpgnext://guide, ou tpgnext://guide?topic=stop pour une rubrique.
                 let topic = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
@@ -700,7 +706,7 @@ struct ContentView: View {
     /// réguliers et deux itinéraires enregistrés répartis sur la journée, cherchés à OJP (ou relus
     /// en mode capture).
     /// Chaque trajet évite les lignes des précédents, pour varier les couleurs.
-    private func seedCaptureData(names: [String]) async {
+    private func seedCaptureData(names: [String], pairs: [(String, String)]? = nil) async {
         for _ in 0..<40 where !stopStore.isLoaded { try? await Task.sleep(for: .milliseconds(250)) }
         let sloids = ["87057", "87387", "87061", "87907"]
         favoritesViewModel.replaceAll(with: sloids.compactMap { stopStore.findStop(id: "ch:1:sloid:\($0)") })
@@ -716,7 +722,11 @@ struct ContentView: View {
         savedTripsModel.savedTrips.forEach { savedTripsModel.removeTrip($0) }
         // (nom, départ, arrivée, dans combien de minutes) ; sans nom : itinéraire enregistré.
         // Répartis sur la journée : le matin, midi, l'après-midi et le soir.
-        let plans: [(name: String?, from: String, to: String, inMinutes: Double)] = [
+        let plans: [(name: String?, from: String, to: String, inMinutes: Double)] = pairs.map { pairs in
+            pairs.enumerated().map { index, pair in
+                (index < names.count ? names[index] : "Essai \(index + 1)", pair.0, pair.1, 30)
+            }
+        } ?? [
             (names.first ?? "Travail", "87437", "92775", 25),
             (nil, "87061", "87918", 165),
             (nil, "92883", "93141", 345),
