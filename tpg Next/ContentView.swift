@@ -406,6 +406,8 @@ struct ContentView: View {
         #if DEBUG
         .sheet(item: $debugSheet) { sheet in
             switch sheet {
+            case .situation:
+                DebugSituationSheet()
             case .reminder:
                 ReminderSheet(event: PreviewData.departure(inMinutes: 12), stopID: PreviewData.rive.sloid)
             case .newRegular:
@@ -751,7 +753,30 @@ struct ContentView: View {
 #if DEBUG
 private enum DebugSheet: String, Identifiable {
     case reminder, newRegular, editRegular, avoidLine, operators, flex, reminders, api, track, live, liveRiding, liveApproach, liveMap, activity
+    case situation
     var id: String { rawValue }
+}
+
+/// `tpgnext://sheet?name=situation`, après un arrêt touché (`tpgnext://stop?…`) : la fiche de la
+/// première perturbation reçue, dès que les départs l'ont apportée.
+private struct DebugSituationSheet: View {
+    @State private var situation: TrafficSituation?
+
+    var body: some View {
+        Group {
+            if let situation {
+                SituationSheet(situation: situation)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            for _ in 0..<40 where situation == nil {
+                situation = OJPSituations.shared.known().first
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
+    }
 }
 #endif
 

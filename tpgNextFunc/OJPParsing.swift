@@ -195,6 +195,8 @@ final class StopEventParser: OJPParser {
             event.journeyRef = value
         case "OperatingDayRef":
             event.operatingDayRef = value
+        case "SituationNumber" where parent == "SituationFullRef":
+            event.situationIDs = (event.situationIDs ?? []) + [value]
         case "Code" where parent == "Attribute":
             // Un incident (`…_IncidentTrip…`, libellé « Ausfall ») ne supprime pas forcément ce
             // départ : la course peut ne sauter qu'une partie de ses arrêts. Seul `NotServicedStop`
@@ -365,6 +367,9 @@ final class TripEventParser: OJPParser {
             leg?.attributeCodes = codes + [value]
         case "BusSubmode" where isInside("Service"):
             leg?.busSubmode = value
+        case "SituationNumber" where parent == "SituationFullRef" && isInside("Service"):
+            let ids = leg?.situationIDs ?? []
+            leg?.situationIDs = ids + [value]
         default: break
         }
     }

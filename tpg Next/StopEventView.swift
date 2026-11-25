@@ -81,6 +81,9 @@ private struct RouteChangedIcon: View {
                 .font(.caption)
                 .foregroundStyle(.orange)
                 .accessibilityLabel("Horaire exceptionnel")
+        } else {
+            // Une perturbation annoncée ou un incident publiés pour la course (SIRI-SX via OJP).
+            SituationMark(ids: event.situationIDs)
         }
     }
 }

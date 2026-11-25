@@ -46,6 +46,10 @@ struct TripElementView: View {
                             .foregroundStyle(.orange)
                             .padding(.leading, 4)
                             .accessibilityLabel("Parcours modifié")
+                    } else {
+                        SituationMark(ids: event.legs.flatMap { $0.situationIDs ?? [] })
+                            .font(.body)
+                            .padding(.leading, 4)
                     }
                 }
                 .lineLimit(1)

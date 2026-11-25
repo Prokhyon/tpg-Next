@@ -139,6 +139,12 @@ struct StopView: View {
                                     if stopEvents.isEmpty {
                                         LoadingPlaceholder(kind: .departure, count: 6)
                                     }
+                                    // Les perturbations des courses listées : rien pour les tpg,
+                                    // absents de SIRI-SX.
+                                    SituationsCard(situations: OJPSituations.shared.situations(for: stopEvents.map(\.situationIDs)),
+                                                   limit: 2)
+                                        .padding(.horizontal, 15)
+                                        .padding(.bottom, 8)
                                     if viewLineSorted {
                                         ForEach(filteredStopEvents.keys.sorted(by: lineGroupPrecedes), id: \.self) { key in
                                             SortedStopEventsView(key: key, filteredStopEvents: filteredStopEvents, groupedStopEvents: groupedStopEvents, showTime: $showTime, previousLineRef: .constant(previousLineRef), selectedJourneyRef: selectedJourneyRef, stopName: stopName, stopSloid: stopSloid,

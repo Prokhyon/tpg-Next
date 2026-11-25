@@ -103,7 +103,9 @@ public func transportIcon(with transportType: String) -> Image {
         return Image(systemName: "tram.fill")
     } else if ["Regio", "InterRegio", "RegioExpress", "InterCity", "Train Express Regional", "Train à grande vit."].contains(type) {
         return Image(systemName: "lightrail.fill")
-    } else if type == "Schiff" {
+    } else if ["Schiff", "Bateau", "Ship", "Boat", "Battello"].contains(type) {
+        // Les départs disent « Schiff » en toutes langues ; les itinéraires suivent la langue
+        // demandée (`OJPLanguage`).
         return Image(systemName: "ferry.fill")
     } else if type == "walk" {
         return Image(systemName: "figure.walk")

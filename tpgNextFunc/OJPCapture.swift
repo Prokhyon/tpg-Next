@@ -34,7 +34,8 @@ enum OJPCapture {
 
     /// La requête sans ce qui change d'une capture à l'autre.
     static func key(for body: String) -> String {
-        var text = body
+        // La langue non plus : les captures enregistrées avant qu'elle soit envoyée restent valables.
+        var text = body.replacing(try! Regex("<siri:ServiceRequestContext>.*?</siri:ServiceRequestContext>"), with: "")
         for tag in ["siri:RequestTimestamp", "DepArrTime", "OperatingDayRef"] {
             text = text.replacing(try! Regex("<\(tag)>[^<]*</\(tag)>"), with: "<\(tag)/>")
         }
