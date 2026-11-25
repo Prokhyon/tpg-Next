@@ -33,7 +33,8 @@ enum UpcomingTripsPublisher {
             }
             let badge = RegularTripStatusBadge.badge(for: regular.state(of: occurrence), isSavedTrip: false)
             if let upcoming = UpcomingTrip(trip: trip, id: occurrence.id, title: recipe.displayName, isRegular: true,
-                                           alert: alert, badge: badge, url: URL(string: "tpgnext://regulartrips")) {
+                                           alert: alert, disruption: disruption(regular.state(of: occurrence), now: now),
+                                           badge: badge, url: URL(string: "tpgnext://regulartrips")) {
                 trips.append(upcoming)
             }
         }
@@ -49,10 +50,16 @@ enum UpcomingTripsPublisher {
             default: break
             }
             let badge = RegularTripStatusBadge.badge(for: saved?.state(of: savedTrip), isSavedTrip: true)
+            // Plus proposé : celles de l'itinéraire qui le remplacerait ne le concernent pas.
+            var disruption: UpcomingTrip.Disruption?
+            if case .found(let match, _) = saved?.state(of: savedTrip), match.kind != .alternative {
+                disruption = Self.disruption(saved?.state(of: savedTrip), now: now)
+            }
             // Comme sur l'accueil : le titre dit le genre, la ligne du dessous le parcours.
             if let upcoming = UpcomingTrip(trip: trip, id: "saved-" + savedTrip.id,
                                            title: String(localized: "Itinéraire enregistré"), isRegular: false,
-                                           alert: alert, badge: badge, url: URL(string: "tpgnext://savedtrips")) {
+                                           alert: alert, disruption: disruption, badge: badge,
+                                           url: URL(string: "tpgnext://savedtrips")) {
                 trips.append(upcoming)
             }
         }
@@ -68,5 +75,15 @@ enum UpcomingTripsPublisher {
         if let data = try? JSONEncoder().encode(Array(upcoming)) {
             WatchContext.update(WatchContext.upcomingTripsKey, with: data)
         }
+    }
+
+    /// La perturbation la plus importante du trajet du jour, comme sur sa carte dans l'app.
+    private static func disruption(_ state: RegularTripsModel.LiveState?, now: Date) -> UpcomingTrip.Disruption? {
+        let situations = state?.situations ?? []
+        guard let first = situations.first else { return nil }
+        return UpcomingTrip.Disruption(summary: first.summary.text() ?? String(localized: "Perturbation"),
+                                       isIncident: first.isIncident,
+                                       isWarning: first.isIncident || first.isActive(at: now) || first.severity == .severe,
+                                       count: situations.count)
     }
 }

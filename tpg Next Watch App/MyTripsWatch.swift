@@ -103,6 +103,11 @@ struct UpcomingTripRow: View {
                 Text(alert)
                     .font(.caption2)
                     .foregroundStyle(.orange)
+            } else if let disruption = trip.disruption {
+                Label(disruption.summary, systemImage: disruption.symbol)
+                    .font(.caption2)
+                    .foregroundStyle(disruption.color)
+                    .lineLimit(2)
             }
         }
         .padding(.vertical, 2)
