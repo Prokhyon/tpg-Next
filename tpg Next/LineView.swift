@@ -116,9 +116,9 @@ struct LineView: View {
                                     ForEach(journeyRows(lineEvents)) { row in
                                         switch row {
                                         case .stop(let event):
-                                            stopRow(event, range: range, scroll: scroll)
+                                            stopRow(event, range: range)
                                         case .skipped(let stops):
-                                            skippedBlock(stops, range: range, scroll: scroll)
+                                            skippedBlock(stops, range: range)
                                         }
                                     }
                                 }
@@ -128,6 +128,20 @@ struct LineView: View {
                             .readableScrollContent()
                             .refreshable {
                                 getLineEvents(for: stopEvent)
+                            }
+                            // Une fois la course arrivée, un seul défilement vers l'arrêt d'où elle a
+                            // été ouverte (la montée, dans un trajet). Lancé par chaque rangée à son
+                            // apparition, il partait une dizaine de fois de suite.
+                            .onChange(of: lineEvents.isEmpty, initial: true) { _, isEmpty in
+                                guard !isEmpty, !scrollDone,
+                                      let target = tripRange?.board ?? currentStop.map({ $0.sloid + stopEvent.timetabledTime }) else { return }
+                                scrollDone = true
+                                // Après la mise en place des rangées, sinon la liste est encore vide.
+                                DispatchQueue.main.async {
+                                    withAnimation(.easeInOut(duration: 0.4)) {
+                                        scroll.scrollTo(target, anchor: UnitPoint(x: 0.0, y: 0.05))
+                                    }
+                                }
                             }
                             // Sur iPhone : le départ ne passe pas à l'arrêt d'où la course a été
                             // ouverte. Sur grand écran, la moitié droite le dit déjà.
@@ -252,7 +266,7 @@ struct LineView: View {
     /// Un arrêt de la course, avec son trait de ligne. Dans un trajet, la montée et la descente
     /// sont mises en avant ; les arrêts d'avant la montée s'effacent, ceux d'après la descente
     /// gardent leur texte, sur un trait en points.
-    private func stopRow(_ event: LineEvent, range: TripRange?, scroll: ScrollViewProxy) -> some View {
+    private func stopRow(_ event: LineEvent, range: TripRange?) -> some View {
         let skipped = event.isCancelled == true
         let role: LocalizedStringKey? = event.id == range?.board ? "Montée" : event.id == range?.alight ? "Descente" : nil
         let isCurrent = range.map { event.id == $0.board || event.id == $0.alight } ?? (event.sloid == currentStop?.sloid)
@@ -262,18 +276,6 @@ struct LineView: View {
             LineEventElementView(currentLine: currentLine, operatorName: operatorName, transportType: stopEvent.transportType, currentStop: isCurrent, selected: event.id == selectedStop?.id, eventName: event.stopPointName, estimatedTime: event.estimatedTime, timetabledTime: event.timetabledTime, plannedQuay: event.plannedQuay, showTime: $showTime, skipped: skipped, role: role, dimmed: before)
         }
         .foregroundStyle(.primary)
-        .onAppear {
-            if !scrollDone {
-                DispatchQueue.main.async {
-                    withAnimation(.easeInOut(duration: 0.4)) {
-                        if let target = range?.board ?? currentStop.map({ $0.sloid + stopEvent.timetabledTime }) {
-                            scroll.scrollTo(target, anchor: UnitPoint(x: 0.0, y: 0.05))
-                            scrollDone = true
-                        }
-                    }
-                }
-            }
-        }
         .contentShape(.contextMenuPreview, Capsule())
         .padding(.horizontal, 15)
         .padding(.vertical, 5)
@@ -306,7 +308,7 @@ struct LineView: View {
 
     /// Plusieurs arrêts sautés d'affilée, repliés en un bloc. Déplié d'office s'il contient
     /// l'arrêt d'où la course a été ouverte : c'est lui que l'utilisateur cherche.
-    @ViewBuilder private func skippedBlock(_ stops: [LineEvent], range: TripRange?, scroll: ScrollViewProxy) -> some View {
+    @ViewBuilder private func skippedBlock(_ stops: [LineEvent], range: TripRange?) -> some View {
         let id = JourneyRow.skipped(stops).id
         let containsCurrent = stops.contains { $0.sloid == currentStop?.sloid }
         let expanded = expandedSkippedBlocks.contains(id) != containsCurrent
@@ -326,7 +328,7 @@ struct LineView: View {
             LineBackground(event: stops[0], lineColor: lineColor, skipped: true)
         )
         if expanded {
-            ForEach(stops) { stopRow($0, range: range, scroll: scroll) }
+            ForEach(stops) { stopRow($0, range: range) }
         }
     }
 
