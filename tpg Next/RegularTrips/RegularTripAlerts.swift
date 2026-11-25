@@ -20,6 +20,7 @@ import tpgNextFunc
 enum RegularTripAlerts {
     static let reminderPrefix = "regular_reminder_"
     private static let alertPrefix = "regular_alert_"
+    private static let situationPrefix = "regular_situation_"
     /// Clé du `userInfo` : le toucher ouvre la liste des trajets réguliers.
     static let occurrenceKey = "regularTripOccurrence"
     /// Au-delà, iOS ignore les notifications en attente (64 pour toute l'app, rappels de départ compris).
@@ -32,6 +33,8 @@ enum RegularTripAlerts {
     private static let alertWindow: TimeInterval = 90 * 60
     /// Ce qui a déjà été signalé, par trajet du jour : on ne répète pas la même alerte.
     private static let notifiedStore = CodableStore<[String: String]>(key: "regularTripAlerts")
+    /// Les perturbations déjà signalées (numéros SIRI), par trajet du jour.
+    private static let notifiedSituationsStore = CodableStore<[String: [String]]>(key: "regularTripSituationAlerts")
 
     // MARK: Cet appareil
 
@@ -140,6 +143,45 @@ enum RegularTripAlerts {
         UNUserNotificationCenter.current().add(request) { error in
             if let error {
                 Log.notifications.error("Alerte de trajet régulier non envoyée : \(error.localizedDescription)")
+            }
+        }
+    }
+
+    /// Prévient d'une perturbation sur le trajet du jour, une seule fois chacune : celles en
+    /// cours à l'heure du départ, pas des travaux annoncés pour plus tard.
+    static func notifySituations(of trip: RegularTrip, occurrence: RegularTripOccurrence, match: RegularTripMatch, now: Date = Date()) {
+        guard trip.alertsEnabled, isEnabledOnThisDevice else { return }
+        let untilDeparture = occurrence.plannedDeparture.timeIntervalSince(now)
+        guard untilDeparture < alertWindow, untilDeparture > -10 * 60 else { return }
+
+        let situations = OJPSituations.shared.situations(for: match.trip.legs.map(\.situationIDs), at: now)
+            .filter { $0.isActive(at: occurrence.plannedDeparture) }
+        var notified = notifiedSituationsStore.load() ?? [:]
+        let already = Set(notified[occurrence.id] ?? [])
+        let new = situations.filter { !already.contains($0.id) }
+        guard let first = new.first else { return }
+        notified[occurrence.id] = Array(already.union(new.map(\.id)))
+        // Oublier les jours passés.
+        let today = Calendar.swissTransit.dayKey(for: now)
+        notifiedSituationsStore.save(notified.filter { String($0.key.suffix(10)) >= today })
+
+        let content = UNMutableNotificationContent()
+        content.title = title(of: trip)
+        content.subtitle = String(localized: "Perturbation sur votre trajet")
+        var body = first.summary.text() ?? String(localized: "Perturbation")
+        if new.count > 1 {
+            body += "\n" + String(localized: "\(new.count - 1) autres perturbations")
+        }
+        content.body = body
+        content.sound = UNNotificationSound(named: UNNotificationSoundName("tpgNextNotificationSound.caf"))
+        content.userInfo = [occurrenceKey: occurrence.id]
+        NotificationExpiry.mark(content, after: leavingTime(occurrence: occurrence, match: match).addingTimeInterval(300))
+        content.threadIdentifier = trip.id.uuidString
+        // Même identifiant : une nouvelle perturbation remplace la précédente dans le centre de notifications.
+        let request = UNNotificationRequest(identifier: situationPrefix + occurrence.id, content: content, trigger: nil)
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error {
+                Log.notifications.error("Alerte de perturbation non envoyée : \(error.localizedDescription)")
             }
         }
     }
