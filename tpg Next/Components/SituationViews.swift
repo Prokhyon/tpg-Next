@@ -320,3 +320,132 @@ extension RegularTripsModel.LiveState {
         return OJPSituations.shared.situations(for: match.trip.legs.map(\.situationIDs))
     }
 }
+
+extension TrafficSituation {
+    /// Ne vise qu'un arrêt (accès à une gare, quai fermé), sans ligne ni course : sa place est
+    /// sur la page de l'arrêt et sur sa rangée dans une course, pas en tête de la ligne. Deux
+    /// arrêts ou plus, c'est un tronçon (« restreint entre Bern et Olten ») : SIRI ne le décrit
+    /// que par ses extrémités, mais il touche les lignes qui y passent.
+    var concernsStopsOnly: Bool { stops.count == 1 && lines.isEmpty && journeyCount == 0 }
+
+    /// Vise cet arrêt.
+    func concerns(stop sloid: String) -> Bool {
+        let wanted = sloidHarmonizer(code: sloid)
+        return stops.contains { $0.sloid == wanted }
+    }
+
+    /// Mérite une bannière : grave, ou un incident en cours. Le reste (travaux annoncés,
+    /// information) tient dans un bouton qui s'étend.
+    func isProminent(at date: Date) -> Bool {
+        severity == .severe || (isIncident && isActive(at: date))
+    }
+}
+
+/// Les perturbations d'une course, en tête de sa page : une bannière pour un incident en cours
+/// ou une perturbation grave, sinon un petit bouton qui s'étend sur place. Rien sans perturbation.
+struct LineSituationsBanner: View {
+    @Environment(\.displayTime) private var now
+    let situations: [TrafficSituation]
+    @State private var expanded = false
+    @State private var selected: TrafficSituation?
+    @State private var showsAll = false
+
+    var body: some View {
+        if let first = situations.first {
+            Group {
+                if first.isProminent(at: now) {
+                    banner(first)
+                } else {
+                    compact(first)
+                }
+            }
+            .sheet(item: $selected) { SituationSheet(situation: $0) }
+            .sheet(isPresented: $showsAll) { SituationsListSheet(situations: situations) }
+        }
+    }
+
+    /// Un incident : le résumé sur deux lignes, sur un fond teinté. Le toucher ouvre la fiche
+    /// (la liste, s'il y en a plusieurs).
+    private func banner(_ first: TrafficSituation) -> some View {
+        Button {
+            if situations.count == 1 { selected = first } else { showsAll = true }
+        } label: {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: first.symbol)
+                    .font(.title3)
+                    .foregroundStyle(first.tint)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: first.summary.text() ?? String(localized: "Perturbation"))
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    if situations.count > 1 {
+                        Text("\(situations.count - 1) autres perturbations")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(.tertiary)
+                    .padding(.top, 4)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(first.tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Affiche le détail")
+    }
+
+    /// Travaux annoncés, information : une capsule « Perturbation annoncée » ; ouverte, les
+    /// résumés, chacun vers sa fiche.
+    private func compact(_ first: TrafficSituation) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                withAnimation(.snappy) { expanded.toggle() }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: first.symbol)
+                        .foregroundStyle(first.tint)
+                    if situations.count > 1 {
+                        Text("\(situations.count) perturbations")
+                    } else {
+                        Text(first.isIncident ? "Perturbation" : "Perturbation annoncée")
+                    }
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.bold())
+                        .rotationEffect(.degrees(expanded ? 180 : 0))
+                        .foregroundStyle(.secondary)
+                }
+                .font(.footnote.weight(.medium))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(.regularMaterial, in: Capsule())
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(expanded ? "Masquer le détail" : "Affiche le détail")
+
+            if expanded {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(situations.enumerated()), id: \.element.id) { index, situation in
+                        if index > 0 {
+                            CardDivider()
+                        }
+                        Button { selected = situation } label: {
+                            SituationRow(situation: situation, now: now)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+    }
+}

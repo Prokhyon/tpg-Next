@@ -183,12 +183,18 @@ struct LineView: View {
                     LegacyTopFade()
                     //Top card
                     VStack {
-                        HStack {
-                        FloatingLineTitle(destination: stopEvent.destination, currentLine: currentLine, operatorName: operatorName)
-                            .offset(x: -50)
-                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
-                            Spacer()
+                        // Les perturbations sous le titre : la liste commence sous les deux, et
+                        // elles restent en vue quand la page défile jusqu'à l'arrêt courant.
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                FloatingLineTitle(destination: stopEvent.destination, currentLine: currentLine, operatorName: operatorName)
+                                    .offset(x: -50)
+                                Spacer()
+                            }
+                            LineSituationsBanner(situations: lineSituations)
+                                .padding(.horizontal, 15)
                         }
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
                         Spacer()
                     }
                     
@@ -266,6 +272,22 @@ struct LineView: View {
     /// Un arrêt de la course, avec son trait de ligne. Dans un trajet, la montée et la descente
     /// sont mises en avant ; les arrêts d'avant la montée s'effacent, ceux d'après la descente
     /// gardent leur texte, sur un trait en points.
+    /// Les perturbations de la course : celles de son départ et celles que donne la course
+    /// elle-même (`Service/SituationFullRefs`).
+    private var courseSituations: [TrafficSituation] {
+        OJPSituations.shared.situations(for: (stopEvent.situationIDs ?? []) + (journey.service?.situationIDs ?? []), at: now)
+    }
+
+    /// En tête de la page : celles de la ligne ou de la course. Celles d'un arrêt précis sont
+    /// sur sa rangée.
+    private var lineSituations: [TrafficSituation] {
+        courseSituations.filter { !$0.concernsStopsOnly }
+    }
+
+    private func stopSituation(for event: LineEvent) -> TrafficSituation? {
+        courseSituations.first { $0.concernsStopsOnly && $0.concerns(stop: event.sloid) }
+    }
+
     private func stopRow(_ event: LineEvent, range: TripRange?) -> some View {
         let skipped = event.isCancelled == true
         let role: LocalizedStringKey? = event.id == range?.board ? "Montée" : event.id == range?.alight ? "Descente" : nil
@@ -273,7 +295,8 @@ struct LineView: View {
         let after = range?.after.contains(event.id) ?? false
         let before = range.map { !$0.inside.contains(event.id) && !after } ?? false
         return stopLink(event) {
-            LineEventElementView(currentLine: currentLine, operatorName: operatorName, transportType: stopEvent.transportType, currentStop: isCurrent, selected: event.id == selectedStop?.id, eventName: event.stopPointName, estimatedTime: event.estimatedTime, timetabledTime: event.timetabledTime, plannedQuay: event.plannedQuay, showTime: $showTime, skipped: skipped, role: role, dimmed: before)
+            LineEventElementView(currentLine: currentLine, operatorName: operatorName, transportType: stopEvent.transportType, currentStop: isCurrent, selected: event.id == selectedStop?.id, eventName: event.stopPointName, estimatedTime: event.estimatedTime, timetabledTime: event.timetabledTime, plannedQuay: event.plannedQuay, showTime: $showTime, skipped: skipped, role: role, dimmed: before,
+                                  situation: stopSituation(for: event))
         }
         .foregroundStyle(.primary)
         .contentShape(.contextMenuPreview, Capsule())
@@ -517,6 +540,8 @@ struct LineEventElementView: View {
     /// Hors du trajet (avant la montée) : le contenu s'efface comme un passage passé, pas le
     /// fond, sous lequel le trait de la ligne se verrait.
     var dimmed = false
+    /// Une perturbation qui vise cet arrêt (accès à la gare, quai fermé) : un repère à côté du nom.
+    var situation: TrafficSituation? = nil
     
     var body: some View {
 //        RoundedRectangle(cornerRadius: 20)
@@ -545,6 +570,12 @@ struct LineEventElementView: View {
                     } else {
                         SmallStopTitleView(stopName: eventName)
                             .strikethrough(skipped)
+                    }
+                    if let situation {
+                        Image(systemName: situation.isIncident ? "exclamationmark.triangle.fill" : "info.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(situation.tint)
+                            .accessibilityLabel(Text(verbatim: situation.summary.text() ?? String(localized: "Perturbation")))
                     }
                     Spacer()
                     if skipped {

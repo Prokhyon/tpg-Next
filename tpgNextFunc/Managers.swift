@@ -107,6 +107,8 @@ public final class LineManager {
                 let coordinates = track ? parseJourneyTrack(from: data) : nil
                 let result = parseJourneyEventsSync(from: data)
                 let service = parseJourneyServiceSync(from: data)
+                // Les textes des perturbations de la course, avant que la page ne les cherche.
+                OJPSituations.shared.record(from: data)
                 DispatchQueue.main.async {
                     guard request == self.latestRequest else { return }
                     self.lineEvents = result.events

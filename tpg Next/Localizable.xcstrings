@@ -48,6 +48,28 @@
         }
       }
     },
+    "%lld perturbations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Störungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld disruptions"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld disruptions"
+          }
+        }
+      }
+    },
     ", quai %@" : {
       "localizations" : {
         "de" : {
@@ -91,6 +113,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shows the details"
+          }
+        }
+      }
+    },
+    "Masquer le détail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide the details"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide the details"
           }
         }
       }

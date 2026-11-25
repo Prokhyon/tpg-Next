@@ -134,7 +134,6 @@ struct VehicleInfoPanel: View {
                     Text(journey.operatorName).foregroundStyle(.secondary)
                 }
                 chips
-                SituationsCard(situations: OJPSituations.shared.situations(for: stopEvent.situationIDs))
                 if stopEvent.cancelled, let currentStopSloid,
                    let alternative = nearestServedStop(skipping: currentStopSloid, in: journey.events, now: now) {
                     ServedAlternativeCard(alternative: alternative, transportType: stopEvent.transportType) {

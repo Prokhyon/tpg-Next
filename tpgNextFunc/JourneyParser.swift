@@ -181,6 +181,8 @@ public struct JourneyService: Hashable {
     public var modeName = ""
     public var trainNumber = ""
     public var attributeCodes: [String] = []
+    /// Les perturbations qui touchent la course (`SituationFullRefs`), à lire dans `OJPSituations`.
+    public var situationIDs: [String] = []
     public var hasLowFloor: Bool { attributeCodes.contains("A__NF") }
     /// Course touchée par un incident : une partie ou la totalité de ses arrêts est sautée.
     /// Les arrêts concernés portent `LineEvent.isCancelled`.
@@ -204,6 +206,7 @@ final class JourneyServiceParser: OJPParser {
         case "Text" where parent == "Name" && isInside("Mode"): service.modeName = value
         case "TrainNumber": service.trainNumber = value
         case "Code" where parent == "Attribute": service.attributeCodes.append(value)
+        case "SituationNumber" where parent == "SituationFullRef": service.situationIDs.append(value)
         default: break
         }
     }
