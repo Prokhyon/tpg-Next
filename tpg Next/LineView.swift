@@ -394,11 +394,31 @@ struct LineBackground: View {
         // secondes. Ailleurs, l'heure de l'app (15 s) suffit.
         if let start = previous ?? event.departureDate, let end = next ?? event.departureDate,
            now >= start.addingTimeInterval(-15), now <= end.addingTimeInterval(15) {
-            TimelineView(.periodic(from: .now, by: 2)) { context in
-                trait(at: AppClock.shifted(context.date))
-            }
+            // Pas de `TimelineView(.periodic)` ici : sur iPhone, au défilement, SwiftUI
+            // relançait en boucle des mises à jour à vide jusqu'à son échéance suivante, et
+            // l'app restait figée jusqu'à deux secondes (vu dans Instruments).
+            LiveTrait(interval: .seconds(2)) { trait(at: $0) }
         } else {
             trait(at: now)
+        }
+    }
+
+    /// Redessine `content` à l'heure de l'app toutes les `interval`, tant que la rangée est
+    /// affichée : un simple état avancé par une tâche, arrêtée quand la rangée disparaît.
+    private struct LiveTrait<Content: View>: View {
+        let interval: Duration
+        @ViewBuilder var content: (Date) -> Content
+        @State private var date = AppClock.now()
+
+        var body: some View {
+            content(date)
+                .task {
+                    date = AppClock.now()
+                    while !Task.isCancelled {
+                        try? await Task.sleep(for: interval)
+                        date = AppClock.now()
+                    }
+                }
         }
     }
 
