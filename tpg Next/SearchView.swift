@@ -34,6 +34,8 @@ struct SearchView: View {
     @State private var userLocation: CLLocation?
     /// La fiche d'un lieu ou d'un arrêt, avec « Y aller ».
     @State private var place: PlaceSheetItem?
+    /// La page d'info trafic d'un transporteur, dans Safari.
+    @State private var trafficPage: OperatorTrafficPage?
     private var recentTrips = RecentTrips.shared
 
     private var query: String { navigationModel.searchQuery }
@@ -70,6 +72,7 @@ struct SearchView: View {
         .sheet(item: $place) { place in
             PlaceSheet(place: place)
         }
+        .sheet(item: $trafficPage) { SafariView(url: $0.url).ignoresSafeArea() }
 
         if #available(iOS 26, *) {
             searchView
@@ -118,6 +121,18 @@ struct SearchView: View {
             subtitle: LineOperatorChoice.operators(from: lineOperators).map(\.shortName).formatted(.list(type: .and)),
             systemImage: "list.number") {
             openRoute(.lines)
+        }
+        let operators = LineOperatorChoice.operators(from: lineOperators)
+        if let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id)) {
+            row(title: Text("Info trafic \(page.name)").bold(), subtitle: String(localized: "La page du transporteur"),
+                systemImage: "exclamationmark.bubble") {
+                trafficPage = page
+            }
+            Text("Les tpg ne publient pas encore leurs perturbations dans les données ouvertes suisses. Pour les autres transporteurs, elles apparaissent déjà sur les itinéraires, les lignes et les arrêts ; une vue d'ensemble arrive bientôt.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 20)
+                .padding(.top, 4)
         }
     }
 

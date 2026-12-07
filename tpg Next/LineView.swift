@@ -193,6 +193,11 @@ struct LineView: View {
                             }
                             LineSituationsBanner(situations: lineSituations)
                                 .padding(.horizontal, 15)
+                            // Les tpg ne publient pas leurs perturbations : un lien vers leur page.
+                            if let page = OperatorTrafficPage.page(forOperatorName: operatorName) {
+                                OperatorTrafficButton(page: page)
+                                    .padding(.horizontal, 15)
+                            }
                         }
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
                         Spacer()
