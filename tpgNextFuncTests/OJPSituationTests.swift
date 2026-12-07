@@ -63,6 +63,15 @@ struct OJPSituationTests {
         #expect(OJPSituations.shared.situations(for: ids, at: later).isEmpty)
     }
 
+    /// Les terminées sont écartées à l'heure de la réponse, pas de l'horloge : sans ça, ces tests
+    /// échouaient dès la fin des travaux enregistrés (30.11.2026).
+    @Test func pruningFollowsTheResponseTime() throws {
+        let data = try Fixture.data("stopEvents-lausanne-situation")
+        let time = try #require(OJPSituations.responseTime(of: data))
+        #expect(abs(time.timeIntervalSince(OJPDate.date(from: "2026-11-25T08:18:04Z")!)) < 1)
+        #expect(OJPSituations.responseTime(of: Data("<a/>".utf8)) == nil)
+    }
+
     @Test func responsesWithoutSituationsGiveNone() throws {
         #expect(SIRISX.situations(inOJP: try Fixture.data("stopEvents-rive")).isEmpty)
         #expect(OJPSituations.shared.situations(for: nil).isEmpty)

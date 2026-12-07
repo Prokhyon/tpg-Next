@@ -29,10 +29,22 @@ public final class OJPSituations: @unchecked Sendable {
             for situation in situations where situation.version >= (byID[situation.id]?.version ?? 0) {
                 byID[situation.id] = situation
             }
-            // Les terminées ne servent plus : la liste ne grandit pas au fil des jours.
-            let now = Date()
+            // Les terminées ne servent plus : la liste ne grandit pas au fil des jours. « Terminée »
+            // à l'heure de la réponse, pas de l'horloge : une réponse enregistrée (jeux d'essai,
+            // mode capture) garde ses perturbations, et l'affichage filtre de toute façon à
+            // l'heure voulue.
+            let now = Self.responseTime(of: data) ?? Date()
             byID = byID.filter { !$0.value.isOver(at: now) }
         }
+    }
+
+    /// L'heure de la réponse OJP (le premier `ResponseTimestamp`), lue sans tout analyser.
+    static func responseTime(of data: Data) -> Date? {
+        let open = Data("ResponseTimestamp>".utf8)
+        guard let start = data.range(of: open)?.upperBound,
+              let end = data.range(of: Data("<".utf8), in: start..<min(data.endIndex, start + 64))?.lowerBound
+        else { return nil }
+        return String(data: data[start..<end], encoding: .utf8).flatMap(SIRISX.date(from:))
     }
 
     /// Les perturbations connues parmi `ids`, sans les terminées ni les doublons, dans l'ordre
