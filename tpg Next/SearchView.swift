@@ -125,7 +125,7 @@ struct SearchView: View {
         let operators = LineOperatorChoice.operators(from: lineOperators)
         if let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id)) {
             row(title: Text("Info trafic \(page.name)").bold(), subtitle: String(localized: "La page du transporteur"),
-                systemImage: "exclamationmark.bubble") {
+                systemImage: "exclamationmark.bubble", accessory: "arrow.up.right") {
                 trafficPage = page
             }
             Text("Les tpg ne publient pas encore leurs perturbations dans les données ouvertes suisses. Pour les autres transporteurs, elles apparaissent déjà sur les itinéraires, les lignes et les arrêts ; une vue d'ensemble arrive bientôt.")
@@ -325,8 +325,9 @@ struct SearchView: View {
         .padding(.horizontal)
     }
 
+    /// `accessory` : le chevron d'une page de l'app, ou la flèche ↗ d'une page web.
     private func row(title: Text, subtitle: String?, systemImage: String? = nil, image: String? = nil,
-                     action: @escaping () -> Void) -> some View {
+                     accessory: String = "chevron.right", action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
                 Group {
@@ -351,7 +352,7 @@ struct SearchView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                Image(systemName: accessory)
                     .font(.footnote.bold())
                     .foregroundStyle(.tertiary)
             }
