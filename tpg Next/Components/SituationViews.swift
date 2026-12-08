@@ -418,30 +418,12 @@ struct LineSituationsBanner: View {
     /// résumés, chacun vers sa fiche.
     private func compact(_ first: TrafficSituation) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button {
-                withAnimation(.snappy) { expanded.toggle() }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: first.symbol)
-                        .foregroundStyle(first.tint)
-                    if situations.count > 1 {
-                        Text("\(situations.count) perturbations")
-                    } else {
-                        Text(first.isIncident ? "Perturbation" : "Perturbation annoncée")
-                    }
-                    Image(systemName: "chevron.down")
-                        .font(.caption2.bold())
-                        .rotationEffect(.degrees(expanded ? 180 : 0))
-                        .foregroundStyle(.secondary)
-                }
-                .font(.footnote.weight(.medium))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(.regularMaterial, in: Capsule())
-                .contentShape(Capsule())
+            // Dépliée, la capsule de l'info trafic du transporteur (tpg) apparaît à côté, ou
+            // dessous si la place manque.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { capsules(first) }
+                VStack(alignment: .leading, spacing: 8) { capsules(first) }
             }
-            .buttonStyle(.plain)
-            .accessibilityHint(expanded ? "Masquer le détail" : "Affiche le détail")
 
             if expanded {
                 VStack(alignment: .leading, spacing: 0) {
@@ -454,15 +436,43 @@ struct LineSituationsBanner: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    if let trafficPage {
-                        CardDivider()
-                        OperatorTrafficRow(page: trafficPage)
-                    }
                 }
                 .padding(.horizontal, 12)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
+        }
+    }
+
+    /// « Perturbation annoncée ⌄ » et, une fois dépliée, « Info trafic tpg ↗ ».
+    @ViewBuilder private func capsules(_ first: TrafficSituation) -> some View {
+        Button {
+            withAnimation(.snappy) { expanded.toggle() }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: first.symbol)
+                    .foregroundStyle(first.tint)
+                if situations.count > 1 {
+                    Text("\(situations.count) perturbations")
+                } else {
+                    Text(first.isIncident ? "Perturbation" : "Perturbation annoncée")
+                }
+                Image(systemName: "chevron.down")
+                    .font(.caption2.bold())
+                    .rotationEffect(.degrees(expanded ? 180 : 0))
+                    .foregroundStyle(.secondary)
+            }
+            .font(.footnote.weight(.medium))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(.regularMaterial, in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(expanded ? "Masquer le détail" : "Affiche le détail")
+        if expanded, let trafficPage {
+            OperatorTrafficButton(page: trafficPage)
+                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .leading)))
         }
     }
 }

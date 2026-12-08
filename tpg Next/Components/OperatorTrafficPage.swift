@@ -55,11 +55,11 @@ struct SafariView: UIViewControllerRepresentable {
 
 extension EnvironmentValues {
     /// La page d'info trafic du transporteur de la course affichée : les perturbations OJP
-    /// (capsule dépliée, fiches) la proposent en dernier.
+    /// (capsule à côté de la leur une fois dépliée, rangée au bas des fiches) la proposent.
     @Entry var operatorTrafficPage: OperatorTrafficPage?
 }
 
-/// « Info trafic tpg ↗ » en rangée, sous les perturbations dépliées ou dans leur fiche.
+/// « Info trafic tpg ↗ » en rangée, au bas des fiches des perturbations.
 struct OperatorTrafficRow: View {
     let page: OperatorTrafficPage
     @State private var presented: OperatorTrafficPage?

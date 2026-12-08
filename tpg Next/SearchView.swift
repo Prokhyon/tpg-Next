@@ -128,7 +128,7 @@ struct SearchView: View {
         let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id))
         sectionTitle("Réseau")
         let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+            ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
         layout {
             tile(title: Text("Toutes les lignes"),
                  subtitle: operators.map(\.shortName).formatted(.list(type: .and)),
@@ -143,9 +143,10 @@ struct SearchView: View {
                 .accessibilityHint("Ouvre la page du transporteur")
             }
         }
-        // Les deux tuiles à la hauteur de la plus haute, aux marges des rangées.
+        // Les deux tuiles à la hauteur de la plus haute, alignées sur les bords des rangées.
         .fixedSize(horizontal: false, vertical: true)
-        .padding(.horizontal)
+        .padding(.horizontal, 21)
+        .padding(.vertical, 5)
         if page != nil {
             Text("Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts.")
                 .font(.caption)
@@ -155,7 +156,8 @@ struct SearchView: View {
         }
     }
 
-    /// Une tuile du réseau : l'icône et la flèche en haut, le titre et le détail dessous.
+    /// Une tuile du réseau, en carte comme les paramètres et le guide (`BasicCard`) : l'icône et
+    /// la flèche en haut, le titre et le détail dessous.
     private func tile(title: Text, subtitle: String, systemImage: String, accessory: String,
                       action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -181,14 +183,12 @@ struct SearchView: View {
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .basicElementBackground(minHeight: 45)
+            .background(BasicCard(cornerRadius: 26))
+            .contentShape(RoundedRectangle(cornerRadius: 26))
         }
         .foregroundStyle(.primary)
-        .padding(5)
-        .frame(maxWidth: .infinity)
     }
 
     /// « Genève **Rive** → Genève **gare Cornavin** », « Ma position → Jet d'eau ».
