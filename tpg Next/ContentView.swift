@@ -36,20 +36,6 @@ enum Tabs: String, Equatable, Hashable {
     }
 }
 
-
-
-
-extension View {
-    /// Choisir l'onglet Recherche active aussitôt son champ (iOS 26). Sans effet avant.
-    @ViewBuilder func searchTabActivatesField() -> some View {
-        if #available(iOS 26, *) {
-            tabViewSearchActivation(.searchTabSelection)
-        } else {
-            self
-        }
-    }
-}
-
 @Observable
 class NavigationModel {
     var selectedTab: Tabs = .home
@@ -224,7 +210,9 @@ struct ContentView: View {
                             }
                         }
                     }
-                    Tab(value: .search, role: .search) {
+                    // Onglet standard, pas le bouton de recherche séparé : Explorer a une page
+                    // d'accueil (réseau, récents, à proximité) à voir avant de taper (HIG, Search fields).
+                    Tab("Explorer", systemImage: "magnifyingglass", value: .search) {
                         TabStack(tab: .search) {
                             SearchView()
                         }
@@ -236,7 +224,6 @@ struct ContentView: View {
                 .environment(itineraryViewModel)
                 .environment(recentSearchModel)
                 .environment(navigationModel)
-                .searchTabActivatesField()
                 // L'onglet remplacé ne peut pas rester choisi.
                 .onChange(of: mapTab) {
                     if navigationModel.selectedTab == .trips || navigationModel.selectedTab == .map {

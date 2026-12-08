@@ -77,7 +77,10 @@ struct SearchView: View {
 
         if #available(iOS 26, *) {
             searchView
-                .searchable(text: Bindable(navigationModel).searchQuery, prompt: Text("Arrêts, lieux, itinéraires"))
+                // Le champ en haut, toujours visible, sans clavier à l'arrivée : on voit d'abord la page.
+                .searchable(text: Bindable(navigationModel).searchQuery,
+                            placement: .navigationBarDrawer(displayMode: .always),
+                            prompt: Text("Arrêts, lieux, itinéraires"))
         } else {
             searchView
         }
