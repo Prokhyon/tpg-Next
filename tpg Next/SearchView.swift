@@ -456,10 +456,8 @@ struct SearchView: View {
         return Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
     }
 
-    /// Le lieu favori d'une suggestion de Plans, reconnu à son nom et son adresse : ses
-    /// coordonnées ne sont connues qu'une fois la suggestion ouverte.
     private func favoritePlace(for completion: MKLocalSearchCompletion) -> FavoritePlace? {
-        favoritePlaces.places.first { $0.placeName == completion.title && ($0.address ?? "") == completion.subtitle }
+        favoritePlaces.place(for: completion)
     }
 
     private func toggleFavorite(_ completion: MKLocalSearchCompletion) {

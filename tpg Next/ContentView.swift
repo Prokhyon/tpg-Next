@@ -420,6 +420,10 @@ struct ContentView: View {
                 AvoidableLinePicker(trip: RegularTrip(trip: PreviewData.tripWithTransfer, weekdays: Weekday.workdays)) { _ in }
             case .operators:
                 LineOperatorPicker()
+            case .addStops:
+                AddFavoritesView(kind: .stops).environment(recentSearchModel)
+            case .addPlaces:
+                AddFavoritesView(kind: .places).environment(recentSearchModel)
             case .reminders:
                 ScheduledNotificationsSheet(previewAutomatic: AutomaticReminders.preview)
                     .previewEnvironment(navigation: false)
@@ -764,6 +768,7 @@ struct ContentView: View {
 private enum DebugSheet: String, Identifiable {
     case reminder, newRegular, editRegular, avoidLine, operators, flex, reminders, api, track, live, liveRiding, liveApproach, liveMap, activity
     case situation
+    case addStops, addPlaces
     var id: String { rawValue }
 }
 

@@ -48,6 +48,7 @@ struct FavoriteView: View {
     @Environment(NavigationModel.self) var navigationModel
     @Environment(\.layout) private var layout
     @Binding var isExpanded: Bool
+    @State private var adding: FavoriteKind?
 
     /// 2 colonnes sur iPhone, davantage quand la fenêtre s'élargit.
     private var columns: [GridItem] {
@@ -60,13 +61,10 @@ struct FavoriteView: View {
         VStack {
             VStack {
                 LazyVGrid(columns: columns, spacing: 8) {
-                    // Sans favori : une case en pointillés, de la taille des autres, ouvre Explorer.
+                    // Sans favori : une case en pointillés, de la taille des autres, ouvre la page
+                    // d'ajout (l'arrêt touché devient favori, sans s'ouvrir).
                     if favoritesViewModel.favoriteStops.isEmpty {
-                        AddFavoriteButton("Ajouter un arrêt") {
-                            withAnimation {
-                                navigationModel.selectedTab = .search
-                            }
-                        }
+                        AddFavoriteButton("Ajouter un arrêt") { adding = .stops }
                     }
                     if favoritesViewModel.favoriteStops.count > maxRows * columns.count {
                         let favorites = isExpanded ? favoritesViewModel.favoriteStops : Array(favoritesViewModel.favoriteStops.prefix(max(0, maxRows * columns.count - (isExpanded ? 0 : 1))))
@@ -136,6 +134,7 @@ struct FavoriteView: View {
 //            .shadow(color: Color.customShadows, radius: 2, y: 1.5)
             .scrollDisabled(true)
         }
+        .addingFavorites($adding)
     }
 }
 

@@ -23,10 +23,10 @@ struct FavoritePlacesSection: View {
 /// ouvre Explorer.
 struct FavoritePlacesGrid: View {
     @Environment(FavoritePlacesModel.self) private var favoritePlaces
-    @Environment(NavigationModel.self) private var navigationModel
     @Environment(\.layout) private var layout
     @State private var renaming: FavoritePlace?
     @State private var shownOnMap: PlaceSheetItem?
+    @State private var adding: FavoriteKind?
 
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: 10), count: layout.favoriteColumns)
@@ -40,12 +40,11 @@ struct FavoritePlacesGrid: View {
                                   showOnMap: { shownOnMap = PlaceSheetItem(place: place) })
             }
             if favoritePlaces.places.isEmpty {
-                AddFavoriteButton("Ajouter un lieu") {
-                    navigationModel.selectedTab = .search
-                }
+                AddFavoriteButton("Ajouter un lieu") { adding = .places }
             }
         }
         .padding(15)
+        .addingFavorites($adding)
         .renamingFavoritePlace($renaming)
         .sheet(item: $shownOnMap) { place in
             PlaceSheet(place: place)
@@ -159,8 +158,8 @@ struct AddFavoriteButton: View {
 /// réordonner, ⊖ ou balayer pour retirer, le crayon pour renommer.
 struct FavoritePlacesOrderView: View {
     @Environment(FavoritePlacesModel.self) private var favoritePlaces
-    @Environment(NavigationModel.self) private var navigationModel
     @State private var renaming: FavoritePlace?
+    @State private var adding: FavoriteKind?
 
     var body: some View {
         Group {
@@ -170,9 +169,7 @@ struct FavoritePlacesOrderView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
-                    AddFavoriteButton("Ajouter un lieu") {
-                        navigationModel.selectedTab = .search
-                    }
+                    AddFavoriteButton("Ajouter un lieu") { adding = .places }
                     .frame(maxWidth: 240)
                 }
                 .padding(30)
@@ -217,7 +214,15 @@ struct FavoritePlacesOrderView: View {
             }
         }
         .navigationTitle("Lieux favoris")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { adding = .places } label: {
+                    Label("Ajouter des lieux", systemImage: "plus")
+                }
+            }
+        }
         .renamingFavoritePlace($renaming)
+        .addingFavorites($adding)
     }
 }
 

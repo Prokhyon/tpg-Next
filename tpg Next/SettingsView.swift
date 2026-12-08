@@ -269,9 +269,23 @@ struct SettingsView: View {
 struct FavoritesOrderView: View {
     @Environment(StopStore.self) var stopStore
     @Environment(FavoritesViewModel.self) var favoritesViewModel
+    @State private var adding: FavoriteKind?
 //    @Binding var orderFavorites: Bool
     
     var body: some View {
+        Group {
+            if favoritesViewModel.favoriteStops.isEmpty {
+                VStack(spacing: 16) {
+                    Text("Vos arrêts favoris apparaissent sur l'accueil, avec leurs prochains départs.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    AddFavoriteButton("Ajouter un arrêt") { adding = .stops }
+                        .frame(maxWidth: 240)
+                }
+                .padding(30)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            } else {
                 List {
                     ForEach(favoritesViewModel.favoriteStops) { favorite in
                             SmallStopTitleView(stopName: favorite.name)
@@ -304,6 +318,16 @@ struct FavoritesOrderView: View {
 //                        }
 //                        .padding(.leading, 5)
 //                }
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { adding = .stops } label: {
+                    Label("Ajouter des arrêts", systemImage: "plus")
+                }
+            }
+        }
+        .addingFavorites($adding)
     }
 }
 

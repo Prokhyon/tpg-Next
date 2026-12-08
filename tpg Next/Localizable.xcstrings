@@ -117,6 +117,72 @@
         }
       }
     },
+    "Ajoute aux favoris" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt zu den Favoriten hinzu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds to favorites"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds to favourites"
+          }
+        }
+      }
+    },
+    "Ajouter des arrêts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Stops"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Stops"
+          }
+        }
+      }
+    },
+    "Ajouter des lieux" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orte hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Places"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Places"
+          }
+        }
+      }
+    },
     "Info trafic %@" : {
       "localizations" : {
         "de" : {
@@ -293,6 +359,28 @@
         }
       }
     },
+    "Rechercher un lieu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ort suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a place"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a place"
+          }
+        }
+      }
+    },
     "Reparti %@" : {
       "localizations" : {
         "de" : {
@@ -317,6 +405,94 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Reparti %@"
+          }
+        }
+      }
+    },
+    "Retire des favoris" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt aus den Favoriten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes from favorites"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes from favourites"
+          }
+        }
+      }
+    },
+    "Touchez un arrêt pour l'ajouter à vos favoris, et touchez-le à nouveau pour le retirer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf eine Haltestelle, um sie zu Ihren Favoriten hinzuzufügen, und erneut, um sie zu entfernen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a stop to add it to your favorites, and tap it again to remove it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a stop to add it to your favourites, and tap it again to remove it."
+          }
+        }
+      }
+    },
+    "Une adresse, un commerce, un lieu de Plans : touchez-le pour l'ajouter à vos favoris, et touchez-le à nouveau pour le retirer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Adresse, ein Geschäft, ein Ort aus Karten: Tippen Sie darauf, um ihn zu Ihren Favoriten hinzuzufügen, und erneut, um ihn zu entfernen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An address, a shop, a place from Maps: tap it to add it to your favorites, and tap it again to remove it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An address, a shop, a place from Maps: tap it to add it to your favourites, and tap it again to remove it."
+          }
+        }
+      }
+    },
+    "Vos arrêts favoris apparaissent sur l'accueil, avec leurs prochains départs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Lieblingshaltestellen erscheinen auf der Startseite, mit ihren nächsten Abfahrten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorite stops appear on the home screen, with their next departures."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favourite stops appear on the home screen, with their next departures."
           }
         }
       }
