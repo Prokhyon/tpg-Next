@@ -206,7 +206,7 @@ struct LineView: View {
                             if let trafficPage, lineSituations.isEmpty, showsTrafficLink {
                                 OperatorTrafficButton(page: trafficPage)
                                     .padding(.horizontal, 15)
-                                    .transition(.opacity.combined(with: .move(edge: .top)))
+                                    .transition(.opacity)
                             }
                         }
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }

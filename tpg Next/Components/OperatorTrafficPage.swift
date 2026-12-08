@@ -99,6 +99,8 @@ struct OperatorTrafficRow: View {
 /// tpg dont la course est perturbée (`JourneyDisruption`) et qui n'a pas d'autre perturbation.
 struct OperatorTrafficButton: View {
     let page: OperatorTrafficPage
+    /// Par-dessus la liste des arrêts : plus opaque, avec une ombre.
+    var floating = false
     @State private var presented: OperatorTrafficPage?
 
     var body: some View {
@@ -116,7 +118,11 @@ struct OperatorTrafficButton: View {
             .font(.footnote.weight(.medium))
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(.regularMaterial, in: Capsule())
+            .background {
+                Capsule()
+                    .fill(floating ? .thickMaterial : .regularMaterial)
+                    .shadow(color: floating ? Color.customShadows : .clear, radius: 6, y: 2)
+            }
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

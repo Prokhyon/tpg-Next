@@ -362,6 +362,8 @@ struct LineSituationsBanner: View {
     @State private var expanded = false
     @State private var selected: TrafficSituation?
     @State private var showsAll = false
+    /// La hauteur de la capsule : le détail déplié se pose dessous, par-dessus la page.
+    @State private var capsuleHeight: CGFloat = 0
 
     var body: some View {
         if let first = situations.first {
@@ -415,37 +417,46 @@ struct LineSituationsBanner: View {
     }
 
     /// Travaux annoncés, information : une capsule « Perturbation annoncée » ; ouverte, les
-    /// résumés, chacun vers sa fiche.
+    /// résumés, chacun vers sa fiche, puis l'info trafic du transporteur (tpg). Le tout passe
+    /// par-dessus la page, en fondu : la liste des arrêts dessous ne bouge pas.
     private func compact(_ first: TrafficSituation) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Dépliée, la capsule de l'info trafic du transporteur (tpg) apparaît à côté, ou
-            // dessous si la place manque.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) { capsules(first) }
-                VStack(alignment: .leading, spacing: 8) { capsules(first) }
-            }
-
-            if expanded {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(situations.enumerated()), id: \.element.id) { index, situation in
-                        if index > 0 {
-                            CardDivider()
+        capsule(first)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { capsuleHeight = $0 }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(alignment: .topLeading) {
+                if expanded {
+                    VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array(situations.enumerated()), id: \.element.id) { index, situation in
+                                if index > 0 {
+                                    CardDivider()
+                                }
+                                Button { selected = situation } label: {
+                                    SituationRow(situation: situation, now: now)
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
-                        Button { selected = situation } label: {
-                            SituationRow(situation: situation, now: now)
+                        .padding(.horizontal, 12)
+                        .background {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(.thickMaterial)
+                                .shadow(color: Color.customShadows, radius: 6, y: 2)
                         }
-                        .buttonStyle(.plain)
+                        if let trafficPage {
+                            OperatorTrafficButton(page: trafficPage, floating: true)
+                        }
                     }
+                    // Sa hauteur à lui, pas celle de la capsule ; 8 points sous elle.
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, capsuleHeight + 8)
+                    .transition(.opacity)
                 }
-                .padding(.horizontal, 12)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .transition(.opacity.combined(with: .move(edge: .top)))
             }
-        }
     }
 
-    /// « Perturbation annoncée ⌄ » et, une fois dépliée, « Info trafic tpg ↗ ».
-    @ViewBuilder private func capsules(_ first: TrafficSituation) -> some View {
+    /// « Perturbation annoncée ⌄ ».
+    private func capsule(_ first: TrafficSituation) -> some View {
         Button {
             withAnimation(.snappy) { expanded.toggle() }
         } label: {
@@ -470,9 +481,5 @@ struct LineSituationsBanner: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(expanded ? "Masquer le détail" : "Affiche le détail")
-        if expanded, let trafficPage {
-            OperatorTrafficButton(page: trafficPage)
-                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .leading)))
-        }
     }
 }
