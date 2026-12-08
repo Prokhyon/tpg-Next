@@ -122,37 +122,38 @@ struct SearchView: View {
     }
 
     /// Toutes les lignes et, si les tpg sont choisis, leur info trafic : deux tuiles côte à côte,
-    /// l'une sous l'autre en très grand texte.
+    /// l'une sous l'autre en très grand texte. Sans les tpg, les lignes restent une rangée comme les autres.
     @ViewBuilder private var network: some View {
         let operators = LineOperatorChoice.operators(from: lineOperators)
-        let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id))
+        let subtitle = operators.map(\.shortName).formatted(.list(type: .and))
         sectionTitle("Réseau")
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
-        layout {
-            tile(title: Text("Toutes les lignes"),
-                 subtitle: operators.map(\.shortName).formatted(.list(type: .and)),
-                 systemImage: "list.number", accessory: "chevron.right") {
-                openRoute(.lines)
-            }
-            if let page {
+        if let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id)) {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
+            layout {
+                tile(title: Text("Toutes les lignes"), subtitle: subtitle,
+                     systemImage: "list.number", accessory: "chevron.right") {
+                    openRoute(.lines)
+                }
                 tile(title: Text("Info trafic \(page.name)"), subtitle: String(localized: "La page du transporteur"),
                      systemImage: "exclamationmark.bubble", accessory: "arrow.up.right") {
                     trafficPage = page
                 }
                 .accessibilityHint("Ouvre la page du transporteur")
             }
-        }
-        // Les deux tuiles à la hauteur de la plus haute, alignées sur les bords des rangées.
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.horizontal, 21)
-        .padding(.vertical, 5)
-        if page != nil {
+            // Les deux tuiles à la hauteur de la plus haute, alignées sur les bords des rangées.
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 21)
+            .padding(.vertical, 5)
             Text("Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 21)
                 .padding(.top, 2)
+        } else {
+            row(title: Text("Toutes les lignes").bold(), subtitle: subtitle, systemImage: "list.number") {
+                openRoute(.lines)
+            }
         }
     }
 

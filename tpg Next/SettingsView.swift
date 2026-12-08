@@ -71,7 +71,10 @@ struct SettingsView: View {
     // MARK: Sections
 
     private var homeSection: some View {
-        CardSection("Accueil") {
+        // Seulement si le transporteur fait partie des lignes choisies.
+        let trafficPage = OperatorTrafficPage.page(forStoredOperators: lineOperators)
+        return CardSection("Accueil",
+                           footer: trafficPage.map { Text("L'info trafic \($0.name) reste toujours disponible dans l'onglet Explorer.") }) {
             choice("Départs affichés", selection: $homeFavorites, first: "Arrêts proches", second: "Favoris")
             CardDivider(inset: 0)
             CardLink(.homeLayout) {
@@ -87,8 +90,7 @@ struct SettingsView: View {
                 SettingsRow("Lieux favoris", systemImage: "mappin",
                             value: favoritePlaces.places.count, showsChevron: true)
             }
-            // Seulement si le transporteur fait partie des lignes choisies.
-            if let page = OperatorTrafficPage.page(forStoredOperators: lineOperators) {
+            if let page = trafficPage {
                 CardDivider()
                 Toggle(isOn: $homeTrafficButton) {
                     SettingsRow("Bouton Info trafic \(page.name)", systemImage: "exclamationmark.bubble")

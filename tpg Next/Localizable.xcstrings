@@ -227,6 +227,28 @@
         }
       }
     },
+    "L'info trafic %@ reste toujours disponible dans l'onglet Explorer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verkehrsinfo %@ bleibt jederzeit im Tab „Entdecken“ verfügbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ service updates are always available in the Explore tab."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ service updates are always available in the Explore tab."
+          }
+        }
+      }
+    },
     "La page du transporteur" : {
       "localizations" : {
         "de" : {
