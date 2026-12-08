@@ -48,4 +48,6 @@ public enum SettingKey {
     public static let lineColoredShadows = "LineColoredShadows"
     /// La carte des arrêts en onglet, à la place de Trajets (qui passe dans l'Itinéraire).
     public static let mapTab = "MapTab"
+    /// Le lien vers l'info trafic des tpg dans la barre de l'accueil (à gauche), en plus d'Explorer.
+    public static let homeTrafficButton = "HomeTrafficButton"
 }

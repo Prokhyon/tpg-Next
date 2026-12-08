@@ -91,6 +91,7 @@ struct SituationsCard: View {
 /// Une perturbation en entier : ses textes et ses périodes.
 struct SituationSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.operatorTrafficPage) private var trafficPage
     let situation: TrafficSituation
 
     var body: some View {
@@ -153,6 +154,11 @@ struct SituationSheet: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .secondaryButtonStyle()
+                    }
+
+                    // Sur une ligne tpg : leur page, qui en dit souvent plus.
+                    if let trafficPage {
+                        CardSection { OperatorTrafficRow(page: trafficPage) }
                     }
 
                     Text("Source : opentransportdata.swiss")
@@ -291,14 +297,20 @@ struct TripSituationsButton: View {
 /// Toutes les perturbations d'un trajet, chacune ouvrant sa fiche.
 struct SituationsListSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.operatorTrafficPage) private var trafficPage
     let situations: [TrafficSituation]
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                SituationsCard(situations: situations, title: nil, limit: situations.count)
-                    .padding(.horizontal)
-                    .padding(.top, 8)
+                VStack(spacing: 20) {
+                    SituationsCard(situations: situations, title: nil, limit: situations.count)
+                    if let trafficPage {
+                        CardSection { OperatorTrafficRow(page: trafficPage) }
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.top, 8)
             }
             .readableScrollContent()
             .navigationTitle("Perturbations")
@@ -345,6 +357,7 @@ extension TrafficSituation {
 /// ou une perturbation grave, sinon un petit bouton qui s'étend sur place. Rien sans perturbation.
 struct LineSituationsBanner: View {
     @Environment(\.displayTime) private var now
+    @Environment(\.operatorTrafficPage) private var trafficPage
     let situations: [TrafficSituation]
     @State private var expanded = false
     @State private var selected: TrafficSituation?
@@ -440,6 +453,10 @@ struct LineSituationsBanner: View {
                             SituationRow(situation: situation, now: now)
                         }
                         .buttonStyle(.plain)
+                    }
+                    if let trafficPage {
+                        CardDivider()
+                        OperatorTrafficRow(page: trafficPage)
                     }
                 }
                 .padding(.horizontal, 12)

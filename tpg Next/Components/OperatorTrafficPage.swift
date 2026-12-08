@@ -32,6 +32,11 @@ struct OperatorTrafficPage: Identifiable, Hashable {
     static func page(forOperatorIDs ids: [String]) -> OperatorTrafficPage? {
         ids.contains(LineDirectory.tpgID) ? .tpg : nil
     }
+
+    /// La page à proposer d'après le réglage des transporteurs (`SettingKey.lineOperators`).
+    static func page(forStoredOperators stored: String) -> OperatorTrafficPage? {
+        page(forOperatorIDs: LineOperatorChoice.operators(from: stored).map(\.id))
+    }
 }
 
 /// Safari dans l'app.
@@ -48,8 +53,50 @@ struct SafariView: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }
 
+extension EnvironmentValues {
+    /// La page d'info trafic du transporteur de la course affichée : les perturbations OJP
+    /// (capsule dépliée, fiches) la proposent en dernier.
+    @Entry var operatorTrafficPage: OperatorTrafficPage?
+}
+
+/// « Info trafic tpg ↗ » en rangée, sous les perturbations dépliées ou dans leur fiche.
+struct OperatorTrafficRow: View {
+    let page: OperatorTrafficPage
+    @State private var presented: OperatorTrafficPage?
+
+    var body: some View {
+        Button {
+            presented = page
+        } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "exclamationmark.bubble")
+                    .font(.title3)
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 26)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Info trafic \(page.name)")
+                        .font(.callout.weight(.medium))
+                    Text("La page du transporteur")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(.tertiary)
+                    .padding(.top, 4)
+            }
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Ouvre la page du transporteur")
+        .sheet(item: $presented) { SafariView(url: $0.url).ignoresSafeArea() }
+    }
+}
+
 /// Une capsule « Info trafic tpg », du style de celle des perturbations, sur la page d'une ligne
-/// tpg : OJP n'y montrera jamais rien.
+/// tpg dont la course est perturbée (`JourneyDisruption`) et qui n'a pas d'autre perturbation.
 struct OperatorTrafficButton: View {
     let page: OperatorTrafficPage
     @State private var presented: OperatorTrafficPage?

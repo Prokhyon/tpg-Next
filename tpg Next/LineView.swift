@@ -94,6 +94,12 @@ struct LineView: View {
     @State private var titleBottom: CGFloat = 0
     @State private var listTop: CGFloat = 0
     private static let columnSpace = "lineColumn"
+    /// Le lien vers l'info trafic des tpg, une fois la course vue perturbée : il reste jusqu'à
+    /// la sortie de la page, sans clignoter quand le retard oscille autour du seuil.
+    @State private var showsTrafficLink = false
+    private var isDisrupted: Bool {
+        JourneyDisruption.isDisrupted(departure: stopEvent, events: lineEvents, now: now)
+    }
 
     var body: some View {
         AdaptiveSplit(topGapReduction: 48) {
@@ -191,15 +197,24 @@ struct LineView: View {
                                     .offset(x: -50)
                                 Spacer()
                             }
+                            // Les tpg ne publient pas leurs perturbations : leur page, en dernier dans
+                            // celles d'OJP quand il y en a, sinon seule quand la course est perturbée.
+                            let trafficPage = OperatorTrafficPage.page(forOperatorName: operatorName)
                             LineSituationsBanner(situations: lineSituations)
+                                .environment(\.operatorTrafficPage, trafficPage)
                                 .padding(.horizontal, 15)
-                            // Les tpg ne publient pas leurs perturbations : un lien vers leur page.
-                            if let page = OperatorTrafficPage.page(forOperatorName: operatorName) {
-                                OperatorTrafficButton(page: page)
+                            if let trafficPage, lineSituations.isEmpty, showsTrafficLink {
+                                OperatorTrafficButton(page: trafficPage)
                                     .padding(.horizontal, 15)
+                                    .transition(.opacity.combined(with: .move(edge: .top)))
                             }
                         }
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
+                        .onChange(of: isDisrupted, initial: true) { _, disrupted in
+                            if disrupted && !showsTrafficLink {
+                                withAnimation(.snappy) { showsTrafficLink = true }
+                            }
+                        }
                         Spacer()
                     }
                     

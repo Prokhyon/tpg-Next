@@ -139,6 +139,28 @@
         }
       }
     },
+    "Bouton Info trafic %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schaltfläche Verkehrsinfo %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ service updates button"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ service updates button"
+          }
+        }
+      }
+    },
     "La page du transporteur" : {
       "localizations" : {
         "de" : {
@@ -161,24 +183,24 @@
         }
       }
     },
-    "Les tpg ne publient pas encore leurs perturbations dans les données ouvertes suisses. Pour les autres transporteurs, elles apparaissent déjà sur les itinéraires, les lignes et les arrêts ; une vue d'ensemble arrive bientôt." : {
+    "Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die tpg veröffentlichen ihre Störungen noch nicht in den offenen Schweizer Daten. Bei den anderen Transportunternehmen erscheinen sie bereits bei Verbindungen, Linien und Haltestellen; eine Gesamtübersicht folgt bald."
+            "value" : "Die Störungen der anderen Transportunternehmen erscheinen bei Verbindungen, Linien und Haltestellen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "tpg doesn't publish its disruptions in Swiss open data yet. For other operators, they already appear on routes, lines and stops; an overview is coming soon."
+            "value" : "Disruptions from other operators appear on routes, lines and stops."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "tpg don't publish their disruptions in Swiss open data yet. For other operators, they already appear on routes, lines and stops; an overview is coming soon."
+            "value" : "Disruptions from other operators appear on routes, lines and stops."
           }
         }
       }

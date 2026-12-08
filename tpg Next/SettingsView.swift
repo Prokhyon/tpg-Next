@@ -26,6 +26,8 @@ struct SettingsView: View {
     @AppStorage(SettingKey.appIcon) private var storedAppIcon = AppIconChoice.classique.rawValue
     @AppStorage(SettingKey.lineColoredShadows) private var lineColoredShadows = false
     @AppStorage(SettingKey.mapTab) private var mapTab = false
+    @AppStorage(SettingKey.homeTrafficButton) private var homeTrafficButton = false
+    @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
     @Environment(SavedTripsModel.self) private var savedTripsModel
     @Environment(FavoritesViewModel.self) private var favoritesViewModel
     @Environment(FavoritePlacesModel.self) private var favoritePlaces
@@ -84,6 +86,13 @@ struct SettingsView: View {
             CardLink(.favoritePlacesOrder) {
                 SettingsRow("Lieux favoris", systemImage: "mappin",
                             value: favoritePlaces.places.count, showsChevron: true)
+            }
+            // Seulement si le transporteur fait partie des lignes choisies.
+            if let page = OperatorTrafficPage.page(forStoredOperators: lineOperators) {
+                CardDivider()
+                Toggle(isOn: $homeTrafficButton) {
+                    SettingsRow("Bouton Info trafic \(page.name)", systemImage: "exclamationmark.bubble")
+                }
             }
         }
     }

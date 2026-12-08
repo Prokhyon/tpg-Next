@@ -25,6 +25,7 @@ struct SearchView: View {
     @Environment(SavedTripsModel.self) var savedTripsModel
     @Environment(RegularTripsModel.self) var regularTripsModel
     @Environment(\.openRoute) private var openRoute
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
 
     @State private var locationManager = LocationManager()
@@ -84,8 +85,10 @@ struct SearchView: View {
 
     // MARK: Sans texte
 
-    /// Les recherches récentes (itinéraires, arrêts, lieux) et les arrêts proches.
+    /// Le réseau en premier (les lignes, l'info trafic des tpg), puis les recherches récentes
+    /// (itinéraires, arrêts, lieux) et les arrêts proches.
     @ViewBuilder private var emptyState: some View {
+        network
         let recentItems = recentSearchModel.searchItems
         if !recentTrips.trips.isEmpty || !recentItems.isEmpty {
             sectionTitle("Récents")
@@ -116,24 +119,76 @@ struct SearchView: View {
                 stopRow(stop, distance: userLocation.map { distance(from: $0, to: stop) })
             }
         }
-        sectionTitle("Réseau")
-        row(title: Text("Toutes les lignes").bold(),
-            subtitle: LineOperatorChoice.operators(from: lineOperators).map(\.shortName).formatted(.list(type: .and)),
-            systemImage: "list.number") {
-            openRoute(.lines)
-        }
+    }
+
+    /// Toutes les lignes et, si les tpg sont choisis, leur info trafic : deux tuiles côte à côte,
+    /// l'une sous l'autre en très grand texte.
+    @ViewBuilder private var network: some View {
         let operators = LineOperatorChoice.operators(from: lineOperators)
-        if let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id)) {
-            row(title: Text("Info trafic \(page.name)").bold(), subtitle: String(localized: "La page du transporteur"),
-                systemImage: "exclamationmark.bubble", accessory: "arrow.up.right") {
-                trafficPage = page
+        let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id))
+        sectionTitle("Réseau")
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+        layout {
+            tile(title: Text("Toutes les lignes"),
+                 subtitle: operators.map(\.shortName).formatted(.list(type: .and)),
+                 systemImage: "list.number", accessory: "chevron.right") {
+                openRoute(.lines)
             }
-            Text("Les tpg ne publient pas encore leurs perturbations dans les données ouvertes suisses. Pour les autres transporteurs, elles apparaissent déjà sur les itinéraires, les lignes et les arrêts ; une vue d'ensemble arrive bientôt.")
+            if let page {
+                tile(title: Text("Info trafic \(page.name)"), subtitle: String(localized: "La page du transporteur"),
+                     systemImage: "exclamationmark.bubble", accessory: "arrow.up.right") {
+                    trafficPage = page
+                }
+                .accessibilityHint("Ouvre la page du transporteur")
+            }
+        }
+        // Les deux tuiles à la hauteur de la plus haute, aux marges des rangées.
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal)
+        if page != nil {
+            Text("Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .padding(.horizontal, 20)
-                .padding(.top, 4)
+                .padding(.horizontal, 21)
+                .padding(.top, 2)
         }
+    }
+
+    /// Une tuile du réseau : l'icône et la flèche en haut, le titre et le détail dessous.
+    private func tile(title: Text, subtitle: String, systemImage: String, accessory: String,
+                      action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Image(systemName: systemImage)
+                        .font(.title3)
+                        .foregroundStyle(Color.accentColor)
+                    Spacer(minLength: 0)
+                    Image(systemName: accessory)
+                        .font(.footnote.bold())
+                        .foregroundStyle(.tertiary)
+                }
+                // Même hauteur quelle que soit l'icône : les titres s'alignent d'une tuile à l'autre.
+                .frame(height: 28)
+                title
+                    .font(.callout.bold())
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .basicElementBackground(minHeight: 45)
+        }
+        .foregroundStyle(.primary)
+        .padding(5)
+        .frame(maxWidth: .infinity)
     }
 
     /// « Genève **Rive** → Genève **gare Cornavin** », « Ma position → Jet d'eau ».
@@ -325,9 +380,8 @@ struct SearchView: View {
         .padding(.horizontal)
     }
 
-    /// `accessory` : le chevron d'une page de l'app, ou la flèche ↗ d'une page web.
     private func row(title: Text, subtitle: String?, systemImage: String? = nil, image: String? = nil,
-                     accessory: String = "chevron.right", action: @escaping () -> Void) -> some View {
+                     action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
                 Group {
@@ -352,7 +406,7 @@ struct SearchView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Image(systemName: accessory)
+                Image(systemName: "chevron.right")
                     .font(.footnote.bold())
                     .foregroundStyle(.tertiary)
             }
