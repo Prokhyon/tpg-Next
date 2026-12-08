@@ -444,7 +444,7 @@ struct LineSituationsBanner: View {
                                 .shadow(color: Color.customShadows, radius: 6, y: 2)
                         }
                         if let trafficPage {
-                            OperatorTrafficButton(page: trafficPage, floating: true)
+                            OperatorTrafficButton(page: trafficPage)
                         }
                     }
                     // Sa hauteur à lui, pas celle de la capsule ; 8 points sous elle.
