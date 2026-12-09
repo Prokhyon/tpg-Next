@@ -220,8 +220,14 @@ struct SettingsView: View {
     private var helpSection: some View {
         CardSection("Aide") {
             CardLink(.userGuide) {
-                SettingsRow("Guide d'utilisation", subtitle: "Tout ce que l'app sait faire, à essayer du doigt.",
+                SettingsRow("Guide d'utilisation", subtitle: "L'essentiel, et ce qui ne se voit pas.",
                             systemImage: "book.pages.fill", showsChevron: true)
+            }
+            // TEMPORAIRE : l'ancien guide, pour comparer pendant les essais de 1.2.1.
+            CardDivider()
+            CardLink(.userGuideLegacy) {
+                SettingsRow("Ancien guide (pour comparer)", subtitle: "Le guide de la version 1.2.",
+                            systemImage: "book.closed.fill", color: .gray, showsChevron: true)
             }
             CardDivider()
             Button {

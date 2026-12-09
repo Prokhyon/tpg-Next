@@ -95,6 +95,50 @@
     ": %@" : {
       "shouldTranslate" : false
     },
+    "Accueil pour vos départs et votre prochain trajet, Itinéraire pour aller d'un point à un autre, Trajets pour les trajets que vous gardez, Explorer pour chercher un arrêt, un lieu ou une ligne. Dans les paramètres, la Carte peut remplacer l'onglet Trajets." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start für Ihre Abfahrten und Ihre nächste Fahrt, Verbindung, um von einem Ort zum anderen zu kommen, Fahrten für die Fahrten, die Sie behalten, Entdecken, um eine Haltestelle, einen Ort oder eine Linie zu suchen. In den Einstellungen kann die Karte den Tab Fahrten ersetzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home for your departures and next trip, Route to get from one place to another, Trips for the trips you keep, Explore to find a stop, a place or a line. In Settings, the Map can replace the Trips tab."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home for your departures and next trip, Route to get from one place to another, Trips for the trips you keep, Explore to find a stop, a place or a line. In Settings, the Map can replace the Trips tab."
+          }
+        }
+      }
+    },
+    "Activé, l'app garde vos lignes chaque jour et vous prévient si elles ne sont pas proposées, avec une alternative. Désactivé, elle prend le meilleur itinéraire du moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingeschaltet behält die App jeden Tag Ihre Linien und meldet Ihnen, wenn sie nicht angeboten werden, mit einer Alternative. Ausgeschaltet nimmt sie die beste Verbindung des Moments."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, the app keeps your lines every day and tells you if they aren’t offered, with an alternative. When off, it takes the best route at the time."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, the app keeps your lines every day and tells you if they aren’t offered, with an alternative. When off, it takes the best route at the time."
+          }
+        }
+      }
+    },
     "Affiche le détail" : {
       "localizations" : {
         "de" : {
@@ -205,6 +249,204 @@
         }
       }
     },
+    "Ajouter l'arrêt aux favoris, voir la carte des quais, ou lancer un itinéraire : Partir d'ici, Aller ici." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Haltestelle zu den Favoriten hinzufügen, den Kantenplan ansehen oder eine Verbindung starten: Von hier, Hierhin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the stop to favorites, see the platform map, or start a route: Leave from Here, Go Here."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the stop to favourites, see the platform map, or start a route: Leave from Here, Go Here."
+          }
+        }
+      }
+    },
+    "Ancien guide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Anleitung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous guide"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous guide"
+          }
+        }
+      }
+    },
+    "Ancien guide (pour comparer)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Anleitung (zum Vergleich)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous guide (for comparison)"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous guide (for comparison)"
+          }
+        }
+      }
+    },
+    "Aperçu et favori" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau und Favorit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview and favorite"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview and favourite"
+          }
+        }
+      }
+    },
+    "Appui long sur un départ → Programmer un rappel… Il suit le temps réel : vous êtes prévenu si le véhicule prend de l'avance ou du retard." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langes Drücken auf eine Abfahrt → Erinnerung planen… Sie folgt der Echtzeit: Sie werden benachrichtigt, wenn das Fahrzeug früher oder später kommt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press a departure → Set Reminder… It follows real time: you’re notified if the vehicle runs early or late."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press a departure → Set Reminder… It follows real time: you’re notified if the vehicle runs early or late."
+          }
+        }
+      }
+    },
+    "Appuyez longuement sur le trajet du jour : Choisir un autre trajet… pour ce jour seulement, puis Revenir au trajet habituel si besoin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücken Sie lange auf die heutige Fahrt: Andere Fahrt wählen… nur für diesen Tag, dann bei Bedarf Zur üblichen Fahrt zurück."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press today’s trip: Choose Another Trip… for that day only, then Back to Usual Trip if needed."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press today’s trip: Choose Another Trip… for that day only, then Back to Usual Trip if needed."
+          }
+        }
+      }
+    },
+    "Appuyez longuement sur un de vos itinéraires dans les résultats : Chercher maintenant, ou Retour maintenant pour le trajet inverse." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücken Sie in den Ergebnissen lange auf eine Ihrer Verbindungen: Jetzt suchen, oder Jetzt zurück für die Gegenrichtung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press one of your routes in the results: Search Now, or Return Now for the reverse trip."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long-press one of your routes in the results: Search Now, or Return Now for the reverse trip."
+          }
+        }
+      }
+    },
+    "Arrêts, départs, favoris et trajets cachent un menu : appuyez longuement pour programmer un rappel, suivre en direct, partir d'un arrêt ou y aller." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen, Abfahrten, Favoriten und Fahrten verbergen ein Menü: Drücken Sie lange, um eine Erinnerung zu planen, live zu verfolgen, von einer Haltestelle loszufahren oder dorthin zu fahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, departures, favorites and trips hide a menu: long-press to set a reminder, track live, leave from a stop or go there."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, departures, favourites and trips hide a menu: long-press to set a reminder, track live, leave from a stop or go there."
+          }
+        }
+      }
+    },
+    "Arrêts, lieux, lignes et vos itinéraires, dans un seul champ." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen, Orte, Linien und Ihre Verbindungen in einem einzigen Feld."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, places, lines and your routes, in a single field."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, places, lines and your routes, in a single field."
+          }
+        }
+      }
+    },
     "Arrêts, lignes et couleurs des lignes de toute la Suisse au 1er décembre 2026" : {
       "localizations" : {
         "de" : {
@@ -227,6 +469,160 @@
         }
       }
     },
+    "Au quotidien" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Alltag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day to day"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day to day"
+          }
+        }
+      }
+    },
+    "Chercher" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        }
+      }
+    },
+    "Dans Explorer, « Toutes les lignes » les range par genre : tram, bus, train, bateau… Touchez un numéro pour ses terminus, ses départs et son parcours." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Entdecken ordnet „Alle Linien“ sie nach Art: Tram, Bus, Zug, Schiff… Tippen Sie auf eine Nummer für ihre Endhaltestellen, Abfahrten und ihren Verlauf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Explore, “All Lines” sorts them by type: tram, bus, train, boat… Tap a number for its terminals, departures and route."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Explore, ‘All Lines’ sorts them by type: tram, bus, train, boat… Tap a number for its terminals, departures and route."
+          }
+        }
+      }
+    },
+    "Dans Paramètres › Vos données. Coupée, vos données restent sur cet appareil ; ce qui est déjà dans iCloud n'est pas effacé." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter Einstellungen › Ihre Daten. Ausgeschaltet bleiben Ihre Daten auf diesem Gerät; was bereits in iCloud ist, wird nicht gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings › Your Data. When off, your data stays on this device; what’s already in iCloud isn’t deleted."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings › Your Data. When off, your data stays on this device; what’s already in iCloud isn’t deleted."
+          }
+        }
+      }
+    },
+    "Dans l'heure et demie avant le départ, l'app vous prévient d'un retard, d'une suppression ou d'une perturbation annoncée sur votre trajet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den anderthalb Stunden vor der Abfahrt meldet Ihnen die App eine Verspätung, einen Ausfall oder eine angekündigte Störung auf Ihrer Fahrt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the hour and a half before departure, the app tells you about a delay, a cancellation or a planned disruption on your trip."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the hour and a half before departure, the app tells you about a delay, a cancellation or a planned disruption on your trip."
+          }
+        }
+      }
+    },
+    "Depuis le détail ou d'un appui long : Enregistrer (onglet Trajets), Répéter chaque semaine pour en faire un trajet régulier, ou Suivre en direct." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Details oder mit langem Drücken: Sichern (Tab Fahrten), Wöchentlich wiederholen, um daraus eine regelmässige Fahrt zu machen, oder Live verfolgen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the details or with a long press: Save (Trips tab), Repeat Weekly to make it a regular trip, or Track Live."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the details or with a long press: Save (Trips tab), Repeat Weekly to make it a regular trip, or Track Live."
+          }
+        }
+      }
+    },
+    "Depuis un arrêt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab einer Haltestelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From a stop"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From a stop"
+          }
+        }
+      }
+    },
     "Données à jour" : {
       "localizations" : {
         "de" : {
@@ -245,6 +641,138 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Up-to-date data"
+          }
+        }
+      }
+    },
+    "Départs et carte" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrten und Karte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures and map"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures and map"
+          }
+        }
+      }
+    },
+    "Départs et prochain trajet, sans ouvrir l'app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrten und nächste Fahrt, ohne die App zu öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures and your next trip, without opening the app."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures and your next trip, without opening the app."
+          }
+        }
+      }
+    },
+    "En bas, rangez les départs par ligne plutôt que par heure, ou ne gardez qu'une ligne et sa direction." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unten ordnen Sie die Abfahrten nach Linie statt nach Zeit, oder behalten nur eine Linie und ihre Richtung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the bottom, group departures by line instead of by time, or keep only one line and its direction."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the bottom, group departures by line instead of by time, or keep only one line and its direction."
+          }
+        }
+      }
+    },
+    "En haut de l'écran" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben auf dem Bildschirm"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the top of the screen"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the top of the screen"
+          }
+        }
+      }
+    },
+    "Favoris et lieux favoris" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten und Lieblingsorte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites and favorite places"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favourites and favourite places"
+          }
+        }
+      }
+    },
+    "Favoris, lieux, itinéraires enregistrés et trajets réguliers suivent sur tous vos appareils. Les réglages restent propres à chacun." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten, Orte, gespeicherte Verbindungen und regelmässige Fahrten folgen Ihnen auf alle Geräte. Die Einstellungen bleiben pro Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites, places, saved routes and regular trips follow you across all your devices. Settings stay specific to each one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favourites, places, saved routes and regular trips follow you across all your devices. Settings stay specific to each one."
           }
         }
       }
@@ -315,6 +843,138 @@
         }
       }
     },
+    "Itinéraires enregistrés et trajets réguliers, dans l'onglet Trajets." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Verbindungen und regelmässige Fahrten, im Tab Fahrten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved routes and regular trips, in the Trips tab."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved routes and regular trips, in the Trips tab."
+          }
+        }
+      }
+    },
+    "L'accueil tient sur un écran : prochain trajet, favoris et carte à gauche, départs à droite. Arrêts, lignes et itinéraires s'ouvrent en deux : la liste à gauche, le détail et sa carte à droite." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite passt auf einen Bildschirm: nächste Fahrt, Favoriten und Karte links, Abfahrten rechts. Haltestellen, Linien und Verbindungen öffnen sich zweigeteilt: die Liste links, die Details und ihre Karte rechts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home fits on one screen: next trip, favorites and map on the left, departures on the right. Stops, lines and routes open in two halves: the list on the left, the details and their map on the right."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home fits on one screen: next trip, favourites and map on the left, departures on the right. Stops, lines and routes open in two halves: the list on the left, the details and their map on the right."
+          }
+        }
+      }
+    },
+    "L'app couvre toute la Suisse : dans la liste des lignes, « Ajouter » choisit les transporteurs qui vous intéressent. La recherche de lignes se limite à eux." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App deckt die ganze Schweiz ab: In der Linienliste wählt „Hinzufügen“ die Transportunternehmen, die Sie interessieren. Die Liniensuche beschränkt sich auf diese."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app covers all of Switzerland: in the list of lines, “Add” picks the operators you care about. Line search is limited to them."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app covers all of Switzerland: in the list of lines, ‘Add’ picks the operators you care about. Line search is limited to them."
+          }
+        }
+      }
+    },
+    "L'essentiel de l'app, et ce qui ne se voit pas au premier coup d'œil. Les encadrés à la main se touchent : essayez-les !" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wichtigste der App, und was man nicht auf den ersten Blick sieht. Die Felder mit einer Hand lassen sich antippen: Probieren Sie es aus!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The essentials of the app, and what isn’t obvious at first glance. The boxes with a hand can be tapped: try them!"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The essentials of the app, and what isn’t obvious at first glance. The boxes with a hand can be tapped: try them!"
+          }
+        }
+      }
+    },
+    "L'essentiel, et ce qui ne se voit pas." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wichtigste, und was man nicht sieht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The essentials, and what isn’t obvious."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The essentials, and what isn’t obvious."
+          }
+        }
+      }
+    },
+    "L'icône à droite d'un résultat montre où il se trouve, avec Y aller et Partir d'ici. L'étoile l'ajoute à vos favoris." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Symbol rechts neben einem Ergebnis zeigt, wo es liegt, mit Dorthin und Von hier. Der Stern fügt es Ihren Favoriten hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The icon to the right of a result shows where it is, with Go There and Leave from Here. The star adds it to your favorites."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The icon to the right of a result shows where it is, with Go There and Leave from Here. The star adds it to your favourites."
+          }
+        }
+      }
+    },
     "L'info trafic %@ reste toujours disponible dans l'onglet Explorer." : {
       "localizations" : {
         "de" : {
@@ -333,6 +993,138 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ service updates are always available in the Explore tab."
+          }
+        }
+      }
+    },
+    "L'ordre des sections, et celles à masquer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Reihenfolge der Bereiche, und welche ausgeblendet werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The order of the sections, and which ones to hide."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The order of the sections, and which ones to hide."
+          }
+        }
+      }
+    },
+    "L'étape en cours, les comptes à rebours et l'heure d'arrivée, avec une alerte pour monter, descendre et à l'arrivée." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der aktuelle Abschnitt, die Countdowns und die Ankunftszeit, mit einer Warnung zum Einsteigen, zum Aussteigen und bei der Ankunft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current leg, the countdowns and the arrival time, with an alert to get on, to get off and on arrival."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current leg, the countdowns and the arrival time, with an alert to get on, to get off and on arrival."
+          }
+        }
+      }
+    },
+    "La cloche de l'accueil les liste tous : la croix en annule un, l'appui long saute un trajet régulier ce jour-là." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Glocke auf der Startseite listet sie alle auf: Das Kreuz löscht eine, langes Drücken überspringt eine regelmässige Fahrt an diesem Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bell on Home lists them all: the cross cancels one, a long press skips a regular trip that day."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bell on Home lists them all: the cross cancels one, a long press skips a regular trip that day."
+          }
+        }
+      }
+    },
+    "La cloche montre tout ce qui va vous prévenir (voir Rappels et notifications). À gauche, un bouton Info trafic tpg peut s'ajouter dans les paramètres." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Glocke zeigt alles, was Sie benachrichtigen wird (siehe Erinnerungen und Mitteilungen). Links lässt sich in den Einstellungen eine Taste Verkehrsinfo tpg hinzufügen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bell shows everything that will notify you (see Reminders and notifications). On the left, a tpg service updates button can be added in Settings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bell shows everything that will notify you (see Reminders and notifications). On the left, a tpg service updates button can be added in Settings."
+          }
+        }
+      }
+    },
+    "La frise montre lignes, changements, marches et attentes, avec les retards. Le détail ajoute quais, correspondances (une correspondance serrée est signalée) et la carte." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zeitleiste zeigt Linien, Umstiege, Fusswege und Wartezeiten, mit den Verspätungen. Die Details ergänzen Kanten, Anschlüsse (ein knapper Anschluss wird markiert) und die Karte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timeline shows lines, transfers, walks and waits, with delays. The details add platforms, connections (a tight connection is flagged) and the map."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timeline shows lines, changes, walks and waits, with delays. The details add platforms, connections (a tight connection is flagged) and the map."
+          }
+        }
+      }
+    },
+    "La localisation sert aux arrêts proches et aux itinéraires depuis votre position ; les notifications, aux rappels et aux alertes. Les deux se changent à tout moment dans les réglages d'iOS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Standort dient den Haltestellen in der Nähe und den Verbindungen ab Ihrem Standort, die Mitteilungen den Erinnerungen und Warnungen. Beides lässt sich jederzeit in den iOS-Einstellungen ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is used for nearby stops and routes from where you are; notifications, for reminders and alerts. You can change both at any time in iOS Settings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is used for nearby stops and routes from where you are; notifications, for reminders and alerts. You can change both at any time in iOS Settings."
           }
         }
       }
@@ -381,6 +1173,94 @@
         }
       }
     },
+    "Lancer et arrêter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten und beenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start and stop"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start and stop"
+          }
+        }
+      }
+    },
+    "Le bouton d'itinéraire d'un favori ou d'un arrêt de l'accueil propose Partir d'ici, Aller ici, ou Trajet rapide, qui cherche tout de suite depuis votre position. Le menu « … » d'un arrêt propose aussi Partir d'ici et Aller ici." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindungstaste eines Favoriten oder einer Haltestelle auf der Startseite bietet Von hier, Hierhin oder Schnelle Fahrt, die sofort ab Ihrem Standort sucht. Das Menü „…“ einer Haltestelle bietet ebenfalls Von hier und Hierhin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The route button on a favorite or a stop on Home offers Leave from Here, Go Here, or Quick Trip, which searches right away from your location. A stop’s “…” menu also offers Leave from Here and Go Here."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The route button on a favourite or a stop on Home offers Leave from Here, Go Here, or Quick Trip, which searches right away from your location. A stop’s ‘…’ menu also offers Leave from Here and Go Here."
+          }
+        }
+      }
+    },
+    "Le guide de la version 1.2." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anleitung der Version 1.2."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The guide from version 1.2."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The guide from version 1.2."
+          }
+        }
+      }
+    },
+    "Le réseau (toutes les lignes, l'info trafic), vos recherches récentes et les arrêts proches." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Netz (alle Linien, die Verkehrsinfo), Ihre letzten Suchen und die Haltestellen in der Nähe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The network (all lines, service updates), your recent searches and nearby stops."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The network (all lines, service updates), your recent searches and nearby stops."
+          }
+        }
+      }
+    },
     "Le réseau, vos recherches récentes et les arrêts proches dès l'ouverture, avec le champ de recherche en haut" : {
       "localizations" : {
         "de" : {
@@ -403,6 +1283,160 @@
         }
       }
     },
+    "Le sablier, en haut, alterne entre l'heure de départ (12:34) et le temps restant (14')." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sanduhr oben wechselt zwischen der Abfahrtszeit (12:34) und der verbleibenden Zeit (14')."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hourglass at the top switches between the departure time (12:34) and the time remaining (14')."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hourglass at the top switches between the departure time (12:34) and the time remaining (14')."
+          }
+        }
+      }
+    },
+    "Les départs des arrêts proches ou de vos favoris, au choix dans les paramètres ; balayez pour changer d'arrêt. Sur la carte, touchez un arrêt pour ses départs, ou ailleurs pour l'ouvrir en plein écran." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Abfahrten der Haltestellen in der Nähe oder Ihrer Favoriten, wählbar in den Einstellungen; wischen Sie, um die Haltestelle zu wechseln. Auf der Karte tippen Sie auf eine Haltestelle für ihre Abfahrten, oder daneben, um sie im Vollbild zu öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures from nearby stops or from your favorites, as chosen in Settings; swipe to switch stops. On the map, tap a stop for its departures, or elsewhere to open it full screen."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Departures from nearby stops or from your favourites, as chosen in Settings; swipe to switch stops. On the map, tap a stop for its departures, or elsewhere to open it full screen."
+          }
+        }
+      }
+    },
+    "Les départs en temps réel, à trier, filtrer et parcourir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Abfahrten in Echtzeit, zum Sortieren, Filtern und Durchblättern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real-time departures to sort, filter and browse."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real-time departures to sort, filter and browse."
+          }
+        }
+      }
+    },
+    "Les départs proches et vos favoris, vos prochains trajets envoyés par l'iPhone avec le détail des courses, et des complications pour le cadran. Les favoris se modifient sur l'iPhone ; la montre suit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfahrten in der Nähe und Ihre Favoriten, Ihre nächsten Fahrten vom iPhone mit den Kursdetails, und Komplikationen für das Zifferblatt. Die Favoriten ändern Sie auf dem iPhone; die Uhr folgt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby departures and your favorites, your next trips sent from iPhone with service details, and complications for the watch face. Favorites are edited on iPhone; the watch follows."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby departures and your favourites, your next trips sent from iPhone with service details, and complications for the watch face. Favourites are edited on iPhone; the watch follows."
+          }
+        }
+      }
+    },
+    "Les flèches en bas à droite affichent les départs précédents ou suivants ; l'horloge entre elles choisit un jour et une heure." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Pfeile unten rechts zeigen frühere oder spätere Abfahrten; die Uhr dazwischen wählt einen Tag und eine Uhrzeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The arrows at the bottom right show earlier or later departures; the clock between them picks a day and a time."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The arrows at the bottom right show earlier or later departures; the clock between them picks a day and a time."
+          }
+        }
+      }
+    },
+    "Les lignes de vos transporteurs, et le parcours de chaque course." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Linien Ihrer Transportunternehmen, und der Verlauf jedes Kurses."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your operators’ lines, and the route of each service."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your operators’ lines, and the route of each service."
+          }
+        }
+      }
+    },
+    "Les onglets, l'appui long et les favoris." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tabs, langes Drücken und Favoriten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabs, long press and favorites."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabs, long press and favourites."
+          }
+        }
+      }
+    },
     "Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts." : {
       "localizations" : {
         "de" : {
@@ -421,6 +1455,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disruptions from other operators appear on routes, lines and stops."
+          }
+        }
+      }
+    },
+    "Les tpg publient leur info trafic sur leur propre page. Elle s'ouvre depuis Explorer, depuis un bouton de l'accueil à activer dans les paramètres, et sur une course perturbée (5 min de retard ou plus, arrêts sautés, supprimée ou déviée)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die tpg veröffentlichen ihre Verkehrsinfo auf einer eigenen Seite. Sie öffnet sich in Entdecken, über eine Taste auf der Startseite, die Sie in den Einstellungen einschalten, und bei einem gestörten Kurs (ab 5 Min. Verspätung, ausgelassene Haltestellen, ausgefallen oder umgeleitet)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tpg publishes its service updates on its own page. It opens from Explore, from a Home button you can turn on in Settings, and on a disrupted service (5 min late or more, skipped stops, canceled or detoured)."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tpg publishes its service updates on its own page. It opens from Explore, from a Home button you can turn on in Settings, and on a disrupted service (5 min late or more, skipped stops, cancelled or diverted)."
+          }
+        }
+      }
+    },
+    "Lignes et courses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linien und Kurse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lines and services"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lines and services"
+          }
+        }
+      }
+    },
+    "Localisation et notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort und Mitteilungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location and notifications"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location and notifications"
           }
         }
       }
@@ -509,6 +1609,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planned disruptions"
+          }
+        }
+      }
+    },
+    "Prochain trajet, favoris et départs autour de vous." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Fahrt, Favoriten und Abfahrten in Ihrer Nähe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next trip, favorites and departures around you."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next trip, favourites and departures around you."
+          }
+        }
+      }
+    },
+    "Prochains départs (un arrêt choisi, ou le plus proche) et Prochain trajet, aussi sur l'écran verrouillé. Appuyez longuement sur le widget → Modifier le widget pour choisir l'arrêt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Abfahrten (eine gewählte Haltestelle oder die nächstgelegene) und Nächste Fahrt, auch auf dem Sperrbildschirm. Drücken Sie lange auf das Widget → Widget bearbeiten, um die Haltestelle zu wählen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Departures (a chosen stop, or the nearest) and Next Trip, also on the Lock Screen. Long-press the widget → Edit Widget to choose the stop."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Departures (a chosen stop, or the nearest) and Next Trip, also on the Lock Screen. Long-press the widget → Edit Widget to choose the stop."
           }
         }
       }
@@ -607,6 +1751,204 @@
         }
       }
     },
+    "Résultats et détail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnisse und Details"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results and details"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results and details"
+          }
+        }
+      }
+    },
+    "S'il faut marcher jusqu'à l'arrêt, le rappel le dit : « Partir dans 10 min · 5 min à pied »." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müssen Sie zur Haltestelle gehen, sagt es die Erinnerung: „In 10 Min. losgehen · 5 Min. zu Fuss“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you need to walk to the stop, the reminder says so: “Leave in 10 min · 5 min walk”."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you need to walk to the stop, the reminder says so: ‘Leave in 10 min · 5 min walk’."
+          }
+        }
+      }
+    },
+    "Si la localisation est autorisée, l'app reste active pendant le suivi (indicateur bleu) pour savoir où vous en êtes. Cela consomme un peu de batterie." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist der Standort erlaubt, bleibt die App während der Verfolgung aktiv (blaue Anzeige), um zu wissen, wo Sie sind. Das braucht etwas Akku."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If location is allowed, the app stays active during tracking (blue indicator) to know where you are. This uses a little battery."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If location is allowed, the app stays active during tracking (blue indicator) to know where you are. This uses a little battery."
+          }
+        }
+      }
+    },
+    "Suppressions, déviations, travaux : où les voir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausfälle, Umleitungen, Bauarbeiten: wo Sie sie sehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellations, detours, works: where to see them."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellations, diversions, engineering works: where to see them."
+          }
+        }
+      }
+    },
+    "Sur les départs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei den Abfahrten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On departures"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On departures"
+          }
+        }
+      }
+    },
+    "Sur un départ" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei einer Abfahrt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a departure"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a departure"
+          }
+        }
+      }
+    },
+    "Sur un favori ou un arrêt de l'accueil, le bouton d'itinéraire prépare la recherche : partir de là, y aller, ou y aller tout de suite depuis votre position." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei einem Favoriten oder einer Haltestelle auf der Startseite bereitet die Verbindungstaste die Suche vor: von dort losfahren, dorthin fahren oder sofort ab Ihrem Standort dorthin fahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a favorite or a stop on Home, the route button sets up the search: leave from there, go there, or go there right now from your location."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a favourite or a stop on Home, the route button sets up the search: leave from there, go there, or go there right now from your location."
+          }
+        }
+      }
+    },
+    "Touchez Départ ou Arrivée pour un arrêt, une adresse ou un favori ; « Utiliser la position actuelle » part de là où vous êtes. Partez à une heure, ou arrivez avant une heure." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf Abfahrt oder Ankunft für eine Haltestelle, eine Adresse oder einen Favoriten; „Aktuellen Standort verwenden“ startet dort, wo Sie sind. Fahren Sie zu einer Uhrzeit ab, oder kommen Sie vor einer Uhrzeit an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Departure or Arrival for a stop, an address or a favorite; “Use Current Location” starts from where you are. Leave at a time, or arrive by a time."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Departure or Arrival for a stop, an address or a favourite; ‘Use Current Location’ starts from where you are. Leave at a time, or arrive by a time."
+          }
+        }
+      }
+    },
+    "Touchez l'étoile d'un arrêt ou d'un lieu, ou le « + » de Paramètres › Arrêts favoris. Ils apparaissent sur l'accueil et dans l'onglet Itinéraire ; d'un appui long, donnez un nom à un lieu (« Maison », « Travail »)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf den Stern einer Haltestelle oder eines Orts, oder auf das „+“ unter Einstellungen › Lieblingshaltestellen. Sie erscheinen auf der Startseite und im Tab Verbindung; mit langem Drücken geben Sie einem Ort einen Namen („Zuhause“, „Arbeit“)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the star on a stop or a place, or the “+” in Settings › Favorite Stops. They appear on Home and in the Route tab; long-press a place to give it a name (“Home”, “Work”)."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the star on a stop or a place, or the ‘+’ in Settings › Favourite Stops. They appear on Home and in the Route tab; long-press a place to give it a name (‘Home’, ‘Work’)."
+          }
+        }
+      }
+    },
     "Touchez un arrêt pour l'ajouter à vos favoris, et touchez-le à nouveau pour le retirer." : {
       "localizations" : {
         "de" : {
@@ -629,6 +1971,94 @@
         }
       }
     },
+    "Touchez un arrêt pour ses départs, un lieu pour l'itinéraire depuis votre position. Appuyez longuement pour en partir ou y aller." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf eine Haltestelle für ihre Abfahrten, auf einen Ort für die Verbindung ab Ihrem Standort. Drücken Sie lange, um von dort loszufahren oder dorthin zu fahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a stop for its departures, a place for the route from your location. Long-press to leave from there or go there."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a stop for its departures, a place for the route from your location. Long-press to leave from there or go there."
+          }
+        }
+      }
+    },
+    "Touchez-le pour voir toute sa course. Appuyez longuement pour programmer un rappel ou le suivre en direct." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie darauf, um den ganzen Kurs zu sehen. Drücken Sie lange, um eine Erinnerung zu planen oder ihn live zu verfolgen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap it to see its whole service. Long-press to set a reminder or track it live."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap it to see its whole service. Long-press to set a reminder or track it live."
+          }
+        }
+      }
+    },
+    "Tous ses arrêts, la position du véhicule et le tracé sur la carte. Si la course est perturbée, l'information s'affiche en haut (voir Perturbations)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Haltestellen, die Position des Fahrzeugs und der Verlauf auf der Karte. Ist der Kurs gestört, erscheint die Information oben (siehe Störungen)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All its stops, the vehicle’s position and the route on the map. If the service is disrupted, the information appears at the top (see Disruptions)."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All its stops, the vehicle’s position and the route on the map. If the service is disrupted, the information appears at the top (see Disruptions)."
+          }
+        }
+      }
+    },
+    "Tout ce qui vous prévient, expliqué une fois." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles, was Sie benachrichtigt, einmal erklärt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that notifies you, explained once."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that notifies you, explained once."
+          }
+        }
+      }
+    },
     "Travaux, déviations et service restreint annoncés par les transporteurs : sur vos itinéraires, les lignes, vos trajets, le widget et l'Apple Watch" : {
       "localizations" : {
         "de" : {
@@ -647,6 +2077,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Engineering works, diversions and reduced service announced by operators: on your routes, lines and trips, in the widget and on Apple Watch"
+          }
+        }
+      }
+    },
+    "Travaux, déviations, service restreint : publiés par les transporteurs, ils apparaissent sur les itinéraires, les courses, vos trajets, le widget et la montre. Touchez « Perturbation annoncée » pour le détail." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bauarbeiten, Umleitungen, eingeschränkter Betrieb: Von den Transportunternehmen veröffentlicht, erscheinen sie bei Verbindungen, Kursen, Ihren Fahrten, im Widget und auf der Uhr. Tippen Sie auf „Angekündigte Störung“ für die Details."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works, detours, reduced service: published by the operators, they appear on routes, services, your trips, the widget and the watch. Tap “Planned disruption” for details."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engineering works, diversions, reduced service: published by the operators, they appear on routes, services, your trips, the widget and the watch. Tap ‘Planned disruption’ for details."
+          }
+        }
+      }
+    },
+    "Un départ barré est supprimé. Un repère orange signale un parcours modifié, des arrêts non desservis ou un horaire exceptionnel ; ⓘ, une perturbation annoncée." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine durchgestrichene Abfahrt fällt aus. Eine orange Markierung weist auf einen geänderten Verlauf, nicht bediente Haltestellen oder einen Sonderfahrplan hin; ⓘ auf eine angekündigte Störung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A struck-through departure is canceled. An orange mark flags a changed route, skipped stops or a special schedule; ⓘ, a planned disruption."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A struck-through departure is cancelled. An orange mark flags a changed route, skipped stops or a special timetable; ⓘ, a planned disruption."
+          }
+        }
+      }
+    },
+    "Un nom d'arrêt, une adresse, un commerce ou un numéro de ligne. Les résultats se rangent en lignes, vos itinéraires, arrêts et lieux." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Haltestellenname, eine Adresse, ein Geschäft oder eine Liniennummer. Die Ergebnisse sind nach Linien, Ihren Verbindungen, Haltestellen und Orten geordnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A stop name, an address, a business or a line number. Results are grouped into lines, your routes, stops and places."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A stop name, an address, a shop or a line number. Results are grouped into lines, your routes, stops and places."
+          }
+        }
+      }
+    },
+    "Un rappel avant l'heure de partir : son délai se choisit dans chaque trajet régulier, et une fois pour tous les itinéraires enregistrés, dans les paramètres." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Erinnerung, bevor Sie losgehen müssen: Ihr Vorlauf wird in jeder regelmässigen Fahrt gewählt, und einmal für alle gespeicherten Verbindungen, in den Einstellungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reminder before it’s time to leave: its timing is set in each regular trip, and once for all saved routes, in Settings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reminder before it’s time to leave: its timing is set in each regular trip, and once for all saved routes, in Settings."
+          }
+        }
+      }
+    },
+    "Un trajet précis, relu en temps réel à l'approche du départ. Appui long → Autres horaires… pour un horaire proche ; il disparaît 30 jours après l'arrivée." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine bestimmte Fahrt, vor der Abfahrt in Echtzeit neu geprüft. Langes Drücken → Andere Zeiten… für eine Verbindung zu ähnlicher Zeit; sie verschwindet 30 Tage nach der Ankunft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A specific trip, rechecked in real time as departure approaches. Long press → Other Times… for a nearby time; it disappears 30 days after arrival."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A specific trip, rechecked in real time as departure approaches. Long press → Other Times… for a nearby time; it disappears 30 days after arrival."
           }
         }
       }
@@ -695,6 +2235,28 @@
         }
       }
     },
+    "Vos appareils" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Geräte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your devices"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your devices"
+          }
+        }
+      }
+    },
     "Vos arrêts favoris apparaissent sur l'accueil, avec leurs prochains départs." : {
       "localizations" : {
         "de" : {
@@ -713,6 +2275,182 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your favourite stops appear on the home screen, with their next departures."
+          }
+        }
+      }
+    },
+    "Vos trajets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Fahrten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your trips"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your trips"
+          }
+        }
+      }
+    },
+    "Vos trajets de chaque semaine : Trajets → Nouveau trajet régulier, ou Répéter chaque semaine… depuis un itinéraire. Pour un trajet temporaire, choisissez un dernier jour." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre wöchentlichen Fahrten: Fahrten → Neue regelmässige Fahrt, oder Wöchentlich wiederholen… bei einer Verbindung. Für eine vorübergehende Fahrt wählen Sie einen letzten Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your weekly trips: Trips → New Regular Trip, or Repeat Weekly… from a route. For a temporary trip, choose a last day."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your weekly trips: Trips → New Regular Trip, or Repeat Weekly… from a route. For a temporary trip, choose a last day."
+          }
+        }
+      }
+    },
+    "Vos trajets passent par iCloud, pas les réglages de notifications : activez-les sur un seul appareil pour ne pas être prévenu en double. Par défaut, l'iPhone prévient, l'iPad non." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Fahrten laufen über iCloud, die Mitteilungseinstellungen nicht: Schalten Sie sie auf nur einem Gerät ein, um nicht doppelt benachrichtigt zu werden. Standardmässig benachrichtigt das iPhone, das iPad nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your trips sync through iCloud, but notification settings don’t: turn them on on one device only to avoid duplicate alerts. By default, the iPhone notifies you and the iPad doesn’t."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your trips sync through iCloud, but notification settings don’t: turn them on on one device only to avoid duplicate alerts. By default, the iPhone notifies you and the iPad doesn’t."
+          }
+        }
+      }
+    },
+    "Vos trajets réguliers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre regelmässigen Fahrten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your regular trips"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your regular trips"
+          }
+        }
+      }
+    },
+    "Votre prochain trajet régulier ou itinéraire enregistré, en temps réel. L'heure en grand est celle du véhicule ; s'il faut marcher, une ligne à part dit quand partir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre nächste regelmässige Fahrt oder gespeicherte Verbindung, in Echtzeit. Die grosse Zeit ist die des Fahrzeugs; müssen Sie zu Fuss gehen, sagt eine eigene Zeile, wann Sie losgehen sollten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your next regular trip or saved route, in real time. The large time is the vehicle’s; if you need to walk, a separate line says when to leave."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your next regular trip or saved route, in real time. The large time is the vehicle’s; if you need to walk, a separate line says when to leave."
+          }
+        }
+      }
+    },
+    "Widgets et Apple Watch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets und Apple Watch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets and Apple Watch"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets and Apple Watch"
+          }
+        }
+      }
+    },
+    "iCloud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        }
+      }
+    },
+    "iPad, et ce qui suit d'un appareil à l'autre." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad, und was von Gerät zu Gerät mitkommt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad, and what carries over from one device to another."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad, and what carries over from one device to another."
           }
         }
       }
@@ -1878,6 +3616,50 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld/%2$lld dans la minute avant la lecture"
+          }
+        }
+      }
+    },
+    "« Suivre en direct » depuis un itinéraire, le prochain trajet de l'accueil, un trajet enregistré ou l'appui long sur un départ. Le suivi s'arrête de lui-même à l'arrivée." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Live verfolgen“ bei einer Verbindung, der nächsten Fahrt auf der Startseite, einer gespeicherten Fahrt oder mit langem Drücken auf eine Abfahrt. Die Verfolgung endet von selbst bei der Ankunft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Track Live” from a route, the next trip on Home, a saved trip or a long press on a departure. Tracking stops by itself on arrival."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘Track Live’ from a route, the next trip on Home, a saved trip or a long press on a departure. Tracking stops by itself on arrival."
+          }
+        }
+      }
+    },
+    "À activer dans chaque trajet régulier, et dans les paramètres pour les itinéraires enregistrés. iOS ne démarre une activité que l'app ouverte : une notification vous invite à l'ouvrir au bon moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einzuschalten in jeder regelmässigen Fahrt, und in den Einstellungen für gespeicherte Verbindungen. iOS startet eine Aktivität nur bei geöffneter App: Eine Mitteilung lädt Sie im richtigen Moment ein, sie zu öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it on in each regular trip, and in Settings for saved routes. iOS only starts an activity while the app is open: a notification invites you to open it at the right time."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it on in each regular trip, and in Settings for saved routes. iOS only starts an activity while the app is open: a notification invites you to open it at the right time."
           }
         }
       }
@@ -17286,28 +19068,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On request, no fixed timetable"
-          }
-        }
-      }
-    },
-    "Sur un arrêt ou un favori, le bouton d'itinéraire prépare la recherche : partir de là, y aller, ou y aller tout de suite depuis votre position." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei einer Haltestelle oder einem Favoriten bereitet die Verbindungstaste die Suche vor: von dort losfahren, dorthin fahren oder sofort ab Ihrem Standort dorthin fahren."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On a stop or a favorite, the route button sets up the search: leave from there, go there, or go there right now from your location."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On a stop or a favourite, the route button sets up the search: leave from there, go there, or go there right now from your location."
           }
         }
       }
