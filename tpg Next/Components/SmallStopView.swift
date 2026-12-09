@@ -97,6 +97,12 @@ struct SmallStopView: View {
         .periodicRefresh(id: stop, repeats: !testing) { _ in
             refreshDepartures()
         }
+        // Les départs proches de l'accueil disent qui dessert les environs : Explorer peut
+        // proposer d'ajouter ce transporteur (`NearbyOperators`).
+        .onChange(of: stopManager.stopEvents) {
+            guard isHome, distanceFrom != nil, !testing else { return }
+            NearbyOperators.shared.record(sloid: stop.sloid, events: stopManager.stopEvents)
+        }
     }
     
     /// Les départs se replient dans le titre, et en sortent au dépliage : ils rétrécissent vers

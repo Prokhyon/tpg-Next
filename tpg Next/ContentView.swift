@@ -591,10 +591,21 @@ struct ContentView: View {
     ///   tpgnext://tab?name=home|trip|trips|map|search   tpgnext://settings   tpgnext://map   tpgnext://quicktrip?sloid=…   tpgnext://lines   tpgnext://guide[?topic=…]
     ///   tpgnext://stop?…&grouped=1&count=120&filter=5:Vallard,8:douane&open=5
     ///   tpgnext://homelayout   tpgnext://places   tpgnext://seed   tpgnext://appicon   tpgnext://sheet?name=reminder|newRegular|editRegular|avoidLine|operators|flex|reminders
+    ///   tpgnext://wait?seconds=12 : la suite plus tard (le temps qu'un écran charge ses départs).
     private func openDebugURLs() {
         guard let list = ProcessInfo.processInfo.environment["TPG_DEBUG_URLS"] else { return }
-        for url in list.split(separator: " ").compactMap({ URL(string: String($0)) }) {
+        openDebugURLs(list.split(separator: " ").compactMap { URL(string: String($0)) })
+    }
+
+    private func openDebugURLs(_ urls: [URL]) {
+        for (index, url) in urls.enumerated() {
             switch url.host {
+            case "wait":
+                let seconds = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
+                    .flatMap(Double.init) ?? 5
+                let rest = Array(urls.dropFirst(index + 1))
+                DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { openDebugURLs(rest) }
+                return
             case "tab":
                 let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
                 navigationModel.selectedTab = [Tabs.home, .trip, .trips, .map, .search].first { "\($0)" == name } ?? .home

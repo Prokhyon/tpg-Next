@@ -27,6 +27,8 @@ struct SearchView: View {
     @Environment(\.openRoute) private var openRoute
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
+    @AppStorage(SettingKey.declinedOperatorSuggestions) private var declinedOperators = ""
+    private var nearbyOperators = NearbyOperators.shared
 
     @State private var locationManager = LocationManager()
     @State private var locationSearch = LocationSearchViewModel()
@@ -162,6 +164,71 @@ struct SearchView: View {
                 openRoute(.lines)
             }
         }
+        if let suggested = nearbyOperators.suggestion(near: nearbyStops.map(\.sloid),
+                                                      chosen: Set(operators.map(\.id)),
+                                                      declined: Set(declinedOperators.split(separator: ",").map(String.init))) {
+            operatorSuggestion(suggested)
+        }
+    }
+
+    /// Les arrêts proches sont desservis surtout par un transporteur qu'on n'a pas choisi :
+    /// ajouter ses lignes d'un toucher, ou l'écarter pour de bon.
+    private func operatorSuggestion(_ suggested: TransitOperator) -> some View {
+        // « Lausanne, Flon » : la localité avant la virgule, du plus proche arrêt qui en a une
+        // (« Lausanne-Flon », une gare, n'en a pas).
+        let city = nearbyStops.lazy.compactMap { stop -> String? in
+            let parts = stop.name.split(separator: ",", maxSplits: 1)
+            return parts.count == 2 ? String(parts[0]) : nil
+        }.first
+        return HStack(spacing: 12) {
+            Button {
+                withAnimation(.snappy) {
+                    lineOperators = LineOperatorChoice.adding(suggested, to: lineOperators)
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.accentColor)
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Ajouter les lignes \(suggested.shortName)")
+                            .font(.callout.bold())
+                        Group {
+                            if let city {
+                                Text("Vous êtes à \(city) : elles rejoindront vos lignes.")
+                            } else {
+                                Text("Elles desservent les arrêts autour de vous.")
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .foregroundStyle(.primary)
+            Button {
+                withAnimation(.snappy) {
+                    declinedOperators = (declinedOperators.split(separator: ",").map(String.init) + [suggested.id])
+                        .joined(separator: ",")
+                }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.bold())
+                    .foregroundStyle(.secondary)
+                    .frame(width: 30, height: 30)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Ne plus proposer")
+        }
+        .padding(.horizontal, 20)
+        .basicElementBackground(minHeight: 45)
+        .padding(5)
+        .padding(.horizontal)
+        .transition(.opacity.combined(with: .scale(scale: 0.95)))
     }
 
     /// Une tuile du réseau, en carte comme les paramètres et le guide (`BasicCard`) : l'icône et

@@ -115,6 +115,9 @@ final class StopEventParser: OJPParser {
                 if current.operatorName.isEmpty {
                     current.operatorName = OJPOperators.name(forRef: operatorRef) ?? ""
                 }
+                if !operatorRef.isEmpty {
+                    current.operatorRef = operatorRef
+                }
                 events.append(current)
                 event = nil
             } else {

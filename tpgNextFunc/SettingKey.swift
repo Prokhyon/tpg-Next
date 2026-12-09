@@ -50,4 +50,7 @@ public enum SettingKey {
     public static let mapTab = "MapTab"
     /// Le lien vers l'info trafic des tpg dans la barre de l'accueil (à gauche), en plus d'Explorer.
     public static let homeTrafficButton = "HomeTrafficButton"
+    /// Les transporteurs proposés dans Explorer (« Ajouter les lignes … ») et écartés d'une croix :
+    /// identifiants séparés par des virgules. Ils ne sont plus proposés.
+    public static let declinedOperatorSuggestions = "DeclinedOperatorSuggestions"
 }

@@ -10,8 +10,9 @@ import SwiftUI
 import tpgNextFunc
 
 enum LineOperatorChoice {
-    /// Enregistré sous `SettingKey.lineOperators` ; les tpg tant que rien n'est choisi.
-    static let defaultValue = LineDirectory.tpgID
+    /// Enregistré sous `SettingKey.lineOperators` ; tant que rien n'est choisi, de quoi bien
+    /// démarrer à Genève : les tpg, les CFF (Léman Express) et la CGN.
+    static let defaultValue = [LineDirectory.tpgID, "100001", "100143"].joined(separator: ",")
 
     /// Les transporteurs choisis, dans l'ordre du choix. Jamais vide.
     static func operators(from stored: String) -> [TransitOperator] {
@@ -21,6 +22,13 @@ enum LineOperatorChoice {
 
     static func stored(_ operators: [TransitOperator]) -> String {
         operators.map(\.id).joined(separator: ",")
+    }
+
+    /// Le réglage avec un transporteur de plus, à la fin.
+    static func adding(_ transitOperator: TransitOperator, to stored: String) -> String {
+        let current = operators(from: stored)
+        guard !current.contains(transitOperator) else { return stored }
+        return Self.stored(current + [transitOperator])
     }
 
     /// Les lignes de tous les transporteurs choisis (recherche).

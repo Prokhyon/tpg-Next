@@ -45,6 +45,8 @@ public struct StopEvent: Codable, Identifiable, Hashable {
     /// Les perturbations qui touchent la course (`SituationFullRef`), à lire dans
     /// `OJPSituations`. Toujours celles de la dernière réponse.
     public var situationIDs: [String]?
+    /// L'exploitant de la course (`OperatorRef`, « ojp:881 ») : `LineDirectory.operator(ojpRef:)`.
+    public var operatorRef: String?
 
     public var id: String { journeyRef + timetabledTime }
 
