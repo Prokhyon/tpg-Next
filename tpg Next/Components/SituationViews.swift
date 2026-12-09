@@ -165,12 +165,15 @@ struct SituationSheet: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 8)
+                    GuideHelpLink(topic: "disruptions")
+                        .padding(.horizontal, 8)
                 }
                 .padding(.horizontal)
                 .padding(.top, 8)
                 .padding(.bottom, 30)
             }
             .readableScrollContent()
+            .appRouteDestinations()
             .navigationTitle(situation.isIncident ? "Incident" : "Perturbation annoncée")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

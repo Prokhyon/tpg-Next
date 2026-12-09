@@ -763,6 +763,8 @@ struct AgendaEmptyView: View {
                 .prominentButtonStyle()
                 .padding(.top, 4)
             }
+            GuideHelpLink(topic: "trips")
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
         .padding(25)

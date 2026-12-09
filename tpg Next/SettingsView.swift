@@ -38,6 +38,8 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                // L'aide en tête : en bas, après huit sections, personne ne la voyait.
+                helpSection
                 homeSection
                 departuresSection
                 regularTripsSection
@@ -45,7 +47,6 @@ struct SettingsView: View {
                 syncSection
                 appearanceSection
                 tabsSection
-                helpSection
                 Text(verbatim: Self.version)
                     .font(.footnote)
                     .foregroundStyle(.secondary)

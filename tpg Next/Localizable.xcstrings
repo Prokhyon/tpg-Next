@@ -733,6 +733,28 @@
         }
       }
     },
+    "En savoir plus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr erfahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        }
+      }
+    },
     "Favoris et lieux favoris" : {
       "localizations" : {
         "de" : {
@@ -2070,7 +2092,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Works, diversions and reduced service announced by operators: on your routes, lines and trips, in the widget and on Apple Watch"
+            "value" : "Works, detours and reduced service announced by operators: on your routes, lines and trips, in the widget and on Apple Watch"
           }
         },
         "en-GB" : {
@@ -7123,7 +7145,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erste Schritte"
+            "value" : "Der Einstieg"
           }
         },
         "en" : {
