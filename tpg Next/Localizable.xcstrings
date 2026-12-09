@@ -161,6 +161,28 @@
         }
       }
     },
+    "Ajouter des favoris" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add favorites"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add favourites"
+          }
+        }
+      }
+    },
     "Ajouter des lieux" : {
       "localizations" : {
         "de" : {
@@ -179,6 +201,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Places"
+          }
+        }
+      }
+    },
+    "Arrêts, lignes et couleurs des lignes de toute la Suisse au 1er décembre 2026" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen, Linien und Linienfarben der ganzen Schweiz, Stand 1. Dezember 2026"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, lines and line colors across Switzerland as of December 1, 2026"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops, lines and line colours across Switzerland as of 1 December 2026"
+          }
+        }
+      }
+    },
+    "Données à jour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelle Daten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up-to-date data"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up-to-date data"
           }
         }
       }
@@ -227,6 +293,28 @@
         }
       }
     },
+    "Info trafic tpg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkehrsinfo tpg"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tpg service updates"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tpg service updates"
+          }
+        }
+      }
+    },
     "L'info trafic %@ reste toujours disponible dans l'onglet Explorer." : {
       "localizations" : {
         "de" : {
@@ -249,6 +337,28 @@
         }
       }
     },
+    "La page des tpg à portée de main : dans l'onglet Explorer, en bouton sur l'accueil (Paramètres › Accueil) et sur une ligne quand votre course est perturbée" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite der tpg immer zur Hand: im Tab „Entdecken“, als Schaltfläche auf dem Start (Einstellungen › Start) und bei einer Linie, wenn Ihre Fahrt gestört ist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tpg page close at hand: in the Explore tab, as a Home button (Settings › Home) and on a line page when your trip is disrupted"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tpg page close at hand: in the Explore tab, as a Home button (Settings › Home) and on a line page when your trip is disrupted"
+          }
+        }
+      }
+    },
     "La page du transporteur" : {
       "localizations" : {
         "de" : {
@@ -267,6 +377,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The operator's page"
+          }
+        }
+      }
+    },
+    "Le réseau, vos recherches récentes et les arrêts proches dès l'ouverture, avec le champ de recherche en haut" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Netz, Ihre letzten Suchen und Haltestellen in der Nähe auf einen Blick, mit dem Suchfeld oben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The network, your recent searches and nearby stops at a glance, with the search field at the top"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The network, your recent searches and nearby stops at a glance, with the search field at the top"
           }
         }
       }
@@ -355,6 +487,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disruption on your trip"
+          }
+        }
+      }
+    },
+    "Perturbations annoncées" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angekündigte Störungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned disruptions"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned disruptions"
           }
         }
       }
@@ -475,6 +629,28 @@
         }
       }
     },
+    "Travaux, déviations et service restreint annoncés par les transporteurs : sur vos itinéraires, les lignes, vos trajets, le widget et l'Apple Watch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bauarbeiten, Umleitungen und eingeschränkter Betrieb, von den Transportunternehmen angekündigt: in Ihren Verbindungen, bei den Linien, in Ihren Fahrten, im Widget und auf der Apple Watch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works, diversions and reduced service announced by operators: on your routes, lines and trips, in the widget and on Apple Watch"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engineering works, diversions and reduced service announced by operators: on your routes, lines and trips, in the widget and on Apple Watch"
+          }
+        }
+      }
+    },
     "Une adresse, un commerce, un lieu de Plans : touchez-le pour l'ajouter à vos favoris, et touchez-le à nouveau pour le retirer." : {
       "localizations" : {
         "de" : {
@@ -493,6 +669,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "An address, a shop, a place from Maps: tap it to add it to your favourites, and tap it again to remove it."
+          }
+        }
+      }
+    },
+    "Une page pour ajouter vos arrêts et lieux favoris d'un toucher, depuis l'accueil ou les Paramètres" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Seite, um Lieblingshaltestellen und -orte mit einem Tippen hinzuzufügen, über den Start oder die Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A page to add favorite stops and places with a tap, from Home or Settings"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A page to add favourite stops and places with a tap, from Home or Settings"
           }
         }
       }
