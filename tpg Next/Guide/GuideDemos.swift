@@ -487,13 +487,17 @@ private struct StopPageDemo: View {
                                           showsFilters = false
                                           showsTimeSheet.toggle()
                                       }
-                                  })
+                                  },
+                                  showsSortAndFilter: goal == .sortAndFilter,
+                                  showsTimeShift: goal == .earlierLater)
                     .padding(.horizontal, -8)
                 }
             }
         } else {
             StopFloatingControls(isGroupedByLine: byLine, toggleGrouping: toggleGrouping,
-                                 showsFilters: $showsFilters, isFiltered: $isFiltered, moveTime: moveTime)
+                                 showsFilters: $showsFilters, isFiltered: $isFiltered, moveTime: moveTime,
+                                 showsSortAndFilter: goal == .sortAndFilter,
+                                 showsTimeShift: goal == .earlierLater)
                 .padding(.horizontal, -10)
                 .padding(.vertical, 6)
         }

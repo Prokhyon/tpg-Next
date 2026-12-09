@@ -672,9 +672,12 @@ struct ContentView: View {
                 }
                 Task { @MainActor in await seedCaptureData(names: names, pairs: pairs) }
             case "guide":
-                // tpgnext://guide, ou tpgnext://guide?topic=stop pour une rubrique.
-                let topic = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
-                navigationModel.open(topic.map { .userGuideTopic(id: $0) } ?? .userGuide, in: navigationModel.selectedTab)
+                // tpgnext://guide, ou tpgnext://guide?topic=stop pour une rubrique, &entry=… pour
+                // y descendre jusqu'à un point (son titre).
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                let topic = items.first { $0.name == "topic" }?.value
+                let entry = items.first { $0.name == "entry" }?.value
+                navigationModel.open(topic.map { .userGuideTopic(id: $0, entry: entry) } ?? .userGuide, in: navigationModel.selectedTab)
             default:
                 if url.host == "stop" {
                     // Captures : départs groupés, filtre ouvert sur quelques directions.

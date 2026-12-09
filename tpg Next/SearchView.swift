@@ -53,18 +53,6 @@ struct SearchView: View {
             .padding(.bottom, 40)
         }
         .readableScrollContent()
-        .overlay(alignment: .top) {
-            BackdropBlurView(radius: 5)
-                .frame(height: 70)
-                .mask {
-                    Rectangle()
-                        .overlay(alignment: .top) {
-                            ScrollMask(leading: true, vertical: true, gradientLength: 70)
-                        }
-                }
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-        }
         .navigationTitle("Explorer") // Set back button text
         .scrollDismissesKeyboard(.immediately)
         .searchingStops(query, results: $stopResults)
@@ -81,8 +69,24 @@ struct SearchView: View {
                 .searchable(text: Bindable(navigationModel).searchQuery,
                             placement: .navigationBarDrawer(displayMode: .always),
                             prompt: Text("Arrêts, lieux, itinéraires"))
+                // Avec le champ toujours visible, iOS 26 ouvre la page titre réduit ; il ne se
+                // déplie qu'en tirant vers le bas. On fait ce geste une fois, à l'arrivée.
+                .background { LargeTitleExpander() }
         } else {
+            // Avant iOS 26 : le flou sous la barre, que le système pose lui-même ensuite.
             searchView
+                .overlay(alignment: .top) {
+                    BackdropBlurView(radius: 5)
+                        .frame(height: 70)
+                        .mask {
+                            Rectangle()
+                                .overlay(alignment: .top) {
+                                    ScrollMask(leading: true, vertical: true, gradientLength: 70)
+                                }
+                        }
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                }
         }
     }
 
@@ -499,4 +503,53 @@ struct SearchView: View {
 #Preview("Recherche — iPad", traits: .iPadLandscape) {
     SearchView()
         .previewEnvironment(savedTrips: PreviewData.trips)
+}
+
+/// Déplie le grand titre d'une page dont le champ de recherche reste visible : iOS 26 l'ouvre
+/// réduit. Posé en fond de la page, il cherche la liste qui défile et la tire un instant vers le
+/// bas, comme le doigt, une seule fois.
+private struct LargeTitleExpander: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView { Probe() }
+    func updateUIView(_ uiView: UIView, context: Context) {}
+
+    private final class Probe: UIView {
+        private var done = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil, !done else { return }
+            done = true
+            DispatchQueue.main.async { [weak self] in self?.expand() }
+        }
+
+        private func expand() {
+            guard let scrollView = Self.scrollView(near: self) else { return }
+            let top = -scrollView.adjustedContentInset.top
+            guard scrollView.contentOffset.y <= top + 1 else { return }
+            scrollView.setContentOffset(CGPoint(x: 0, y: top - 60), animated: false)
+            // Puis le doigt se relâche : la liste revient sous la barre, titre déplié.
+            DispatchQueue.main.async {
+                scrollView.layoutIfNeeded()
+                scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
+            }
+        }
+
+        /// La première liste qui défile parmi les vues sœurs de ses ancêtres.
+        private static func scrollView(near view: UIView) -> UIScrollView? {
+            var node: UIView? = view.superview
+            while let current = node {
+                if let found = first(in: current) { return found }
+                node = current.superview
+            }
+            return nil
+        }
+
+        private static func first(in view: UIView) -> UIScrollView? {
+            if let scrollView = view as? UIScrollView, !(scrollView is UITextView) { return scrollView }
+            for subview in view.subviews {
+                if let found = first(in: subview) { return found }
+            }
+            return nil
+        }
+    }
 }
