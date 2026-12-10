@@ -55,7 +55,6 @@ struct SearchView: View {
             .padding(.bottom, 40)
         }
         .readableScrollContent()
-        .navigationTitle("Explorer") // Set back button text
         .scrollDismissesKeyboard(.immediately)
         .searchingStops(query, results: $stopResults)
         .onChange(of: query, initial: true) { locationSearch.searchQuery = query }
@@ -66,7 +65,10 @@ struct SearchView: View {
         .sheet(item: $trafficPage) { SafariView(url: $0.url).ignoresSafeArea() }
 
         if #available(iOS 26, *) {
-            searchView
+            VStack {
+                searchView
+            }
+            .navigationTitle("Explorer")
                 // Le champ en haut, toujours visible, sans clavier à l'arrivée : on voit d'abord la page.
                 .searchable(text: Bindable(navigationModel).searchQuery,
                             placement: .navigationBarDrawer(displayMode: .always),
@@ -77,6 +79,7 @@ struct SearchView: View {
         } else {
             // Avant iOS 26 : le flou sous la barre, que le système pose lui-même ensuite.
             searchView
+                .navigationTitle("Explorer")
                 .overlay(alignment: .top) {
                     BackdropBlurView(radius: 5)
                         .frame(height: 70)
