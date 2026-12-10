@@ -86,6 +86,19 @@ public func isIncidentAttribute(_ code: String) -> Bool {
     code.contains("_IncidentTrip")
 }
 
+/// Les symboles de ce qu'un départ signale de sa course, les mêmes sur l'iPhone et la montre.
+/// Chacun le sien : le triangle est réservé aux incidents publiés (`TrafficSituation`).
+public enum JourneyMarkSymbol {
+    /// D'autres arrêts sont sautés : le panneau de déviation.
+    public static let routeChanged = "arrow.triangle.turn.up.right.diamond.fill"
+    /// La course ne circule qu'un seul jour de l'horaire.
+    public static let exceptional = "calendar.badge.exclamationmark"
+    /// Aucun arrêt de la course n'est desservi.
+    public static let cancelled = "xmark.circle.fill"
+    /// La course saute l'arrêt affiché.
+    public static let notServing = "nosign"
+}
+
 /// Accès au quai pour les personnes à mobilité réduite (`NameSuffix` d'un arrêt en OJP 2.0).
 public enum QuayAccess: String, Codable, Hashable, CaseIterable {
     case withoutAssistance = "PLATFORM_ACCESS_WITHOUT_ASSISTANCE"

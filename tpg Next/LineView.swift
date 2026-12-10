@@ -65,6 +65,8 @@ struct LineView: View {
     @Environment(\.layout) private var layout
     /// Sur grand écran, l'arrêt dont la moitié droite montre les prochains passages.
     @State private var selectedStop: LineEvent?
+    /// La bulle de marque dont l'explication est dépliée sous le titre.
+    @State private var expandedMark: JourneyMark?
     @Environment(StopStore.self) var stopStore
     @Environment(FavoritesViewModel.self) var favoritesViewModel
     @Environment(\.openRoute) private var openRoute
@@ -129,8 +131,15 @@ struct LineView: View {
                                     }
                                 }
                             }
+                            // Le premier arrêt sous le titre et tout ce qui s'y ajoute (marques,
+                            // perturbations, info trafic).
                             .contentMargins(.top, max(95.0, titleBottom - listTop + 14), for: .automatic)
-                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).minY + $0.safeAreaInsets.top } action: { listTop = $0 }
+                            // Le haut visible de la liste, là où la marge commence. La zone sûre que
+                            // rapporte la liste n'y est pas ajoutée : sous iOS 26, elle valait la barre
+                            // du haut (116 points) sans décaler le contenu, et la marge retombait à son
+                            // minimum, sous les bulles. Une liste qui passe sous la barre commence, elle,
+                            // en haut de la colonne.
+                            .onGeometryChange(for: CGFloat.self) { max(0, $0.frame(in: .named(Self.columnSpace)).minY) } action: { listTop = $0 }
                             .readableScrollContent()
                             .refreshable {
                                 getLineEvents(for: stopEvent)
@@ -197,6 +206,12 @@ struct LineView: View {
                                     .offset(x: -50)
                                 Spacer()
                             }
+                            // Chaque symbole de la rangée du départ, nommé, et expliqué d'un toucher.
+                            // Au-dessus des suivantes, pour que l'explication dépliée les recouvre.
+                            JourneyMarksRow(marks: JourneyMark.marks(for: stopEvent, events: lineEvents, service: journey.service),
+                                            expanded: $expandedMark)
+                                .padding(.horizontal, 15)
+                                .zIndex(1)
                             // Les tpg ne publient pas leurs perturbations : leur page, en dernier dans
                             // celles d'OJP quand il y en a, sinon seule quand la course est perturbée.
                             let trafficPage = OperatorTrafficPage.page(forOperatorName: operatorName)

@@ -195,7 +195,7 @@ private struct VehicleLegView: View {
             LegStopLine(stop: leg.legAlightStopName, quay: leg.legAlightQuay,
                         timetabled: leg.legAlightTimetableTime, estimated: leg.legAlightEstimatedTime)
             if leg.hasIncident {
-                Label("Parcours modifié", systemImage: "exclamationmark.triangle.fill")
+                Label("Parcours modifié", systemImage: JourneyMarkSymbol.routeChanged)
                     .font(.caption2)
                     .foregroundStyle(.orange)
             }

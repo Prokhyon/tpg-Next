@@ -200,23 +200,10 @@ struct VehicleInfoPanel: View {
     private var chipRow: some View {
         let service = journey.service
         return HStack(spacing: 8) {
-            // Un incident ne supprime souvent qu'une partie de la course : le bus peut sauter
-            // l'arrêt de départ et rouler ailleurs, ou le desservir et sauter d'autres arrêts.
-            if journeyIsCancelled {
-                InfoChip(text: "Course supprimée", systemImage: "exclamationmark.triangle.fill", tint: .red)
-            } else if stopEvent.cancelled {
-                InfoChip(text: "Ne passe pas à cet arrêt", systemImage: "exclamationmark.triangle.fill", tint: .red)
-            } else if service?.hasIncident == true || stopEvent.routeChanged {
-                InfoChip(text: "Parcours modifié", systemImage: "exclamationmark.triangle.fill", tint: .orange)
-            }
-            if stopEvent.exceptional {
-                InfoChip(text: "Horaire exceptionnel", systemImage: "calendar.badge.exclamationmark", tint: .orange)
-            }
+            // Suppression, parcours modifié, horaire exceptionnel : en bulles sous le titre de la
+            // ligne (`JourneyMarksRow`), avec leur explication.
             if service?.hasLowFloor == true || stopEvent.hasLowFloor {
                 InfoChip(text: "Plancher bas", systemImage: "arrow.down.to.line")
-            }
-            if let skipped = skippedStopsCount, skipped > 0 {
-                InfoChip(text: "\(skipped) arrêts non desservis", systemImage: "nosign", tint: .red)
             }
             if let number = service?.trainNumber, !number.isEmpty {
                 InfoChip(text: "Course \(number)", systemImage: "number")
@@ -234,14 +221,6 @@ struct VehicleInfoPanel: View {
         return upcomingStops.first
     }
 
-    /// Aucun arrêt de la course n'est desservi.
-    private var journeyIsCancelled: Bool {
-        !journey.events.isEmpty && journey.events.allSatisfy { $0.isCancelled == true }
-    }
-
-    private var skippedStopsCount: Int? {
-        journey.events.isEmpty ? nil : journey.events.filter { $0.isCancelled == true }.count
-    }
 }
 
 /// Un arrêt de la ligne sélectionné : tous ses départs, filtrables par ligne.

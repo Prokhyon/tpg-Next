@@ -42,7 +42,7 @@ struct TripElementView: View {
                     Image(systemName: "timer")
                     Text(": \(durationText(event.duration))")
                     if event.legs.contains(where: \.hasIncident) {
-                        Image(systemName: "exclamationmark.triangle.fill")
+                        Image(systemName: JourneyMarkSymbol.routeChanged)
                             .foregroundStyle(.orange)
                             .padding(.leading, 4)
                             .accessibilityLabel("Parcours modifié")

@@ -19236,6 +19236,94 @@
           }
         }
       }
+    },
+    "Aucun arrêt de cette course n'est desservi." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Kurs bedient keine einzige Haltestelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of this service’s stops are served."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of this service’s stops are served."
+          }
+        }
+      }
+    },
+    "La course circule, mais saute cet arrêt : les arrêts barrés dans la liste ne sont pas desservis." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kurs verkehrt, hält aber nicht an dieser Haltestelle: Durchgestrichene Haltestellen in der Liste werden nicht bedient."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
+          }
+        }
+      }
+    },
+    "La course dessert cet arrêt mais en saute d'autres, barrés dans la liste : déviation, travaux ou incident." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kurs hält an dieser Haltestelle, lässt aber andere aus, die in der Liste durchgestrichen sind: Umleitung, Bauarbeiten oder Störung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service stops here but skips other stops, crossed out in the list: a detour, construction or an incident."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service stops here but skips other stops, crossed out in the list: a diversion, engineering works or an incident."
+          }
+        }
+      }
+    },
+    "Cette course ne circule que ce jour-là : souvent une déviation ou une course ajoutée. Le transporteur n'en précise pas la raison." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Kurs verkehrt nur an diesem Tag: oft eine Umleitung oder ein zusätzlicher Kurs. Das Transportunternehmen nennt den Grund nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service runs on that day only: often a detour or an added service. The operator doesn’t say why."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service runs on that day only: often a diversion or an added service. The operator doesn’t say why."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

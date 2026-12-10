@@ -206,7 +206,7 @@ struct SituationMark: View {
 
     var body: some View {
         if let situation = OJPSituations.shared.situations(for: ids).first {
-            Image(systemName: situation.isIncident ? "exclamationmark.triangle.fill" : "info.circle.fill")
+            Image(systemName: situation.markSymbol)
                 .font(.caption)
                 .foregroundStyle(situation.tint)
                 .accessibilityLabel(situation.isIncident ? "Incident sur la ligne" : "Perturbation annoncée")
@@ -217,6 +217,13 @@ struct SituationMark: View {
 extension TrafficSituation {
     /// Survenue plutôt qu'annoncée (travaux) : SIRI le dit par `Planned`.
     var isIncident: Bool { isPlanned != true }
+
+    /// Le repère d'un départ, et de sa bulle sur la page de la ligne : le triangle pour un
+    /// incident, le cercle d'information pour une perturbation annoncée. La cause (`symbol`)
+    /// est sur la fiche.
+    var markSymbol: String {
+        isIncident ? "exclamationmark.triangle.fill" : "info.circle.fill"
+    }
 
     var tint: Color {
         if severity == .severe { return .red }
@@ -389,7 +396,7 @@ struct LineSituationsBanner: View {
             if situations.count == 1 { selected = first } else { showsAll = true }
         } label: {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: first.symbol)
+                Image(systemName: first.markSymbol)
                     .font(.title3)
                     .foregroundStyle(first.tint)
                 VStack(alignment: .leading, spacing: 2) {
@@ -464,7 +471,7 @@ struct LineSituationsBanner: View {
             withAnimation(.snappy) { expanded.toggle() }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: first.symbol)
+                Image(systemName: first.markSymbol)
                     .foregroundStyle(first.tint)
                 if situations.count > 1 {
                     Text("\(situations.count) perturbations")

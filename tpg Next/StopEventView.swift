@@ -65,19 +65,20 @@ struct StopEventView: View  {
     }
 }
 
-/// Repère orange, sans barrer le départ : la course dessert l'arrêt mais en saute d'autres,
-/// ou suit un horaire exceptionnel (course d'un seul jour, souvent une déviation).
+/// Repère orange, sans barrer le départ : la course dessert l'arrêt mais en saute d'autres
+/// (panneau de déviation), ou suit un horaire exceptionnel (course d'un seul jour). Chacun est
+/// expliqué par une bulle sur la page de la ligne (`JourneyMarksRow`).
 private struct RouteChangedIcon: View {
     let event: StopEvent
 
     var body: some View {
         if event.routeChanged {
-            Image(systemName: "exclamationmark.triangle.fill")
+            Image(systemName: JourneyMarkSymbol.routeChanged)
                 .font(.caption)
                 .foregroundStyle(.orange)
                 .accessibilityLabel("Parcours modifié")
         } else if event.exceptional {
-            Image(systemName: "calendar.badge.exclamationmark")
+            Image(systemName: JourneyMarkSymbol.exceptional)
                 .font(.caption)
                 .foregroundStyle(.orange)
                 .accessibilityLabel("Horaire exceptionnel")

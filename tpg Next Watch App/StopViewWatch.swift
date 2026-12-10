@@ -88,12 +88,12 @@ struct RouteChangedIcon: View {
 
     var body: some View {
         if event.routeChanged {
-            Image(systemName: "exclamationmark.triangle.fill")
+            Image(systemName: JourneyMarkSymbol.routeChanged)
                 .font(.caption)
                 .foregroundStyle(.orange)
                 .accessibilityLabel("Parcours modifié")
         } else if event.exceptional {
-            Image(systemName: "calendar.badge.exclamationmark")
+            Image(systemName: JourneyMarkSymbol.exceptional)
                 .font(.caption)
                 .foregroundStyle(.orange)
                 .accessibilityLabel("Horaire exceptionnel")
