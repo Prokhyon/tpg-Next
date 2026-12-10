@@ -128,14 +128,14 @@ struct JourneyView: View {
     /// Même ordre que l'iPhone (`LineDetailPane`) : la suppression avant le parcours modifié.
     @ViewBuilder private var disruption: some View {
         if !events.isEmpty, events.allSatisfy({ $0.isCancelled == true }) {
-            DisruptionLabel(text: "Course supprimée", systemImage: "exclamationmark.triangle.fill", tint: .red)
+            DisruptionLabel(text: "Course supprimée", systemImage: JourneyMarkSymbol.cancelled, tint: .red)
         } else if stopEvent.cancelled {
-            DisruptionLabel(text: "Ne passe pas à cet arrêt", systemImage: "exclamationmark.triangle.fill", tint: .red)
+            DisruptionLabel(text: "Ne passe pas à cet arrêt", systemImage: JourneyMarkSymbol.notServing, tint: .red)
         } else if service?.hasIncident == true || stopEvent.routeChanged {
-            DisruptionLabel(text: "Parcours modifié", systemImage: "exclamationmark.triangle.fill", tint: .orange)
+            DisruptionLabel(text: "Parcours modifié", systemImage: JourneyMarkSymbol.routeChanged, tint: .orange)
         }
         if stopEvent.exceptional {
-            DisruptionLabel(text: "Horaire exceptionnel", systemImage: "calendar.badge.exclamationmark", tint: .orange)
+            DisruptionLabel(text: "Horaire exceptionnel", systemImage: JourneyMarkSymbol.exceptional, tint: .orange)
         }
     }
 

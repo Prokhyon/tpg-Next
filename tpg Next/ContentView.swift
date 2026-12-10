@@ -657,7 +657,13 @@ struct ContentView: View {
                     navigationModel.selectedTab = .home
                     if host == "quaymap" {
                         navigationModel.open(.stopMap(quays: result.quays, sloid: stop.sloid, name: stop.name), in: .home)
-                    } else if let event = result.events.first(where: { $0.lineName == value("line") && !$0.cancelled }) ?? result.events.first {
+                    } else if var event = result.events.first(where: { $0.lineName == value("line") && !$0.cancelled }) ?? result.events.first {
+                        // `marks=routeChanged,exceptional,notServing` : ces marques forcées sur la
+                        // course, pour voir leurs bulles sans attendre une vraie perturbation.
+                        let marks = Set((value("marks") ?? "").split(separator: ",").map(String.init))
+                        if marks.contains("routeChanged") { event.attributeCodes = (event.attributeCodes ?? []) + ["ojp9200A_R_IncidentTrip305_1"] }
+                        if marks.contains("exceptional") { event.isExceptional = true }
+                        if marks.contains("notServing") { event.isCancelled = true }
                         navigationModel.open(.line(event: event, currentStop: ShortStop(name: stop.name, sloid: stop.sloid)), in: .home)
                     }
                 }
