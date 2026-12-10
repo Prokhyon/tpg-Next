@@ -650,6 +650,7 @@ struct ContentView: View {
                 CaptureOptions.quay = value("quay")
                 CaptureOptions.pitch = value("pitch").flatMap(Double.init)
                 CaptureOptions.distance = value("distance").flatMap(Double.init) ?? 450
+                CaptureOptions.expandedMark = value("expand")
                 Task { @MainActor in
                     for _ in 0..<40 where !stopStore.isLoaded { try? await Task.sleep(for: .milliseconds(250)) }
                     guard let stop = stopStore.findStop(id: value("sloid") ?? ""),

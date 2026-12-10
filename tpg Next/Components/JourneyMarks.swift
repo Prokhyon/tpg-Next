@@ -128,27 +128,27 @@ struct JourneyMarksRow: View {
         }
     }
 
+    /// Dans le style de sa bulle : même symbole, même police, même matière ; des coins arrondis
+    /// plutôt qu'une capsule, le texte tenant sur plusieurs lignes.
     private func explanation(_ mark: JourneyMark) -> some View {
-        Label {
-            Text(mark.explanation)
-                .multilineTextAlignment(.leading)
-        } icon: {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
             Image(systemName: mark.symbol)
                 .foregroundStyle(mark.tint)
+            Text(mark.explanation)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
         }
-        .font(.footnote)
-        .padding(12)
+        .font(.footnote.weight(.medium))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(.thickMaterial)
-                .shadow(color: Color.customShadows, radius: 6, y: 2)
-        }
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         // Sa hauteur à lui, pas celle de la rangée ; 8 points sous elle.
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, rowHeight + 8)
         .contentShape(Rectangle())
         .onTapGesture { withAnimation(.snappy) { expanded = nil } }
+        .accessibilityElement(children: .combine)
         .transition(.opacity)
     }
 }
