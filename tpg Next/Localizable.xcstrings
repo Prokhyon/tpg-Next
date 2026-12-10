@@ -2786,6 +2786,7 @@
       }
     },
     "Aperçu d'un lieu" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3106,6 +3107,7 @@
       }
     },
     "Arrêter" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3211,6 +3213,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nearby Stops"
+          }
+        }
+      }
+    },
+    "Arrêts de toute la Suisse au 1er décembre 2026 ; lignes et couleurs de l'horaire 2027, en vigueur dès le 13 décembre" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltestellen der ganzen Schweiz, Stand 1. Dezember 2026; Linien und Linienfarben des Fahrplans 2027, gültig ab 13. Dezember"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops across Switzerland as of December 1, 2026; lines and line colors for the 2027 timetable, valid from December 13"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops across Switzerland as of 1 December 2026; lines and line colours for the 2027 timetable, valid from 13 December"
           }
         }
       }
@@ -3343,28 +3367,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stops, places, lines and your routes, in a single field."
-          }
-        }
-      }
-    },
-    "Arrêts de toute la Suisse au 1er décembre 2026 ; lignes et couleurs de l'horaire 2027, en vigueur dès le 13 décembre" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haltestellen der ganzen Schweiz, Stand 1. Dezember 2026; Linien und Linienfarben des Fahrplans 2027, gültig ab 13. Dezember"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stops across Switzerland as of December 1, 2026; lines and line colors for the 2027 timetable, valid from December 13"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stops across Switzerland as of 1 December 2026; lines and line colours for the 2027 timetable, valid from 13 December"
           }
         }
       }
@@ -3723,6 +3725,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "None"
+          }
+        }
+      }
+    },
+    "Aucun arrêt de cette course n'est desservi." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Kurs bedient keine einzige Haltestelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of this service’s stops are served."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of this service’s stops are served."
           }
         }
       }
@@ -5349,6 +5373,28 @@
         }
       }
     },
+    "Cette course ne circule que ce jour-là : souvent une déviation ou une course ajoutée. Le transporteur n'en précise pas la raison." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Kurs verkehrt nur an diesem Tag: oft eine Umleitung oder ein zusätzlicher Kurs. Das Transportunternehmen nennt den Grund nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service runs on that day only: often a detour or an added service. The operator doesn’t say why."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service runs on that day only: often a diversion or an added service. The operator doesn’t say why."
+          }
+        }
+      }
+    },
     "Changement sur votre trajet" : {
       "localizations" : {
         "de" : {
@@ -6117,6 +6163,7 @@
       }
     },
     "Créer un trajet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6370,6 +6417,7 @@
       }
     },
     "Date et heure" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6623,6 +6671,7 @@
       }
     },
     "Départ et arrivée" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9768,6 +9817,28 @@
         }
       }
     },
+    "La course circule, mais saute cet arrêt : les arrêts barrés dans la liste ne sont pas desservis." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kurs verkehrt, hält aber nicht an dieser Haltestelle: Durchgestrichene Haltestellen in der Liste werden nicht bedient."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
+          }
+        }
+      }
+    },
     "La course commence à %@." : {
       "localizations" : {
         "de" : {
@@ -9808,6 +9879,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A departure’s service"
+          }
+        }
+      }
+    },
+    "La course dessert cet arrêt mais en saute d'autres, barrés dans la liste : déviation, travaux ou incident." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kurs hält an dieser Haltestelle, lässt aber andere aus, die in der Liste durchgestrichen sind: Umleitung, Bauarbeiten oder Störung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service stops here but skips other stops, crossed out in the list: a detour, construction or an incident."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service stops here but skips other stops, crossed out in the list: a diversion, engineering works or an incident."
           }
         }
       }
@@ -10216,6 +10309,7 @@
       }
     },
     "Le détail" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10656,6 +10750,7 @@
       }
     },
     "Les alertes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10700,6 +10795,7 @@
       }
     },
     "Les départs" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10876,6 +10972,7 @@
       }
     },
     "Les lieux favoris" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11096,6 +11193,7 @@
       }
     },
     "Les résultats" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14077,6 +14175,7 @@
       }
     },
     "Pour un trajet temporaire, choisissez un dernier jour." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14506,6 +14605,7 @@
       }
     },
     "Propre à chaque appareil" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15247,6 +15347,7 @@
       }
     },
     "Réglages" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15451,6 +15552,7 @@
       }
     },
     "Répéter chaque semaine" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16595,28 +16697,6 @@
         }
       }
     },
-    "Sur les départs" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei den Abfahrten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On departures"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On departures"
-          }
-        }
-      }
-    },
     "Sur réservation, pas d'horaire fixe" : {
       "localizations" : {
         "de" : {
@@ -16706,6 +16786,7 @@
       }
     },
     "Temps réel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18022,28 +18103,6 @@
         }
       }
     },
-    "Un départ barré est supprimé. Un repère orange signale un parcours modifié, des arrêts non desservis ou un horaire exceptionnel ; ⓘ, une perturbation annoncée." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine durchgestrichene Abfahrt fällt aus. Eine orange Markierung weist auf einen geänderten Verlauf, nicht bediente Haltestellen oder einen Sonderfahrplan hin; ⓘ auf eine angekündigte Störung."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A struck-through departure is canceled. An orange mark flags a changed route, skipped stops or a special schedule; ⓘ, a planned disruption."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A struck-through departure is cancelled. An orange mark flags a changed route, skipped stops or a special timetable; ⓘ, a planned disruption."
-          }
-        }
-      }
-    },
     "Un itinéraire depuis un arrêt" : {
       "localizations" : {
         "de" : {
@@ -19237,90 +19296,46 @@
         }
       }
     },
-    "Aucun arrêt de cette course n'est desservi." : {
+    "Les symboles des départs" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieser Kurs bedient keine einzige Haltestelle."
+            "value" : "Die Symbole bei den Abfahrten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "None of this service’s stops are served."
+            "value" : "Departure symbols"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "None of this service’s stops are served."
+            "value" : "Departure symbols"
           }
         }
       }
     },
-    "La course circule, mais saute cet arrêt : les arrêts barrés dans la liste ne sont pas desservis." : {
+    "Un départ barré est supprimé." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Kurs verkehrt, hält aber nicht an dieser Haltestelle: Durchgestrichene Haltestellen in der Liste werden nicht bedient."
+            "value" : "Eine durchgestrichene Abfahrt fällt aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
+            "value" : "A struck-through departure is canceled."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The service runs but skips this stop: stops crossed out in the list aren’t served."
-          }
-        }
-      }
-    },
-    "La course dessert cet arrêt mais en saute d'autres, barrés dans la liste : déviation, travaux ou incident." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Kurs hält an dieser Haltestelle, lässt aber andere aus, die in der Liste durchgestrichen sind: Umleitung, Bauarbeiten oder Störung."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The service stops here but skips other stops, crossed out in the list: a detour, construction or an incident."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The service stops here but skips other stops, crossed out in the list: a diversion, engineering works or an incident."
-          }
-        }
-      }
-    },
-    "Cette course ne circule que ce jour-là : souvent une déviation ou une course ajoutée. Le transporteur n'en précise pas la raison." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Kurs verkehrt nur an diesem Tag: oft eine Umleitung oder ein zusätzlicher Kurs. Das Transportunternehmen nennt den Grund nicht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This service runs on that day only: often a detour or an added service. The operator doesn’t say why."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This service runs on that day only: often a diversion or an added service. The operator doesn’t say why."
+            "value" : "A struck-through departure is cancelled."
           }
         }
       }
