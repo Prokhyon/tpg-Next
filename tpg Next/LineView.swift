@@ -212,6 +212,9 @@ struct LineView: View {
                                             expanded: $expandedMark)
                                 .padding(.horizontal, 15)
                                 .zIndex(1)
+                                #if DEBUG
+                                .onAppear { expandedMark = CaptureOptions.expandedMark.flatMap(JourneyMark.init(rawValue:)) }
+                                #endif
                             // Les tpg ne publient pas leurs perturbations : leur page, en dernier dans
                             // celles d'OJP quand il y en a, sinon seule quand la course est perturbée.
                             let trafficPage = OperatorTrafficPage.page(forOperatorName: operatorName)

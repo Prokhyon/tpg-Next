@@ -17,6 +17,8 @@ enum CaptureOptions {
     static var pitch: Double?
     /// `quaymap?distance=900` : la distance de la caméra inclinée, en mètres.
     static var distance: Double = 450
+    /// `firstline?expand=exceptional` : la bulle de cette marque dépliée à l'ouverture de la ligne.
+    static var expandedMark: String?
     /// `quicktrip?select=1` : sur grand écran, le meilleur résultat s'ouvre à droite.
     static var selectsBestTrip = false
 
