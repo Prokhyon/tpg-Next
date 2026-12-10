@@ -185,6 +185,7 @@ private func requestTripInfo(journeyRef: String, operatingDayRef: String, calls:
     <OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
         <OJPRequest>
             <siri:ServiceRequest>
+                \(OJPLanguage.contextXML())
                 <siri:RequestTimestamp>\(requestTimestamp)</siri:RequestTimestamp>
                 <siri:RequestorRef>tpgNext</siri:RequestorRef>
                 <OJPTripInfoRequest>

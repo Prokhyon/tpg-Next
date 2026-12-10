@@ -89,7 +89,7 @@ struct NextTripWidgetView: View {
     /// Ce qui a changé n'est affiché que s'il reste de la place.
     private func card(_ trip: UpcomingTrip, compact: Bool) -> some View {
         ViewThatFits(in: .vertical) {
-            if trip.alert != nil {
+            if trip.alert != nil || trip.disruption != nil {
                 cardContent(trip, compact: compact, showsAlert: true)
             }
             cardContent(trip, compact: compact, showsAlert: false)
@@ -151,6 +151,12 @@ struct NextTripWidgetView: View {
             Label(alert, systemImage: trip.badge?.tone == .critical ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
                 .font(compact ? .caption2 : .caption)
                 .foregroundStyle(trip.badge?.tone == .critical ? Color.red : .orange)
+                .lineLimit(compact ? 1 : 2)
+        } else if showsAlert, let disruption = trip.disruption {
+            // Sans retard ni changement à dire : la perturbation du trajet.
+            Label(disruption.summary, systemImage: disruption.symbol)
+                .font(compact ? .caption2 : .caption)
+                .foregroundStyle(disruption.color)
                 .lineLimit(compact ? 1 : 2)
         }
     }

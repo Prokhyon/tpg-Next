@@ -67,6 +67,27 @@ struct RegularTripTests {
         #expect(regular.minuteOfDay == 17 * 60 + 59)
     }
 
+    /// L'heure se lit sur l'horloge de Genève, même les jours de changement d'heure (23 ou 25 h) :
+    /// un trajet de 15:46 reste à 15:46 le 29 mars et le 25 octobre 2026.
+    @Test func timeOfDaySurvivesClockChanges() throws {
+        let calendar = Calendar.swissTransit
+        var regular = RegularTrip(trip: try tripWithTransfer(), weekdays: Set(Weekday.allCases))
+        regular.minuteOfDay = 15 * 60 + 46
+        for day in ["2026-03-29T00:30:00+01:00", "2026-10-25T00:30:00+02:00", "2026-10-26T00:30:00+01:00"] {
+            let start = try #require(iso8601.date(from: day))
+            let occurrence = try #require(regular.occurrences(after: start, days: 1).first)
+            let time = calendar.dateComponents([.hour, .minute], from: occurrence.target)
+            #expect(time.hour == 15 && time.minute == 46, "\(day)")
+            let next = try #require(Weekday.nextDate(on: regular.weekdays, minuteOfDay: regular.minuteOfDay, after: start))
+            #expect(next == occurrence.target, "\(day)")
+        }
+        // Au-delà de minuit : le lendemain, à l'heure de l'horloge.
+        let eve = try #require(iso8601.date(from: "2026-10-24T12:00:00+02:00"))
+        let night = try #require(calendar.date(minuteOfDay: 24 * 60 + 30, on: eve))
+        #expect(calendar.dayKey(for: night) == "2026-10-25")
+        #expect(calendar.dateComponents([.hour, .minute], from: night) == DateComponents(hour: 0, minute: 30))
+    }
+
     @Test func occurrencesFollowTheWeek() throws {
         var regular = RegularTrip(trip: try tripWithTransfer(), weekdays: [.monday, .wednesday])
         let sunday = try #require(iso8601.date(from: "2026-09-13T08:00:00Z"))

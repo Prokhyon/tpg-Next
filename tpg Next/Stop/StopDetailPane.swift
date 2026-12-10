@@ -240,6 +240,8 @@ struct DepartureDetailPanel: View {
 
             FlowChips(event: event)
 
+            SituationsCard(situations: OJPSituations.shared.situations(for: event.situationIDs))
+
             if event.cancelled, let alternative = nearestServedStop(skipping: currentSloid, in: journey.events, now: now) {
                 ServedAlternativeCard(alternative: alternative, transportType: event.transportType) {
                     openRoute(.stop(name: alternative.stop.stopPointName, sloid: alternative.stop.sloid,
@@ -355,12 +357,12 @@ private struct FlowChips: View {
         let chips = HStack(spacing: 8) {
             // `cancelled` ne dit que l'arrêt affiché : la course peut rouler ailleurs.
             if event.cancelled {
-                InfoChip(text: "Ne passe pas à cet arrêt", systemImage: "exclamationmark.triangle.fill", tint: .red)
+                InfoChip(text: "Ne passe pas à cet arrêt", systemImage: JourneyMarkSymbol.notServing, tint: .red)
             } else if event.routeChanged {
-                InfoChip(text: "Parcours modifié", systemImage: "exclamationmark.triangle.fill", tint: .orange)
+                InfoChip(text: "Parcours modifié", systemImage: JourneyMarkSymbol.routeChanged, tint: .orange)
             }
             if event.exceptional {
-                InfoChip(text: "Horaire exceptionnel", systemImage: "calendar.badge.exclamationmark", tint: .orange)
+                InfoChip(text: "Horaire exceptionnel", systemImage: JourneyMarkSymbol.exceptional, tint: .orange)
             }
             if let access = event.quayAccess {
                 InfoChip(text: access.label, systemImage: access.systemImage)

@@ -14,12 +14,28 @@ Aucun jeu de données national ne donne les couleurs des lignes. Trois sources, 
 3. OpenStreetMap : l'étiquette « colour » des lignes. Données sous licence ODbL :
    « © les contributeurs d'OpenStreetMap » doit figurer dans l'app.
 
+Puis Scripts/line-colors-provisional.csv : des couleurs d'attente, pour les lignes nouvelles
+que search.ch ne colore pas encore (relevées sur tpg.fandom.com pour l'horaire 2027). Elles ne
+servent qu'aux lignes restées sans couleur : dès que search.ch ou OpenStreetMap en donne une,
+elle l'emporte, et le script signale la ligne provisoire devenue inutile.
+
 Enfin, un transporteur dont toutes les lignes trouvées ont la même couleur (CarPostal) la
 donne aux autres.
 
+Les départs demandés à search.ch et l'horaire GTFS suivent la date de référence de
+lines-from-atlas.py (Scripts/timetable.py) : en décembre, l'horaire qui arrive.
+
+Deux façons de relever, pour ménager search.ch :
+- par défaut, les lignes nouvelles seulement : les couleurs de LineColors.json sont gardées, et
+  ne sont demandées que les lignes apparues depuis et celles aux couleurs d'attente. Les lignes
+  restées sans couleur au dernier relevé (colonne « color » vide de line-colors-manual.csv) ne
+  sont pas redemandées. Quelques dizaines de requêtes ; aucune, sans ligne nouvelle.
+- --full : tout redemander (environ 3 000 requêtes), une fois par an, après le changement
+  d'horaire de décembre, quand les couleurs changent vraiment.
+
 À relancer avec les autres scripts (Scripts/update-data.sh), après lines-from-atlas.py :
 
-    python3 Scripts/line-colors.py [--gtfs fichier.zip] [--cache dossier]
+    python3 Scripts/line-colors.py [--full] [--date AAAA-MM-JJ] [--gtfs fichier.zip] [--cache dossier]
 """
 import argparse
 import collections
@@ -36,10 +52,13 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+from timetable import reference_date, timetable_year
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINES = ROOT / "tpgNextFunc" / "Stops Database" / "Lines.json"
 OUTPUT = ROOT / "tpgNextFunc" / "Stops Database" / "LineColors.json"
 MANUAL = ROOT / "Scripts" / "line-colors-manual.csv"
+PROVISIONAL = ROOT / "Scripts" / "line-colors-provisional.csv"
 
 SITE = "https://data.opentransportdata.swiss"
 SEARCH = "https://timetable.search.ch/api/stationboard.json"
@@ -74,8 +93,8 @@ def hex_color(value):
 
 # --- Horaire GTFS : les arrêts de chaque ligne -------------------------------------------------
 
-def latest_gtfs(cache):
-    page = fetch(f"{SITE}/de/dataset/timetable-{datetime.date.today().year}-gtfs2020").decode()
+def latest_gtfs(cache, year):
+    page = fetch(f"{SITE}/de/dataset/timetable-{year}-gtfs2020").decode()
     links = sorted(set(re.findall(r'https://[^"]+/download/(gtfs_fp\d{4}_[\d-]+\.zip)', page)))
     if not links:
         raise SystemExit("Aucun GTFS trouvé sur opentransportdata.swiss")
@@ -164,14 +183,14 @@ class SearchCH:
         seen = {(c.get("line"), c.get("operator"), c.get("color")) for c in answer.get("connections") or []}
         departures = sorted([line, operator or "", color or ""] for line, operator, color in seen if line)
         path.write_text(json.dumps(departures))
-        time.sleep(0.2)
+        # Une requête toutes les demi-secondes : plus vite, search.ch finit par répondre 429.
+        time.sleep(0.5)
         return departures
 
 
-def query_dates():
-    """Un vendredi (avec sa nuit, pour les lignes N), un dimanche, un mercredi, puis un samedi
-    d'hiver pour les lignes saisonnières."""
-    today = datetime.date.today()
+def query_dates(today):
+    """Après `today` : un vendredi (avec sa nuit, pour les lignes N), un dimanche, un mercredi,
+    puis un samedi d'hiver pour les lignes saisonnières."""
 
     def next_weekday(weekday):
         return today + datetime.timedelta(days=(weekday - today.weekday()) % 7 or 7)
@@ -228,15 +247,37 @@ def route_stem(route_id):
     return re.sub(r"-j\d\d-\d+$", "", route_id or "")
 
 
+def provisional_colors():
+    """{(transporteur, numéro): couleur} : les couleurs d'attente de line-colors-provisional.csv."""
+    if not PROVISIONAL.exists():
+        return {}
+    with PROVISIONAL.open(encoding="utf-8") as file:
+        return {(row["operator_id"], row["number"]): hex_color(row["color"])
+                for row in csv.DictReader(file) if hex_color(row["color"])}
+
+
+def uncolored_last_time():
+    """Les lignes restées sans couleur au dernier relevé : la colonne vide de line-colors-manual.csv."""
+    if not MANUAL.exists():
+        return set()
+    with MANUAL.open(encoding="utf-8") as file:
+        return {(row["operator_id"], row["number"]) for row in csv.DictReader(file)
+                if not hex_color(row.get("color"))}
+
+
 # --- Assemblage --------------------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--full", action="store_true",
+                        help="tout redemander à search.ch, pas seulement les lignes nouvelles")
+    parser.add_argument("--date", help="la date des lignes de Lines.json (AAAA-MM-JJ)")
     parser.add_argument("--gtfs", type=pathlib.Path, help="archive GTFS déjà téléchargée")
     parser.add_argument("--cache", type=pathlib.Path,
                         default=pathlib.Path(tempfile.gettempdir()) / "tpg-next-line-colors")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
+    reference = reference_date(args.date)
 
     directory = json.loads(LINES.read_text())
     operators = {o["id"]: o for o in directory["operators"]}
@@ -246,74 +287,94 @@ def main():
     keys = sorted({(line["operator"], line["number"]) for line in lines})
     org_number = {o["id"]: o["ojpRef"].removeprefix("ojp:") for o in directory["operators"]}
 
-    gtfs_path = args.gtfs or latest_gtfs(args.cache)
-    with zipfile.ZipFile(gtfs_path) as archive:
-        routes = list(gtfs_rows(archive, "routes.txt"))
-        agencies = {row["agency_id"]: row["agency_name"] for row in gtfs_rows(archive, "agency.txt")}
-    routes_of_key = collections.defaultdict(set)
-    key_of_gtfs = {(org_number[op], norm(number)): (op, number) for op, number in keys}
-    route_key = {}
-    for route in routes:
-        key = key_of_gtfs.get((route["agency_id"], norm(route["route_short_name"])))
-        if key:
-            routes_of_key[key].add(route["route_id"])
-            route_key[route["route_id"]] = key
-    # Le GTFS range parfois des lignes sous une autre entité du transporteur : les trams des VBZ
-    # sont chez « Verkehrsbetriebe Zürich INFO+ » (3849), pas chez les VBZ (849).
-    for route in routes:
-        if route["route_id"] in route_key:
-            continue
-        agency = agencies.get(route["agency_id"], "")
-        for op, number in keys:
-            if ((op, number) not in routes_of_key and norm(number) == norm(route["route_short_name"])
-                    and agency.startswith(operators[op]["colorName"])):
-                routes_of_key[(op, number)].add(route["route_id"])
-                route_key[route["route_id"]] = (op, number)
-    print(f"{len(routes_of_key)} lignes sur {len(keys)} retrouvées dans le GTFS")
-
-    stops = stops_by_route(gtfs_path, set(route_key), args.cache)
-    stops_of_key = collections.defaultdict(set)
-    for route, key in route_key.items():
-        stops_of_key[key] |= stops.get(route, set())
-    keys_at_stop = collections.defaultdict(set)
-    for key, key_stops in stops_of_key.items():
-        for stop in key_stops:
-            keys_at_stop[stop].add(key)
-
     colors, sources = {}, {}
+    provisional = provisional_colors()
+    # Les lignes que search.ch ne colore pas : on ne les lui redemande pas chaque mois.
+    skip = set()
+    if not args.full:
+        previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+        for key in keys:
+            color = previous.get(key[0], {}).get(key[1])
+            # Une couleur d'attente n'est pas un relevé : on redemande la ligne.
+            if color and key not in provisional:
+                colors[key] = color
+                sources[key] = "relevé précédent"
+        skip = uncolored_last_time()
+    pending = [key for key in keys if key not in colors and key not in skip]
+    print(f"Relevé {'complet' if args.full else 'des lignes nouvelles'} : "
+          f"{len(pending)} lignes à demander sur {len(keys)}")
 
-    # search.ch, date après date pour les lignes encore sans couleur.
-    # Un arrêt essayé pour une ligne ne lui est plus proposé : search.ch ignore certains arrêts
-    # (aucun départ), et le plan suivant les reprendrait. Un second tour passe par d'autres arrêts.
-    search = SearchCH(args.cache)
-    tried = collections.defaultdict(set)
-    dates = query_dates()
-    for date in dates + dates[:2]:
-        wanted = {key: s - tried[key] for key, s in stops_of_key.items() if key not in colors and s - tried[key]}
-        if not wanted:
-            break
-        plan = greedy_cover(wanted)
-        print(f"search.ch, {date} : {len(wanted)} lignes, {len(plan)} arrêts")
-        for stop, covered in plan:
-            departures = search.departures(stop, date)
-            if departures is None:
+    # Sans ligne à demander, ni horaire GTFS ni search.ch.
+    route_key = {}
+    if pending:
+        gtfs_path = args.gtfs or latest_gtfs(args.cache, timetable_year(reference))
+        with zipfile.ZipFile(gtfs_path) as archive:
+            routes = list(gtfs_rows(archive, "routes.txt"))
+            agencies = {row["agency_id"]: row["agency_name"] for row in gtfs_rows(archive, "agency.txt")}
+        routes_of_key = collections.defaultdict(set)
+        key_of_gtfs = {(org_number[op], norm(number)): (op, number) for op, number in keys}
+        route_key = {}
+        for route in routes:
+            key = key_of_gtfs.get((route["agency_id"], norm(route["route_short_name"])))
+            if key:
+                routes_of_key[key].add(route["route_id"])
+                route_key[route["route_id"]] = key
+        # Le GTFS range parfois des lignes sous une autre entité du transporteur : les trams des VBZ
+        # sont chez « Verkehrsbetriebe Zürich INFO+ » (3849), pas chez les VBZ (849).
+        for route in routes:
+            if route["route_id"] in route_key:
                 continue
-            for key in covered:
-                tried[key].add(stop)
-                if key in colors:
+            agency = agencies.get(route["agency_id"], "")
+            for op, number in keys:
+                if ((op, number) not in routes_of_key and norm(number) == norm(route["route_short_name"])
+                        and agency.startswith(operators[op]["colorName"])):
+                    routes_of_key[(op, number)].add(route["route_id"])
+                    route_key[route["route_id"]] = (op, number)
+        print(f"{len(routes_of_key)} lignes sur {len(keys)} retrouvées dans le GTFS")
+
+        stops = stops_by_route(gtfs_path, set(route_key), args.cache)
+        stops_of_key = collections.defaultdict(set)
+        for route, key in route_key.items():
+            stops_of_key[key] |= stops.get(route, set())
+        keys_at_stop = collections.defaultdict(set)
+        for key, key_stops in stops_of_key.items():
+            for stop in key_stops:
+                keys_at_stop[stop].add(key)
+
+        # search.ch, date après date pour les lignes encore sans couleur.
+        # Un arrêt essayé pour une ligne ne lui est plus proposé : search.ch ignore certains arrêts
+        # (aucun départ), et le plan suivant les reprendrait. Un second tour passe par d'autres arrêts.
+        search = SearchCH(args.cache)
+        tried = collections.defaultdict(set)
+        # Une date à venir (le jour du changement d'horaire) compte parmi les jours demandés.
+        today = datetime.date.today()
+        dates = query_dates(reference - datetime.timedelta(days=1) if reference > today else today)
+        for date in dates + dates[:2]:
+            wanted = {key: s - tried[key] for key, s in stops_of_key.items() if key not in colors and key not in skip and s - tried[key]}
+            if not wanted:
+                break
+            plan = greedy_cover(wanted)
+            print(f"search.ch, {date} : {len(wanted)} lignes, {len(plan)} arrêts")
+            for stop, covered in plan:
+                departures = search.departures(stop, date)
+                if departures is None:
                     continue
-                operator, number = key
-                candidates = [d for d in departures if norm(d[0]) == norm(number)]
-                mine = [d for d in candidates if operator_matches(d[1], operators[operator])]
-                # Sans transporteur reconnu, seulement si aucun autre ne fait passer ce numéro ici.
-                others = {k for k in keys_at_stop[stop] if norm(k[1]) == norm(number)} - {key}
-                pool = mine or ([] if others else candidates)
-                found = collections.Counter(c for c in (hex_color(d[2].split("~")[0]) for d in pool) if c)
-                if found:
-                    colors[key] = found.most_common(1)[0][0]
-                    sources[key] = "search.ch"
-        print(f"  {sum(1 for s in sources.values() if s == 'search.ch')} couleurs, "
-              f"{search.requests} requêtes")
+                for key in covered:
+                    tried[key].add(stop)
+                    if key in colors:
+                        continue
+                    operator, number = key
+                    candidates = [d for d in departures if norm(d[0]) == norm(number)]
+                    mine = [d for d in candidates if operator_matches(d[1], operators[operator])]
+                    # Sans transporteur reconnu, seulement si aucun autre ne fait passer ce numéro ici.
+                    others = {k for k in keys_at_stop[stop] if norm(k[1]) == norm(number)} - {key}
+                    pool = mine or ([] if others else candidates)
+                    found = collections.Counter(c for c in (hex_color(d[2].split("~")[0]) for d in pool) if c)
+                    if found:
+                        colors[key] = found.most_common(1)[0][0]
+                        sources[key] = "search.ch"
+            print(f"  {sum(1 for s in sources.values() if s == 'search.ch')} couleurs, "
+                  f"{search.requests} requêtes")
 
     # OpenStreetMap, par l'identifiant GTFS de la ligne, sinon par transporteur et numéro.
     key_of_stem = {}
@@ -343,6 +404,17 @@ def main():
         if key not in colors:
             colors[key] = found.most_common(1)[0][0]
             sources[key] = "OpenStreetMap"
+
+    # Les couleurs d'attente, pour les lignes que rien d'autre ne colore.
+    for key, color in provisional.items():
+        if key not in known:
+            continue
+        if key in colors:
+            print(f"  provisoire inutile : {key[1]} ({operators[key[0]]['shortName']}), "
+                  f"{sources[key]} donne {colors[key]} → à retirer de {PROVISIONAL.name}")
+        else:
+            colors[key] = color
+            sources[key] = "provisoire"
 
     # La couleur de presque toutes les lignes d'un transporteur (le jaune de CarPostal) vaut pour
     # les autres : d'abord dans la même catégorie (les R des CFF), sinon toutes catégories, mais

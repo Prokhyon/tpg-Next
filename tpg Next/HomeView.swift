@@ -29,6 +29,10 @@ struct HomeView: View {
     @State private var nearby = NearbyStops()
     var testing: Bool
     @AppStorage(SettingKey.homeShowsFavorites) var homeFavorites = false
+    @AppStorage(SettingKey.homeTrafficButton) private var showsTrafficButton = false
+    @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
+    /// La page d'info trafic des tpg, ouverte depuis la barre.
+    @State private var trafficPage: OperatorTrafficPage?
     @AppStorage(SettingKey.homeSectionsOrder) private var storedOrder = ""
     @AppStorage(SettingKey.homeHiddenSections) private var storedHidden = ""
 
@@ -121,6 +125,17 @@ struct HomeView: View {
 //            ToolbarItem(placement: .principal) {
 //                Text("")
 //            }
+            // Le lien vers l'info trafic des tpg, si on l'a demandé (Paramètres → Accueil).
+            if showsTrafficButton, let page = OperatorTrafficPage.page(forStoredOperators: lineOperators) {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        trafficPage = page
+                    } label: {
+                        Label("Info trafic \(page.name)", systemImage: "exclamationmark.bubble")
+                    }
+                    .sheet(item: $trafficPage) { SafariView(url: $0.url).ignoresSafeArea() }
+                }
+            }
             // Des éléments de barre, que le système peut poser à la verticale (iPhone Duo).
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

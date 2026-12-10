@@ -27,7 +27,7 @@ public struct HighlightStroke<S: Shape>: View {
     public var body: some View {
         if reduceMotion {
             shape.stroke(gradient(at: .zero), lineWidth: lineWidth)
-                .shadow(color: .accent, radius: 1)
+                .shadow(color: .accentColor, radius: 1)
         } else {
             // L'angle découle de l'heure : l'animation ne repart pas de zéro quand la rangée
             // réapparaît dans une liste, et tous les surlignages tournent ensemble.

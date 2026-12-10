@@ -42,6 +42,11 @@ public struct StopEvent: Codable, Identifiable, Hashable {
     /// L'arrêt de destination (`DestinationStopPointRef`, un sloid, souvent de quai) : son nom
     /// officiel remplace le texte d'OJP (voir `StopNames`).
     public var destinationRef: String?
+    /// Les perturbations qui touchent la course (`SituationFullRef`), à lire dans
+    /// `OJPSituations`. Toujours celles de la dernière réponse.
+    public var situationIDs: [String]?
+    /// L'exploitant de la course (`OperatorRef`, « ojp:881 ») : `LineDirectory.operator(ojpRef:)`.
+    public var operatorRef: String?
 
     public var id: String { journeyRef + timetabledTime }
 
@@ -81,6 +86,19 @@ public func isIncidentAttribute(_ code: String) -> Bool {
     code.contains("_IncidentTrip")
 }
 
+/// Les symboles de ce qu'un départ signale de sa course, les mêmes sur l'iPhone et la montre.
+/// Chacun le sien : le triangle est réservé aux incidents publiés (`TrafficSituation`).
+public enum JourneyMarkSymbol {
+    /// D'autres arrêts sont sautés : le panneau de déviation.
+    public static let routeChanged = "arrow.triangle.turn.up.right.diamond.fill"
+    /// La course ne circule qu'un seul jour de l'horaire.
+    public static let exceptional = "calendar.badge.exclamationmark"
+    /// Aucun arrêt de la course n'est desservi.
+    public static let cancelled = "xmark.circle.fill"
+    /// La course saute l'arrêt affiché.
+    public static let notServing = "nosign"
+}
+
 /// Accès au quai pour les personnes à mobilité réduite (`NameSuffix` d'un arrêt en OJP 2.0).
 public enum QuayAccess: String, Codable, Hashable, CaseIterable {
     case withoutAssistance = "PLATFORM_ACCESS_WITHOUT_ASSISTANCE"
@@ -109,6 +127,7 @@ func stopEventRequestXML(stopName: String, stopSloid: String, count: Int, at dat
     <OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
         <OJPRequest>
             <siri:ServiceRequest>
+                \(OJPLanguage.contextXML())
                 <siri:RequestTimestamp>\(requestTimestamp)</siri:RequestTimestamp>
                 <siri:RequestorRef>tpgNext</siri:RequestorRef>
                 <OJPStopEventRequest>
@@ -172,6 +191,7 @@ public func parseStopEvents(from data: Data, stopCode: String, completion: @esca
 public func parseStopEventsSync(from data: Data, stopCode: String) -> (events: [StopEvent], quays: [Quay], error: ParserError?) {
     let parser = StopEventParser(stopCode: stopCode)
     parser.parse(data)
+    OJPSituations.shared.record(from: data)
     if parser.isUnreadable, parser.error == nil {
         OJPUsage.shared.recordUnreadable("départs")
         return ([], [], .xmlParsingFailed)
@@ -181,7 +201,8 @@ public func parseStopEventsSync(from data: Data, stopCode: String) -> (events: [
 
 
 public func createStopEventFromTripLeg(tripLeg: TripLeg) -> StopEvent {
-    let stopEvent = StopEvent(stopPointName: "", stopId: tripLeg.legBoardStopId, plannedQuay: "", timetabledTime: tripLeg.legBoardTimetableTime, estimatedTime: "", lineName: tripLeg.publishedLineName, origin: "", destination: tripLeg.legDestination, transportType: tripLeg.transportTypeName, operatorName: tripLeg.legOperator, journeyRef: tripLeg.journeyRef, operatingDayRef: tripLeg.resolvedOperatingDayRef)
+    var stopEvent = StopEvent(stopPointName: "", stopId: tripLeg.legBoardStopId, plannedQuay: "", timetabledTime: tripLeg.legBoardTimetableTime, estimatedTime: "", lineName: tripLeg.publishedLineName, origin: "", destination: tripLeg.legDestination, transportType: tripLeg.transportTypeName, operatorName: tripLeg.legOperator, journeyRef: tripLeg.journeyRef, operatingDayRef: tripLeg.resolvedOperatingDayRef)
+    stopEvent.situationIDs = tripLeg.situationIDs
     return stopEvent
 }
 

@@ -214,6 +214,7 @@ final class RegularTripsModel {
             // suite recalculée) : l'itinéraire redemandé depuis le départ n'a plus rien à dire.
             if !TripLiveActivities.shared.isUnderway(occurrence.id) {
                 RegularTripAlerts.notifyChanges(of: trip, occurrence: occurrence, match: match)
+                RegularTripAlerts.notifySituations(of: trip, occurrence: occurrence, match: match)
             }
             await TripLiveActivities.shared.didResolve(occurrence.id, match: match)
             return match

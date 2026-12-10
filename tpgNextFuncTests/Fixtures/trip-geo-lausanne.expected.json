@@ -278,6 +278,9 @@
         "lineRef" : "ojp:91090:_x0020_",
         "operatingDayRef" : "2026-10-02",
         "publishedLineName" : "IR90",
+        "situationIDs" : [
+          "ch:1:sstid:100001:3860203a-eb3e-4635-bb49-4341c3f4580e-1"
+        ],
         "transfer" : false,
         "transferBuffer" : "",
         "transferDuration" : "",

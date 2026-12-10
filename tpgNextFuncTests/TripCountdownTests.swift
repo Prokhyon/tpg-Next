@@ -90,4 +90,19 @@ struct TripCountdownTests {
         #expect(countdown.walkMinutes == nil)
         #expect(countdown.headline(at: noon) == "Départ dans 9 min")
     }
+
+    @Test func aSnapshotKeepsItsDisruption() throws {
+        // Le widget et la montre relisent l'instantané : la perturbation doit y survivre, et un
+        // instantané d'une version précédente (sans elle) rester lisible.
+        var trip = UpcomingTrip.sample(at: noon)
+        trip.disruption = .init(summary: "Travaux à Bern", isIncident: false, isWarning: true, count: 2)
+        let decoded = try JSONDecoder().decode(UpcomingTrip.self, from: JSONEncoder().encode(trip))
+        #expect(decoded.disruption == trip.disruption)
+
+        var old = try JSONSerialization.jsonObject(with: JSONEncoder().encode(trip)) as! [String: Any]
+        old["disruption"] = nil
+        let previous = try JSONDecoder().decode(UpcomingTrip.self, from: JSONSerialization.data(withJSONObject: old))
+        #expect(previous.disruption == nil)
+        #expect(previous.title == trip.title)
+    }
 }

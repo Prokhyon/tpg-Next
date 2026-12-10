@@ -475,6 +475,10 @@ struct SavedTripsAgenda: View {
                 }
             }
         } actions: {
+            // Plus proposé : celles de l'itinéraire qui le remplacerait ne le concernent pas.
+            if case .found(let match, _) = state, match.kind != .alternative {
+                TripSituationsButton(situations: state?.situations ?? [])
+            }
             savedActions(trip, state: state)
         }
         .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 30))
@@ -575,6 +579,7 @@ struct SavedTripsAgenda: View {
                                         state: state, isOpening: opening == occurrence.id,
                                         isLive: liveActivities.isTracking(occurrence.id), isChosen: isChosen)
             } actions: {
+                TripSituationsButton(situations: state?.situations ?? [])
                 if Self.needsAnotherTrip(state) {
                     Button {
                         alternatives = .regular(occurrence)
@@ -758,6 +763,8 @@ struct AgendaEmptyView: View {
                 .prominentButtonStyle()
                 .padding(.top, 4)
             }
+            GuideHelpLink(topic: "trips")
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
         .padding(25)

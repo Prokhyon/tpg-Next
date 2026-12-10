@@ -22,6 +22,9 @@ struct TripLegsList: View {
 
     var body: some View {
         VStack {
+            SituationsCard(situations: OJPSituations.shared.situations(for: fullTrip.legs.map(\.situationIDs)))
+                .padding(.horizontal, 15)
+                .padding(.bottom, 6)
             // Sans code d'arrêt, le lien plantait : la destination est construite dès l'affichage.
             if !fullTrip.geoDeparture && (fullTrip.legs.first?.transfer ?? false || fullTrip.legs.first?.publishedLineName == ""), let startCode = fullTrip.startCode { //Display departure stop input by user, if the first transport is from another stop
                 let route = AppRoute.stop(name: fullTrip.startName, sloid: startCode)

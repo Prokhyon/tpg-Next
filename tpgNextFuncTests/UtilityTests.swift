@@ -6,6 +6,7 @@
 import Foundation
 import CoreLocation
 import Testing
+import UIKit
 @testable import tpgNextFunc
 
 @Suite("Durées ISO 8601")
@@ -219,5 +220,32 @@ struct StopIndexTests {
                           meansOfTransport: "TRAIN", wgs84Coordinates: Coordinates(lon: 6.6291, lat: 46.5168))
         #expect(StopIndex.signature(for: stops) == StopIndex.signature(for: stops))
         #expect(StopIndex.signature(for: stops) != StopIndex.signature(for: renamed))
+    }
+}
+
+@Suite("Icône du mode de transport")
+struct TransportSymbolTests {
+    @Test(arguments: [
+        // Départs : le nom du mode, en allemand quelle que soit la langue.
+        ("Zug", "lightrail.fill"), ("Schiff", "ferry.fill"), ("Bus", "bus.fill"), ("Tram", "tram.fill"),
+        // Itinéraires : la catégorie ou le mode, dans la langue demandée.
+        ("Train", "lightrail.fill"), ("Treno", "lightrail.fill"), ("InterRegio", "lightrail.fill"),
+        ("S-Bahn", "lightrail.fill"), ("Train Express Regional", "lightrail.fill"), ("IR", "lightrail.fill"),
+        ("Metro", "tram.fill.tunnel"), ("Métro", "tram.fill.tunnel"), ("Underground", "tram.fill.tunnel"), ("M", "tram.fill.tunnel"),
+        ("Bateau", "ferry.fill"), ("Boat", "ferry.fill"),
+        ("Standseilbahn", "cablecar.fill"), ("Funiculaire", "cablecar.fill"), ("Luftseilbahn", "cablecar.fill"), ("Télécabine", "cablecar.fill"),
+        ("Expressbus", "bus.fill"), ("Trolleybus", "bus.fill"), ("Strassenbahn", "tram.fill"),
+        // PtMode d'OJP.
+        ("rail", "lightrail.fill"), ("water", "ferry.fill"), ("metro", "tram.fill.tunnel"), ("telecabin", "cablecar.fill"),
+        ("walk", "figure.walk"), ("", "bus.fill"),
+    ])
+    func symbol(_ type: String, _ expected: String) {
+        #expect(transportSymbol(for: type) == expected)
+    }
+
+    @Test func everySymbolExists() {
+        for type in ["Zug", "Schiff", "Bus", "Tram", "Metro", "Standseilbahn", "walk"] {
+            #expect(UIImage(systemName: transportSymbol(for: type)) != nil, "\(type)")
+        }
     }
 }

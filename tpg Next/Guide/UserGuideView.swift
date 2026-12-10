@@ -15,11 +15,13 @@ struct UserGuideView: View {
     @State private var query = ""
     @State private var showsTour = false
 
+    private var groups: [GuideGroup] { UserGuide.groups }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if query.isEmpty {
-                    Text("Tout ce que l'app sait faire, page par page. Les encadrés à la main se touchent : essayez-les !")
+                    Text("L'essentiel de l'app, et ce qui ne se voit pas au premier coup d'œil. Les encadrés à la main se touchent : essayez-les !")
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 8)
                     CardSection {
@@ -32,7 +34,7 @@ struct UserGuideView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    ForEach(UserGuide.groups) { group in
+                    ForEach(groups) { group in
                         CardSection(group.title) {
                             ForEach(Array(group.topics.enumerated()), id: \.element.id) { index, topic in
                                 if index > 0 {
@@ -63,7 +65,7 @@ struct UserGuideView: View {
     }
 
     @ViewBuilder private var searchResults: some View {
-        let results = UserGuide.search(query)
+        let results = UserGuide.search(query, in: groups)
         if results.isEmpty {
             ContentUnavailableView.search(text: query)
         } else {
@@ -199,6 +201,14 @@ private struct GuideEntryRow: View {
                     Text(entry.text)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    ForEach(entry.legend) { symbol in
+                        HStack(spacing: 10) {
+                            Image(systemName: symbol.systemImage)
+                                .foregroundStyle(symbol.tint)
+                                .frame(width: 24)
+                            Text(symbol.title)
+                        }
+                    }
                 }
                 .accessibilityElement(children: .combine)
                 if let link = entry.link {
@@ -231,7 +241,7 @@ extension UserGuide {
 
     /// Les points dont le titre ou le texte contient la recherche, sans tenir compte des
     /// majuscules ni des accents ; toute la rubrique quand son titre correspond.
-    static func search(_ query: String) -> [SearchResult] {
+    static func search(_ query: String, in groups: [GuideGroup] = groups) -> [SearchResult] {
         let words = query.split(separator: " ").map(String.init)
         guard !words.isEmpty else { return [] }
         func matches(_ text: String) -> Bool {
@@ -242,7 +252,7 @@ extension UserGuide {
                 return SearchResult(topic: topic, entries: topic.entries)
             }
             let entries = topic.entries.filter {
-                matches(String(localized: $0.title) + " " + String(localized: $0.text))
+                matches(([$0.title, $0.text] + $0.legend.map(\.title)).map { String(localized: $0) }.joined(separator: " "))
             }
             return entries.isEmpty ? nil : SearchResult(topic: topic, entries: entries)
         }

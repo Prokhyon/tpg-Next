@@ -36,7 +36,7 @@ extension GuideTourStep {
                       text: "Les deux flèches en bas à droite de la page d'un arrêt affichent les départs précédents ou suivants. Entre elles, l'horloge choisit un jour et une heure précis, ou revient à maintenant."),
         GuideTourStep(demo: .tripActions, symbol: "point.bottomleft.forward.to.point.topright.scurvepath.fill",
                       title: "Un itinéraire depuis un arrêt",
-                      text: "Sur un arrêt ou un favori, le bouton d'itinéraire prépare la recherche : partir de là, y aller, ou y aller tout de suite depuis votre position."),
+                      text: "Sur un favori ou un arrêt de l'accueil, le bouton d'itinéraire prépare la recherche : partir de là, y aller, ou y aller tout de suite depuis votre position."),
         GuideTourStep(demo: .liveTracking, symbol: "inset.filled.circle",
                       title: "Le suivi en direct",
                       text: "Suivez votre trajet sur l'écran verrouillé. Quand une correspondance est serrée, l'app vous demande si vous êtes monté et adapte la suite."),
