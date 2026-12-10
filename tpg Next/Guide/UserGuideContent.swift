@@ -202,7 +202,7 @@ enum UserGuide {
                            GuideSymbol(systemImage: "exclamationmark.triangle.fill", tint: .orange, title: "Incident"),
                            GuideSymbol(systemImage: "info.circle.fill", tint: .secondary, title: "Perturbation annoncée"),
                        ]),
-            GuideEntry(systemImage: "exclamationmark.triangle.fill",
+            GuideEntry(systemImage: "info.circle.fill",
                        title: "Perturbations annoncées",
                        text: "Travaux, déviations, service restreint : publiés par les transporteurs, ils apparaissent sur les itinéraires, les courses, vos trajets, le widget et la montre. Touchez « Perturbation annoncée » pour le détail."),
             GuideEntry(systemImage: "exclamationmark.bubble.fill",
