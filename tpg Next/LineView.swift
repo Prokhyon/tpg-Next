@@ -94,6 +94,12 @@ struct LineView: View {
     @State private var titleBottom: CGFloat = 0
     @State private var listTop: CGFloat = 0
     private static let columnSpace = "lineColumn"
+    /// Le lien vers l'info trafic des tpg, une fois la course vue perturbée : il reste jusqu'à
+    /// la sortie de la page, sans clignoter quand le retard oscille autour du seuil.
+    @State private var showsTrafficLink = false
+    private var isDisrupted: Bool {
+        JourneyDisruption.isDisrupted(departure: stopEvent, events: lineEvents, now: now)
+    }
 
     var body: some View {
         AdaptiveSplit(topGapReduction: 48) {
@@ -116,9 +122,9 @@ struct LineView: View {
                                     ForEach(journeyRows(lineEvents)) { row in
                                         switch row {
                                         case .stop(let event):
-                                            stopRow(event, range: range, scroll: scroll)
+                                            stopRow(event, range: range)
                                         case .skipped(let stops):
-                                            skippedBlock(stops, range: range, scroll: scroll)
+                                            skippedBlock(stops, range: range)
                                         }
                                     }
                                 }
@@ -128,6 +134,20 @@ struct LineView: View {
                             .readableScrollContent()
                             .refreshable {
                                 getLineEvents(for: stopEvent)
+                            }
+                            // Une fois la course arrivée, un seul défilement vers l'arrêt d'où elle a
+                            // été ouverte (la montée, dans un trajet). Lancé par chaque rangée à son
+                            // apparition, il partait une dizaine de fois de suite.
+                            .onChange(of: lineEvents.isEmpty, initial: true) { _, isEmpty in
+                                guard !isEmpty, !scrollDone,
+                                      let target = tripRange?.board ?? currentStop.map({ $0.sloid + stopEvent.timetabledTime }) else { return }
+                                scrollDone = true
+                                // Après la mise en place des rangées, sinon la liste est encore vide.
+                                DispatchQueue.main.async {
+                                    withAnimation(.easeInOut(duration: 0.4)) {
+                                        scroll.scrollTo(target, anchor: UnitPoint(x: 0.0, y: 0.05))
+                                    }
+                                }
                             }
                             // Sur iPhone : le départ ne passe pas à l'arrêt d'où la course a été
                             // ouverte. Sur grand écran, la moitié droite le dit déjà.
@@ -169,11 +189,31 @@ struct LineView: View {
                     LegacyTopFade()
                     //Top card
                     VStack {
-                        HStack {
-                        FloatingLineTitle(destination: stopEvent.destination, currentLine: currentLine, operatorName: operatorName)
-                            .offset(x: -50)
-                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
-                            Spacer()
+                        // Les perturbations sous le titre : la liste commence sous les deux, et
+                        // elles restent en vue quand la page défile jusqu'à l'arrêt courant.
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                FloatingLineTitle(destination: stopEvent.destination, currentLine: currentLine, operatorName: operatorName)
+                                    .offset(x: -50)
+                                Spacer()
+                            }
+                            // Les tpg ne publient pas leurs perturbations : leur page, en dernier dans
+                            // celles d'OJP quand il y en a, sinon seule quand la course est perturbée.
+                            let trafficPage = OperatorTrafficPage.page(forOperatorName: operatorName)
+                            LineSituationsBanner(situations: lineSituations)
+                                .environment(\.operatorTrafficPage, trafficPage)
+                                .padding(.horizontal, 15)
+                            if let trafficPage, lineSituations.isEmpty, showsTrafficLink {
+                                OperatorTrafficButton(page: trafficPage)
+                                    .padding(.horizontal, 15)
+                                    .transition(.opacity)
+                            }
+                        }
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.columnSpace)).maxY } action: { titleBottom = $0 }
+                        .onChange(of: isDisrupted, initial: true) { _, disrupted in
+                            if disrupted && !showsTrafficLink {
+                                withAnimation(.snappy) { showsTrafficLink = true }
+                            }
                         }
                         Spacer()
                     }
@@ -252,28 +292,33 @@ struct LineView: View {
     /// Un arrêt de la course, avec son trait de ligne. Dans un trajet, la montée et la descente
     /// sont mises en avant ; les arrêts d'avant la montée s'effacent, ceux d'après la descente
     /// gardent leur texte, sur un trait en points.
-    private func stopRow(_ event: LineEvent, range: TripRange?, scroll: ScrollViewProxy) -> some View {
+    /// Les perturbations de la course : celles de son départ et celles que donne la course
+    /// elle-même (`Service/SituationFullRefs`).
+    private var courseSituations: [TrafficSituation] {
+        OJPSituations.shared.situations(for: (stopEvent.situationIDs ?? []) + (journey.service?.situationIDs ?? []), at: now)
+    }
+
+    /// En tête de la page : celles de la ligne ou de la course. Celles d'un arrêt précis sont
+    /// sur sa rangée.
+    private var lineSituations: [TrafficSituation] {
+        courseSituations.filter { !$0.concernsStopsOnly }
+    }
+
+    private func stopSituation(for event: LineEvent) -> TrafficSituation? {
+        courseSituations.first { $0.concernsStopsOnly && $0.concerns(stop: event.sloid) }
+    }
+
+    private func stopRow(_ event: LineEvent, range: TripRange?) -> some View {
         let skipped = event.isCancelled == true
         let role: LocalizedStringKey? = event.id == range?.board ? "Montée" : event.id == range?.alight ? "Descente" : nil
         let isCurrent = range.map { event.id == $0.board || event.id == $0.alight } ?? (event.sloid == currentStop?.sloid)
         let after = range?.after.contains(event.id) ?? false
         let before = range.map { !$0.inside.contains(event.id) && !after } ?? false
         return stopLink(event) {
-            LineEventElementView(currentLine: currentLine, operatorName: operatorName, transportType: stopEvent.transportType, currentStop: isCurrent, selected: event.id == selectedStop?.id, eventName: event.stopPointName, estimatedTime: event.estimatedTime, timetabledTime: event.timetabledTime, plannedQuay: event.plannedQuay, showTime: $showTime, skipped: skipped, role: role, dimmed: before)
+            LineEventElementView(currentLine: currentLine, operatorName: operatorName, transportType: stopEvent.transportType, currentStop: isCurrent, selected: event.id == selectedStop?.id, eventName: event.stopPointName, estimatedTime: event.estimatedTime, timetabledTime: event.timetabledTime, plannedQuay: event.plannedQuay, showTime: $showTime, skipped: skipped, role: role, dimmed: before,
+                                  situation: stopSituation(for: event))
         }
         .foregroundStyle(.primary)
-        .onAppear {
-            if !scrollDone {
-                DispatchQueue.main.async {
-                    withAnimation(.easeInOut(duration: 0.4)) {
-                        if let target = range?.board ?? currentStop.map({ $0.sloid + stopEvent.timetabledTime }) {
-                            scroll.scrollTo(target, anchor: UnitPoint(x: 0.0, y: 0.05))
-                            scrollDone = true
-                        }
-                    }
-                }
-            }
-        }
         .contentShape(.contextMenuPreview, Capsule())
         .padding(.horizontal, 15)
         .padding(.vertical, 5)
@@ -306,7 +351,7 @@ struct LineView: View {
 
     /// Plusieurs arrêts sautés d'affilée, repliés en un bloc. Déplié d'office s'il contient
     /// l'arrêt d'où la course a été ouverte : c'est lui que l'utilisateur cherche.
-    @ViewBuilder private func skippedBlock(_ stops: [LineEvent], range: TripRange?, scroll: ScrollViewProxy) -> some View {
+    @ViewBuilder private func skippedBlock(_ stops: [LineEvent], range: TripRange?) -> some View {
         let id = JourneyRow.skipped(stops).id
         let containsCurrent = stops.contains { $0.sloid == currentStop?.sloid }
         let expanded = expandedSkippedBlocks.contains(id) != containsCurrent
@@ -326,7 +371,7 @@ struct LineView: View {
             LineBackground(event: stops[0], lineColor: lineColor, skipped: true)
         )
         if expanded {
-            ForEach(stops) { stopRow($0, range: range, scroll: scroll) }
+            ForEach(stops) { stopRow($0, range: range) }
         }
     }
 
@@ -392,11 +437,31 @@ struct LineBackground: View {
         // secondes. Ailleurs, l'heure de l'app (15 s) suffit.
         if let start = previous ?? event.departureDate, let end = next ?? event.departureDate,
            now >= start.addingTimeInterval(-15), now <= end.addingTimeInterval(15) {
-            TimelineView(.periodic(from: .now, by: 2)) { context in
-                trait(at: AppClock.shifted(context.date))
-            }
+            // Pas de `TimelineView(.periodic)` ici : sur iPhone, au défilement, SwiftUI
+            // relançait en boucle des mises à jour à vide jusqu'à son échéance suivante, et
+            // l'app restait figée jusqu'à deux secondes (vu dans Instruments).
+            LiveTrait(interval: .seconds(2)) { trait(at: $0) }
         } else {
             trait(at: now)
+        }
+    }
+
+    /// Redessine `content` à l'heure de l'app toutes les `interval`, tant que la rangée est
+    /// affichée : un simple état avancé par une tâche, arrêtée quand la rangée disparaît.
+    private struct LiveTrait<Content: View>: View {
+        let interval: Duration
+        @ViewBuilder var content: (Date) -> Content
+        @State private var date = AppClock.now()
+
+        var body: some View {
+            content(date)
+                .task {
+                    date = AppClock.now()
+                    while !Task.isCancelled {
+                        try? await Task.sleep(for: interval)
+                        date = AppClock.now()
+                    }
+                }
         }
     }
 
@@ -495,6 +560,8 @@ struct LineEventElementView: View {
     /// Hors du trajet (avant la montée) : le contenu s'efface comme un passage passé, pas le
     /// fond, sous lequel le trait de la ligne se verrait.
     var dimmed = false
+    /// Une perturbation qui vise cet arrêt (accès à la gare, quai fermé) : un repère à côté du nom.
+    var situation: TrafficSituation? = nil
     
     var body: some View {
 //        RoundedRectangle(cornerRadius: 20)
@@ -523,6 +590,12 @@ struct LineEventElementView: View {
                     } else {
                         SmallStopTitleView(stopName: eventName)
                             .strikethrough(skipped)
+                    }
+                    if let situation {
+                        Image(systemName: situation.isIncident ? "exclamationmark.triangle.fill" : "info.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(situation.tint)
+                            .accessibilityLabel(Text(verbatim: situation.summary.text() ?? String(localized: "Perturbation")))
                     }
                     Spacer()
                     if skipped {

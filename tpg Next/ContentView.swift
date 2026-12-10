@@ -36,20 +36,6 @@ enum Tabs: String, Equatable, Hashable {
     }
 }
 
-
-
-
-extension View {
-    /// Choisir l'onglet Recherche active aussitôt son champ (iOS 26). Sans effet avant.
-    @ViewBuilder func searchTabActivatesField() -> some View {
-        if #available(iOS 26, *) {
-            tabViewSearchActivation(.searchTabSelection)
-        } else {
-            self
-        }
-    }
-}
-
 @Observable
 class NavigationModel {
     var selectedTab: Tabs = .home
@@ -224,7 +210,9 @@ struct ContentView: View {
                             }
                         }
                     }
-                    Tab(value: .search, role: .search) {
+                    // Onglet standard, pas le bouton de recherche séparé : Explorer a une page
+                    // d'accueil (réseau, récents, à proximité) à voir avant de taper (HIG, Search fields).
+                    Tab("Explorer", systemImage: "magnifyingglass", value: .search) {
                         TabStack(tab: .search) {
                             SearchView()
                         }
@@ -236,7 +224,6 @@ struct ContentView: View {
                 .environment(itineraryViewModel)
                 .environment(recentSearchModel)
                 .environment(navigationModel)
-                .searchTabActivatesField()
                 // L'onglet remplacé ne peut pas rester choisi.
                 .onChange(of: mapTab) {
                     if navigationModel.selectedTab == .trips || navigationModel.selectedTab == .map {
@@ -406,6 +393,8 @@ struct ContentView: View {
         #if DEBUG
         .sheet(item: $debugSheet) { sheet in
             switch sheet {
+            case .situation:
+                DebugSituationSheet()
             case .reminder:
                 ReminderSheet(event: PreviewData.departure(inMinutes: 12), stopID: PreviewData.rive.sloid)
             case .newRegular:
@@ -418,6 +407,10 @@ struct ContentView: View {
                 AvoidableLinePicker(trip: RegularTrip(trip: PreviewData.tripWithTransfer, weekdays: Weekday.workdays)) { _ in }
             case .operators:
                 LineOperatorPicker()
+            case .addStops:
+                AddFavoritesView(kind: .stops).environment(recentSearchModel)
+            case .addPlaces:
+                AddFavoritesView(kind: .places).environment(recentSearchModel)
             case .reminders:
                 ScheduledNotificationsSheet(previewAutomatic: AutomaticReminders.preview)
                     .previewEnvironment(navigation: false)
@@ -598,10 +591,21 @@ struct ContentView: View {
     ///   tpgnext://tab?name=home|trip|trips|map|search   tpgnext://settings   tpgnext://map   tpgnext://quicktrip?sloid=…   tpgnext://lines   tpgnext://guide[?topic=…]
     ///   tpgnext://stop?…&grouped=1&count=120&filter=5:Vallard,8:douane&open=5
     ///   tpgnext://homelayout   tpgnext://places   tpgnext://seed   tpgnext://appicon   tpgnext://sheet?name=reminder|newRegular|editRegular|avoidLine|operators|flex|reminders
+    ///   tpgnext://wait?seconds=12 : la suite plus tard (le temps qu'un écran charge ses départs).
     private func openDebugURLs() {
         guard let list = ProcessInfo.processInfo.environment["TPG_DEBUG_URLS"] else { return }
-        for url in list.split(separator: " ").compactMap({ URL(string: String($0)) }) {
+        openDebugURLs(list.split(separator: " ").compactMap { URL(string: String($0)) })
+    }
+
+    private func openDebugURLs(_ urls: [URL]) {
+        for (index, url) in urls.enumerated() {
             switch url.host {
+            case "wait":
+                let seconds = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
+                    .flatMap(Double.init) ?? 5
+                let rest = Array(urls.dropFirst(index + 1))
+                DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { openDebugURLs(rest) }
+                return
             case "tab":
                 let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
                 navigationModel.selectedTab = [Tabs.home, .trip, .trips, .map, .search].first { "\($0)" == name } ?? .home
@@ -669,13 +673,22 @@ struct ContentView: View {
             case "seed":
                 // tpgnext://seed?names=Travail,Sport : favoris, lieux et trajets réguliers de
                 // démonstration (captures), nommés dans la langue de la capture.
-                let names = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value?
-                    .split(separator: ",").map(String.init) ?? []
-                Task { @MainActor in await seedCaptureData(names: names) }
+                // `plans=96011:10,1120:…` : à la place, un trajet régulier par paire d'arrêts
+                // (numéros de sloid), dans 30 min (perturbations d'un trajet, par exemple).
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                let names = items.first { $0.name == "names" }?.value?.split(separator: ",").map(String.init) ?? []
+                let pairs = items.first { $0.name == "plans" }?.value?.split(separator: ",").compactMap { pair -> (String, String)? in
+                    let parts = pair.split(separator: ":").map(String.init)
+                    return parts.count == 2 ? (parts[0], parts[1]) : nil
+                }
+                Task { @MainActor in await seedCaptureData(names: names, pairs: pairs) }
             case "guide":
-                // tpgnext://guide, ou tpgnext://guide?topic=stop pour une rubrique.
-                let topic = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value
-                navigationModel.open(topic.map { .userGuideTopic(id: $0) } ?? .userGuide, in: navigationModel.selectedTab)
+                // tpgnext://guide, ou tpgnext://guide?topic=stop pour une rubrique, &entry=… pour
+                // y descendre jusqu'à un point (son titre).
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                let topic = items.first { $0.name == "topic" }?.value
+                let entry = items.first { $0.name == "entry" }?.value
+                navigationModel.open(topic.map { .userGuideTopic(id: $0, entry: entry) } ?? .userGuide, in: navigationModel.selectedTab)
             default:
                 if url.host == "stop" {
                     // Captures : départs groupés, filtre ouvert sur quelques directions.
@@ -698,7 +711,7 @@ struct ContentView: View {
     /// réguliers et deux itinéraires enregistrés répartis sur la journée, cherchés à OJP (ou relus
     /// en mode capture).
     /// Chaque trajet évite les lignes des précédents, pour varier les couleurs.
-    private func seedCaptureData(names: [String]) async {
+    private func seedCaptureData(names: [String], pairs: [(String, String)]? = nil) async {
         for _ in 0..<40 where !stopStore.isLoaded { try? await Task.sleep(for: .milliseconds(250)) }
         let sloids = ["87057", "87387", "87061", "87907"]
         favoritesViewModel.replaceAll(with: sloids.compactMap { stopStore.findStop(id: "ch:1:sloid:\($0)") })
@@ -714,7 +727,11 @@ struct ContentView: View {
         savedTripsModel.savedTrips.forEach { savedTripsModel.removeTrip($0) }
         // (nom, départ, arrivée, dans combien de minutes) ; sans nom : itinéraire enregistré.
         // Répartis sur la journée : le matin, midi, l'après-midi et le soir.
-        let plans: [(name: String?, from: String, to: String, inMinutes: Double)] = [
+        let plans: [(name: String?, from: String, to: String, inMinutes: Double)] = pairs.map { pairs in
+            pairs.enumerated().map { index, pair in
+                (index < names.count ? names[index] : "Essai \(index + 1)", pair.0, pair.1, 30)
+            }
+        } ?? [
             (names.first ?? "Travail", "87437", "92775", 25),
             (nil, "87061", "87918", 165),
             (nil, "92883", "93141", 345),
@@ -751,7 +768,31 @@ struct ContentView: View {
 #if DEBUG
 private enum DebugSheet: String, Identifiable {
     case reminder, newRegular, editRegular, avoidLine, operators, flex, reminders, api, track, live, liveRiding, liveApproach, liveMap, activity
+    case situation
+    case addStops, addPlaces
     var id: String { rawValue }
+}
+
+/// `tpgnext://sheet?name=situation`, après un arrêt touché (`tpgnext://stop?…`) : la fiche de la
+/// première perturbation reçue, dès que les départs l'ont apportée.
+private struct DebugSituationSheet: View {
+    @State private var situation: TrafficSituation?
+
+    var body: some View {
+        Group {
+            if let situation {
+                SituationSheet(situation: situation)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            for _ in 0..<40 where situation == nil {
+                situation = OJPSituations.shared.known().first
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
+    }
 }
 #endif
 

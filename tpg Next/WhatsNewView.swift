@@ -32,33 +32,23 @@ struct WhatsNew {
     }
 
     static let current: WhatsNew? = WhatsNew(
-        id: "1.2",
+        id: "1.2.1",
         items: [
-            Item(systemImage: "calendar.badge.clock",
-                 title: "Trajets réguliers",
-                 description: "Enregistrez vos trajets de la semaine : rappels et alertes en cas de changement, un nouvel onglet Trajets et le widget Prochain trajet"),
-            Item(systemImage: "inset.filled.circle",
-                 title: "Suivi en direct",
-                 description: "Suivez votre trajet sur l'écran verrouillé et dans la Dynamic Island : quand descendre, correspondances vérifiées, et une nouvelle suite proposée si l'une d'elles tombe"),
-            Item(systemImage: "book.pages.fill",
-                 title: "Bienvenue et guide",
-                 description: "Un nouveau message de bienvenue et un guide d'utilisation à toucher du doigt. La visite guidée vous fait essayer l'essentiel en deux minutes",
-                 links: [.tour, .guide]),
-            Item(systemImage: "house.fill",
-                 title: "Accueil repensé",
-                 description: "Lieux favoris, carte « Autour de vous », sections à réorganiser, et synchronisation iCloud de vos favoris et trajets"),
-            Item(systemImage: "paintpalette.fill",
-                 title: "Icônes au choix",
-                 description: "Vingt icônes dans Paramètres › Apparence, et les couleurs de l'app qui s'accordent à la vôtre"),
-            Item(systemImage: "ipad.landscape.and.iphone",
-                 title: "Nouvelle app pour iPad et iPhone Duo",
-                 description: "Une expérience adaptée pour les grands écrans"),
             Item(systemImage: "exclamationmark.triangle.fill",
-                 title: "Perturbations",
-                 description: "Courses supprimées, arrêts non desservis et parcours modifiés sont signalés, avec l'arrêt desservi le plus proche"),
-            Item(systemImage: "applewatch",
-                 title: "Apple Watch",
-                 description: "Complications des prochains départs, vos trajets envoyés par l'iPhone et le détail des courses")
+                 title: "Perturbations annoncées",
+                 description: "Travaux, déviations et service restreint annoncés par les transporteurs : sur vos itinéraires, les lignes, vos trajets, le widget et l'Apple Watch"),
+            Item(systemImage: "exclamationmark.bubble.fill",
+                 title: "Info trafic tpg",
+                 description: "La page des tpg à portée de main : dans l'onglet Explorer, en bouton sur l'accueil (Paramètres › Accueil) et sur une ligne quand votre course est perturbée"),
+            Item(systemImage: "star.fill",
+                 title: "Ajouter des favoris",
+                 description: "Une page pour ajouter vos arrêts et lieux favoris d'un toucher, depuis l'accueil ou les Paramètres"),
+            Item(systemImage: "magnifyingglass",
+                 title: "Explorer",
+                 description: "Le réseau, vos recherches récentes et les arrêts proches dès l'ouverture, avec le champ de recherche en haut"),
+            Item(systemImage: "arrow.triangle.2.circlepath",
+                 title: "Données à jour",
+                 description: "Arrêts de toute la Suisse au 1er décembre 2026 ; lignes et couleurs de l'horaire 2027, en vigueur dès le 13 décembre")
         ]
     )
 

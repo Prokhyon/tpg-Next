@@ -42,6 +42,11 @@ public struct StopEvent: Codable, Identifiable, Hashable {
     /// L'arrêt de destination (`DestinationStopPointRef`, un sloid, souvent de quai) : son nom
     /// officiel remplace le texte d'OJP (voir `StopNames`).
     public var destinationRef: String?
+    /// Les perturbations qui touchent la course (`SituationFullRef`), à lire dans
+    /// `OJPSituations`. Toujours celles de la dernière réponse.
+    public var situationIDs: [String]?
+    /// L'exploitant de la course (`OperatorRef`, « ojp:881 ») : `LineDirectory.operator(ojpRef:)`.
+    public var operatorRef: String?
 
     public var id: String { journeyRef + timetabledTime }
 
@@ -109,6 +114,7 @@ func stopEventRequestXML(stopName: String, stopSloid: String, count: Int, at dat
     <OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
         <OJPRequest>
             <siri:ServiceRequest>
+                \(OJPLanguage.contextXML())
                 <siri:RequestTimestamp>\(requestTimestamp)</siri:RequestTimestamp>
                 <siri:RequestorRef>tpgNext</siri:RequestorRef>
                 <OJPStopEventRequest>
@@ -172,6 +178,7 @@ public func parseStopEvents(from data: Data, stopCode: String, completion: @esca
 public func parseStopEventsSync(from data: Data, stopCode: String) -> (events: [StopEvent], quays: [Quay], error: ParserError?) {
     let parser = StopEventParser(stopCode: stopCode)
     parser.parse(data)
+    OJPSituations.shared.record(from: data)
     if parser.isUnreadable, parser.error == nil {
         OJPUsage.shared.recordUnreadable("départs")
         return ([], [], .xmlParsingFailed)
@@ -181,7 +188,8 @@ public func parseStopEventsSync(from data: Data, stopCode: String) -> (events: [
 
 
 public func createStopEventFromTripLeg(tripLeg: TripLeg) -> StopEvent {
-    let stopEvent = StopEvent(stopPointName: "", stopId: tripLeg.legBoardStopId, plannedQuay: "", timetabledTime: tripLeg.legBoardTimetableTime, estimatedTime: "", lineName: tripLeg.publishedLineName, origin: "", destination: tripLeg.legDestination, transportType: tripLeg.transportTypeName, operatorName: tripLeg.legOperator, journeyRef: tripLeg.journeyRef, operatingDayRef: tripLeg.resolvedOperatingDayRef)
+    var stopEvent = StopEvent(stopPointName: "", stopId: tripLeg.legBoardStopId, plannedQuay: "", timetabledTime: tripLeg.legBoardTimetableTime, estimatedTime: "", lineName: tripLeg.publishedLineName, origin: "", destination: tripLeg.legDestination, transportType: tripLeg.transportTypeName, operatorName: tripLeg.legOperator, journeyRef: tripLeg.journeyRef, operatingDayRef: tripLeg.resolvedOperatingDayRef)
+    stopEvent.situationIDs = tripLeg.situationIDs
     return stopEvent
 }
 

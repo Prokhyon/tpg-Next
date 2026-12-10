@@ -64,6 +64,12 @@ struct TripDetailView: View {
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
+            // La montre ne lit pas les perturbations : celle vue par l'iPhone reste affichée.
+            if let disruption = trip.disruption {
+                Label(disruption.summary, systemImage: disruption.symbol)
+                    .font(.caption)
+                    .foregroundStyle(disruption.color)
+            }
         }
     }
 

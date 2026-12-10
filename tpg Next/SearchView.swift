@@ -25,7 +25,10 @@ struct SearchView: View {
     @Environment(SavedTripsModel.self) var savedTripsModel
     @Environment(RegularTripsModel.self) var regularTripsModel
     @Environment(\.openRoute) private var openRoute
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
+    @AppStorage(SettingKey.declinedOperatorSuggestions) private var declinedOperators = ""
+    private var nearbyOperators = NearbyOperators.shared
 
     @State private var locationManager = LocationManager()
     @State private var locationSearch = LocationSearchViewModel()
@@ -34,6 +37,8 @@ struct SearchView: View {
     @State private var userLocation: CLLocation?
     /// La fiche d'un lieu ou d'un arrêt, avec « Y aller ».
     @State private var place: PlaceSheetItem?
+    /// La page d'info trafic d'un transporteur, dans Safari.
+    @State private var trafficPage: OperatorTrafficPage?
     private var recentTrips = RecentTrips.shared
 
     private var query: String { navigationModel.searchQuery }
@@ -50,18 +55,6 @@ struct SearchView: View {
             .padding(.bottom, 40)
         }
         .readableScrollContent()
-        .overlay(alignment: .top) {
-            BackdropBlurView(radius: 5)
-                .frame(height: 70)
-                .mask {
-                    Rectangle()
-                        .overlay(alignment: .top) {
-                            ScrollMask(leading: true, vertical: true, gradientLength: 70)
-                        }
-                }
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-        }
         .navigationTitle("Explorer") // Set back button text
         .scrollDismissesKeyboard(.immediately)
         .searchingStops(query, results: $stopResults)
@@ -70,19 +63,41 @@ struct SearchView: View {
         .sheet(item: $place) { place in
             PlaceSheet(place: place)
         }
+        .sheet(item: $trafficPage) { SafariView(url: $0.url).ignoresSafeArea() }
 
         if #available(iOS 26, *) {
             searchView
-                .searchable(text: Bindable(navigationModel).searchQuery, prompt: Text("Arrêts, lieux, itinéraires"))
+                // Le champ en haut, toujours visible, sans clavier à l'arrivée : on voit d'abord la page.
+                .searchable(text: Bindable(navigationModel).searchQuery,
+                            placement: .navigationBarDrawer(displayMode: .always),
+                            prompt: Text("Arrêts, lieux, itinéraires"))
+                // Avec le champ toujours visible, iOS 26 ouvre la page titre réduit ; il ne se
+                // déplie qu'en tirant vers le bas. On fait ce geste une fois, à l'arrivée.
+                .background { LargeTitleExpander() }
         } else {
+            // Avant iOS 26 : le flou sous la barre, que le système pose lui-même ensuite.
             searchView
+                .overlay(alignment: .top) {
+                    BackdropBlurView(radius: 5)
+                        .frame(height: 70)
+                        .mask {
+                            Rectangle()
+                                .overlay(alignment: .top) {
+                                    ScrollMask(leading: true, vertical: true, gradientLength: 70)
+                                }
+                        }
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                }
         }
     }
 
     // MARK: Sans texte
 
-    /// Les recherches récentes (itinéraires, arrêts, lieux) et les arrêts proches.
+    /// Le réseau en premier (les lignes, l'info trafic des tpg), puis les recherches récentes
+    /// (itinéraires, arrêts, lieux) et les arrêts proches.
     @ViewBuilder private var emptyState: some View {
+        network
         let recentItems = recentSearchModel.searchItems
         if !recentTrips.trips.isEmpty || !recentItems.isEmpty {
             sectionTitle("Récents")
@@ -113,12 +128,142 @@ struct SearchView: View {
                 stopRow(stop, distance: userLocation.map { distance(from: $0, to: stop) })
             }
         }
+    }
+
+    /// Toutes les lignes et, si les tpg sont choisis, leur info trafic : deux tuiles côte à côte,
+    /// l'une sous l'autre en très grand texte. Sans les tpg, les lignes restent une rangée comme les autres.
+    @ViewBuilder private var network: some View {
+        let operators = LineOperatorChoice.operators(from: lineOperators)
+        let subtitle = operators.map(\.shortName).formatted(.list(type: .and))
         sectionTitle("Réseau")
-        row(title: Text("Toutes les lignes").bold(),
-            subtitle: LineOperatorChoice.operators(from: lineOperators).map(\.shortName).formatted(.list(type: .and)),
-            systemImage: "list.number") {
-            openRoute(.lines)
+        if let page = OperatorTrafficPage.page(forOperatorIDs: operators.map(\.id)) {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
+            layout {
+                tile(title: Text("Toutes les lignes"), subtitle: subtitle,
+                     systemImage: "list.number", accessory: "chevron.right") {
+                    openRoute(.lines)
+                }
+                tile(title: Text("Info trafic \(page.name)"), subtitle: String(localized: "La page du transporteur"),
+                     systemImage: "exclamationmark.bubble", accessory: "arrow.up.right") {
+                    trafficPage = page
+                }
+                .accessibilityHint("Ouvre la page du transporteur")
+            }
+            // Les deux tuiles à la hauteur de la plus haute, alignées sur les bords des rangées.
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 21)
+            .padding(.vertical, 5)
+            Text("Les perturbations des autres transporteurs apparaissent sur les itinéraires, les lignes et les arrêts.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 21)
+                .padding(.top, 2)
+        } else {
+            row(title: Text("Toutes les lignes").bold(), subtitle: subtitle, systemImage: "list.number") {
+                openRoute(.lines)
+            }
         }
+        if let suggested = nearbyOperators.suggestion(near: nearbyStops.map(\.sloid),
+                                                      chosen: Set(operators.map(\.id)),
+                                                      declined: Set(declinedOperators.split(separator: ",").map(String.init))) {
+            operatorSuggestion(suggested)
+        }
+    }
+
+    /// Les arrêts proches sont desservis surtout par un transporteur qu'on n'a pas choisi :
+    /// ajouter ses lignes d'un toucher, ou l'écarter pour de bon.
+    private func operatorSuggestion(_ suggested: TransitOperator) -> some View {
+        // « Lausanne, Flon » : la localité avant la virgule, du plus proche arrêt qui en a une
+        // (« Lausanne-Flon », une gare, n'en a pas).
+        let city = nearbyStops.lazy.compactMap { stop -> String? in
+            let parts = stop.name.split(separator: ",", maxSplits: 1)
+            return parts.count == 2 ? String(parts[0]) : nil
+        }.first
+        return HStack(spacing: 12) {
+            Button {
+                withAnimation(.snappy) {
+                    lineOperators = LineOperatorChoice.adding(suggested, to: lineOperators)
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.accentColor)
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Ajouter les lignes \(suggested.shortName)")
+                            .font(.callout.bold())
+                        Group {
+                            if let city {
+                                Text("Vous êtes à \(city) : elles rejoindront vos lignes.")
+                            } else {
+                                Text("Elles desservent les arrêts autour de vous.")
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .foregroundStyle(.primary)
+            Button {
+                withAnimation(.snappy) {
+                    declinedOperators = (declinedOperators.split(separator: ",").map(String.init) + [suggested.id])
+                        .joined(separator: ",")
+                }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.bold())
+                    .foregroundStyle(.secondary)
+                    .frame(width: 30, height: 30)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Ne plus proposer")
+        }
+        .padding(.horizontal, 20)
+        .basicElementBackground(minHeight: 45)
+        .padding(5)
+        .padding(.horizontal)
+        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+    }
+
+    /// Une tuile du réseau, en carte comme les paramètres et le guide (`BasicCard`) : l'icône et
+    /// la flèche en haut, le titre et le détail dessous.
+    private func tile(title: Text, subtitle: String, systemImage: String, accessory: String,
+                      action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Image(systemName: systemImage)
+                        .font(.title3)
+                        .foregroundStyle(Color.accentColor)
+                    Spacer(minLength: 0)
+                    Image(systemName: accessory)
+                        .font(.footnote.bold())
+                        .foregroundStyle(.tertiary)
+                }
+                // Même hauteur quelle que soit l'icône : les titres s'alignent d'une tuile à l'autre.
+                .frame(height: 28)
+                title
+                    .font(.callout.bold())
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(BasicCard(cornerRadius: 26))
+            .contentShape(RoundedRectangle(cornerRadius: 26))
+        }
+        .foregroundStyle(.primary)
     }
 
     /// « Genève **Rive** → Genève **gare Cornavin** », « Ma position → Jet d'eau ».
@@ -386,10 +531,8 @@ struct SearchView: View {
         return Measurement(value: meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
     }
 
-    /// Le lieu favori d'une suggestion de Plans, reconnu à son nom et son adresse : ses
-    /// coordonnées ne sont connues qu'une fois la suggestion ouverte.
     private func favoritePlace(for completion: MKLocalSearchCompletion) -> FavoritePlace? {
-        favoritePlaces.places.first { $0.placeName == completion.title && ($0.address ?? "") == completion.subtitle }
+        favoritePlaces.place(for: completion)
     }
 
     private func toggleFavorite(_ completion: MKLocalSearchCompletion) {
@@ -427,4 +570,53 @@ struct SearchView: View {
 #Preview("Recherche — iPad", traits: .iPadLandscape) {
     SearchView()
         .previewEnvironment(savedTrips: PreviewData.trips)
+}
+
+/// Déplie le grand titre d'une page dont le champ de recherche reste visible : iOS 26 l'ouvre
+/// réduit. Posé en fond de la page, il cherche la liste qui défile et la tire un instant vers le
+/// bas, comme le doigt, une seule fois.
+private struct LargeTitleExpander: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView { Probe() }
+    func updateUIView(_ uiView: UIView, context: Context) {}
+
+    private final class Probe: UIView {
+        private var done = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil, !done else { return }
+            done = true
+            DispatchQueue.main.async { [weak self] in self?.expand() }
+        }
+
+        private func expand() {
+            guard let scrollView = Self.scrollView(near: self) else { return }
+            let top = -scrollView.adjustedContentInset.top
+            guard scrollView.contentOffset.y <= top + 1 else { return }
+            scrollView.setContentOffset(CGPoint(x: 0, y: top - 60), animated: false)
+            // Puis le doigt se relâche : la liste revient sous la barre, titre déplié.
+            DispatchQueue.main.async {
+                scrollView.layoutIfNeeded()
+                scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
+            }
+        }
+
+        /// La première liste qui défile parmi les vues sœurs de ses ancêtres.
+        private static func scrollView(near view: UIView) -> UIScrollView? {
+            var node: UIView? = view.superview
+            while let current = node {
+                if let found = first(in: current) { return found }
+                node = current.superview
+            }
+            return nil
+        }
+
+        private static func first(in view: UIView) -> UIScrollView? {
+            if let scrollView = view as? UIScrollView, !(scrollView is UITextView) { return scrollView }
+            for subview in view.subviews {
+                if let found = first(in: subview) { return found }
+            }
+            return nil
+        }
+    }
 }

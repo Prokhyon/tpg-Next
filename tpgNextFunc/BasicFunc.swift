@@ -96,20 +96,40 @@ public func convertDateString(_ dateString: String) -> String? {
 }
 
 public func transportIcon(with transportType: String) -> Image {
-    let type = transportType
-    if type == "Bus" {
-        return Image(systemName: "bus.fill")
-    } else if type == "Tram" {
-        return Image(systemName: "tram.fill")
-    } else if ["Regio", "InterRegio", "RegioExpress", "InterCity", "Train Express Regional", "Train à grande vit."].contains(type) {
-        return Image(systemName: "lightrail.fill")
-    } else if type == "Schiff" {
-        return Image(systemName: "ferry.fill")
-    } else if type == "walk" {
-        return Image(systemName: "figure.walk")
-    } else {
-       return Image(systemName: "bus.fill")
+    Image(systemName: transportSymbol(for: transportType))
+}
+
+/// Le symbole d'un mode de transport, quel que soit le texte reçu : le `PtMode` d'OJP
+/// (« rail »), le nom du mode (« Zug », « Train ») ou la catégorie (« InterRegio », « Métro »),
+/// dans toutes les langues de l'API. Les itinéraires suivent la langue demandée
+/// (`OJPLanguage`) ; les départs disent « Zug » ou « Schiff » en toutes langues. Un texte
+/// inconnu donne le bus.
+public func transportSymbol(for transportType: String) -> String {
+    let type = transportType.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        .trimmingCharacters(in: .whitespaces)
+    func has(_ parts: String...) -> Bool { parts.contains { type.contains($0) } }
+    if type == "walk" { return "figure.walk" }
+    // Avant le train : « Standseilbahn », « Zahnradbahn » finissent en « bahn ».
+    if type == "telecabin" || type == "funicular"
+        || has("seilbahn", "gondel", "sessellift", "funic", "telecab", "telepher", "telesiege", "cable", "seggiovia", "cabinovia", "funivia") {
+        return "cablecar.fill"
     }
+    if type == "water" || has("schiff", "bateau", "ship", "boat", "battello", "ferry", "faehre", "fahre", "navette lacustre") {
+        return "ferry.fill"
+    }
+    // « M » : la catégorie du métro de Lausanne.
+    if ["metro", "m", "underground", "subway", "metropolitana", "u-bahn"].contains(type) || type.hasPrefix("metro ") {
+        return "tram.fill.tunnel"
+    }
+    if has("tram", "strassenbahn") { return "tram.fill" }
+    // Avant le train : « Expressbus ».
+    if has("bus") { return "bus.fill" }
+    if type == "rail" || type == "zahnradbahn"
+        || has("zug", "train", "treno", "regio", "city", "bahn", "express", "tgv", "nightjet", "railjet")
+        || ["ic", "ir", "re", "s", "ec", "ice", "ter", "rer", "pe", "ex"].contains(type) {
+        return "lightrail.fill"
+    }
+    return "bus.fill"
 }
 
 public func splitString(_ input: String, separator: String) -> (String, String) {

@@ -89,6 +89,9 @@ struct NextTripCard: View {
                 changes
             }
         } actions: {
+            if !(isSaved && isAlternative) {
+                TripSituationsButton(situations: state?.situations ?? [])
+            }
             HStack {
                 let canStartLive = !isTracking && liveActivities.areEnabled && TripLiveActivities.canTrack(displayed)
                     && trip.plannedDeparture.timeIntervalSince(now) < 6 * 3600
@@ -182,6 +185,12 @@ struct NextTripCard: View {
 
     private var isSaved: Bool {
         if case .saved = trip { return true }
+        return false
+    }
+
+    /// L'itinéraire enregistré n'est plus proposé : celui de la réponse le remplacerait.
+    private var isAlternative: Bool {
+        if case .found(let match, _) = state { return match.kind == .alternative }
         return false
     }
 

@@ -170,6 +170,29 @@ public struct UpcomingTrip: Codable, Hashable, Identifiable {
         }
     }
 
+    /// La perturbation la plus importante du trajet du jour, d'après OJP : le widget et la montre
+    /// ne lisent pas les perturbations eux-mêmes.
+    public struct Disruption: Codable, Hashable {
+        /// Son résumé, dans la langue de l'app.
+        public var summary: String
+        /// Survenue (incident) plutôt qu'annoncée (travaux).
+        public var isIncident: Bool
+        /// En orange (incident, ou travaux en cours) ; sinon en gris.
+        public var isWarning: Bool
+        /// Toutes celles du trajet, celle-ci comprise.
+        public var count: Int
+
+        public init(summary: String, isIncident: Bool, isWarning: Bool, count: Int) {
+            self.summary = summary
+            self.isIncident = isIncident
+            self.isWarning = isWarning
+            self.count = count
+        }
+
+        public var symbol: String { isIncident ? "exclamationmark.triangle.fill" : "info.circle.fill" }
+        public var color: Color { isWarning ? .orange : .secondary }
+    }
+
     public var id: String
     /// « Travail » pour un trajet régulier, « Rive → Cornavin » pour un itinéraire enregistré.
     public var title: String
@@ -189,6 +212,8 @@ public struct UpcomingTrip: Codable, Hashable, Identifiable {
     public var boardingStop: String?
     /// Ce qui a changé (« Retard de 4 min », « Supprimé »…), s'il y a lieu.
     public var alert: String?
+    /// Une perturbation sur le trajet du jour. `nil` dans un instantané d'une version plus ancienne.
+    public var disruption: Disruption?
     public var badge: Badge?
     /// Ouvre la liste des trajets de l'app.
     public var url: URL?
@@ -199,8 +224,8 @@ public struct UpcomingTrip: Codable, Hashable, Identifiable {
     public init(id: String, title: String, isRegular: Bool, origin: String, destination: String,
                 leaving: Date, arrival: Date, line: String? = nil, operatorName: String? = nil,
                 lineDestination: String? = nil, quay: String? = nil, boarding: Date? = nil,
-                boardingStop: String? = nil, alert: String? = nil, badge: Badge? = nil, url: URL? = nil,
-                event: TripEvent? = nil) {
+                boardingStop: String? = nil, alert: String? = nil, disruption: Disruption? = nil,
+                badge: Badge? = nil, url: URL? = nil, event: TripEvent? = nil) {
         self.id = id
         self.title = title
         self.isRegular = isRegular
@@ -215,12 +240,14 @@ public struct UpcomingTrip: Codable, Hashable, Identifiable {
         self.boarding = boarding
         self.boardingStop = boardingStop
         self.alert = alert
+        self.disruption = disruption
         self.badge = badge
         self.url = url
         self.event = event
     }
 
-    public init?(trip: TripEvent, id: String, title: String, isRegular: Bool, alert: String?, badge: Badge?, url: URL?) {
+    public init?(trip: TripEvent, id: String, title: String, isRegular: Bool, alert: String?,
+                 disruption: Disruption? = nil, badge: Badge?, url: URL?) {
         guard let leaving = trip.leavingDate ?? trip.startDate,
               let arrival = trip.endDate else { return nil }
         let board = trip.vehicleLegs.first
@@ -228,7 +255,8 @@ public struct UpcomingTrip: Codable, Hashable, Identifiable {
                   leaving: leaving, arrival: arrival, line: board?.publishedLineName,
                   operatorName: board?.legOperator, lineDestination: board?.legDestination,
                   quay: board.flatMap { $0.legBoardQuay.isEmpty ? nil : $0.legBoardQuay },
-                  boarding: board?.boardDate, boardingStop: board?.legBoardStopName, alert: alert, badge: badge, url: url,
+                  boarding: board?.boardDate, boardingStop: board?.legBoardStopName, alert: alert,
+                  disruption: disruption, badge: badge, url: url,
                   event: trip.withoutIntermediates)
     }
 

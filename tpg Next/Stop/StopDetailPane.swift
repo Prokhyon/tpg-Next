@@ -240,6 +240,8 @@ struct DepartureDetailPanel: View {
 
             FlowChips(event: event)
 
+            SituationsCard(situations: OJPSituations.shared.situations(for: event.situationIDs))
+
             if event.cancelled, let alternative = nearestServedStop(skipping: currentSloid, in: journey.events, now: now) {
                 ServedAlternativeCard(alternative: alternative, transportType: event.transportType) {
                     openRoute(.stop(name: alternative.stop.stopPointName, sloid: alternative.stop.sloid,

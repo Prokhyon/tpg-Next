@@ -139,6 +139,15 @@ struct StopView: View {
                                     if stopEvents.isEmpty {
                                         LoadingPlaceholder(kind: .departure, count: 6)
                                     }
+                                    // Les perturbations de cet arrêt même (accès à la gare, quai
+                                    // fermé ; rien pour les tpg, absents de SIRI-SX). Celles d'une
+                                    // ligne ou d'un tronçon, même nommant l'arrêt, sont sur la page
+                                    // de la ligne ; son départ porte un repère.
+                                    SituationsCard(situations: OJPSituations.shared.situations(for: stopEvents.map(\.situationIDs))
+                                                    .filter { $0.concernsStopsOnly && $0.concerns(stop: stopSloid) },
+                                                   limit: 2)
+                                        .padding(.horizontal, 15)
+                                        .padding(.bottom, 8)
                                     if viewLineSorted {
                                         ForEach(filteredStopEvents.keys.sorted(by: lineGroupPrecedes), id: \.self) { key in
                                             SortedStopEventsView(key: key, filteredStopEvents: filteredStopEvents, groupedStopEvents: groupedStopEvents, showTime: $showTime, previousLineRef: .constant(previousLineRef), selectedJourneyRef: selectedJourneyRef, stopName: stopName, stopSloid: stopSloid,

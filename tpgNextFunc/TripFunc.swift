@@ -71,6 +71,8 @@ public struct TripLeg: Identifiable, Hashable, Encodable, Decodable {
     public var attributeCodes: [String]? = nil
     /// Le sous-mode d'un bus (`BusSubmode`) : `demandAndResponseBus` pour un bus à la demande.
     public var busSubmode: String? = nil
+    /// Les perturbations qui touchent la course (`SituationFullRef`), à lire dans `OJPSituations`.
+    public var situationIDs: [String]? = nil
 //    var legTrack: [CLLocationCoordinate2D]
 
     /// Course touchée par un incident : des arrêts sont sautés (voir `LegIntermediate.notServiced`).
@@ -210,6 +212,7 @@ public func parseTripEvents(from data: Data, startCoordinate: Coordinates, endCo
                              endCode: endCode, geoDeparture: geoDeparture, geoArrival: geoArrival, transfers: "", legs: [])
     let parser = TripEventParser(template: template)
     parser.parse(data)
+    OJPSituations.shared.record(from: data)
     if let error = parser.error {
         throw error
     }
@@ -281,6 +284,7 @@ public func fetchTrips(with departureStop: Stop?, with departureGeoPosition: Geo
     <OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0">
         <OJPRequest>
             <siri:ServiceRequest>
+                \(OJPLanguage.contextXML())
                 <siri:RequestTimestamp>\(requestTimestamp)</siri:RequestTimestamp>
                 <siri:RequestorRef>tpgNext</siri:RequestorRef>
                 <OJPTripRequest>

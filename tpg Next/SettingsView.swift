@@ -26,6 +26,8 @@ struct SettingsView: View {
     @AppStorage(SettingKey.appIcon) private var storedAppIcon = AppIconChoice.classique.rawValue
     @AppStorage(SettingKey.lineColoredShadows) private var lineColoredShadows = false
     @AppStorage(SettingKey.mapTab) private var mapTab = false
+    @AppStorage(SettingKey.homeTrafficButton) private var homeTrafficButton = false
+    @AppStorage(SettingKey.lineOperators) private var lineOperators = LineOperatorChoice.defaultValue
     @Environment(SavedTripsModel.self) private var savedTripsModel
     @Environment(FavoritesViewModel.self) private var favoritesViewModel
     @Environment(FavoritePlacesModel.self) private var favoritePlaces
@@ -36,6 +38,8 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                // L'aide en tête : en bas, après huit sections, personne ne la voyait.
+                helpSection
                 homeSection
                 departuresSection
                 regularTripsSection
@@ -43,7 +47,6 @@ struct SettingsView: View {
                 syncSection
                 appearanceSection
                 tabsSection
-                helpSection
                 Text(verbatim: Self.version)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -69,7 +72,10 @@ struct SettingsView: View {
     // MARK: Sections
 
     private var homeSection: some View {
-        CardSection("Accueil") {
+        // Seulement si le transporteur fait partie des lignes choisies.
+        let trafficPage = OperatorTrafficPage.page(forStoredOperators: lineOperators)
+        return CardSection("Accueil",
+                           footer: trafficPage.map { Text("L'info trafic \($0.name) reste toujours disponible dans l'onglet Explorer.") }) {
             choice("Départs affichés", selection: $homeFavorites, first: "Arrêts proches", second: "Favoris")
             CardDivider(inset: 0)
             CardLink(.homeLayout) {
@@ -84,6 +90,12 @@ struct SettingsView: View {
             CardLink(.favoritePlacesOrder) {
                 SettingsRow("Lieux favoris", systemImage: "mappin",
                             value: favoritePlaces.places.count, showsChevron: true)
+            }
+            if let page = trafficPage {
+                CardDivider()
+                Toggle(isOn: $homeTrafficButton) {
+                    SettingsRow("Bouton Info trafic \(page.name)", systemImage: "exclamationmark.bubble")
+                }
             }
         }
     }
@@ -209,7 +221,7 @@ struct SettingsView: View {
     private var helpSection: some View {
         CardSection("Aide") {
             CardLink(.userGuide) {
-                SettingsRow("Guide d'utilisation", subtitle: "Tout ce que l'app sait faire, à essayer du doigt.",
+                SettingsRow("Guide d'utilisation", subtitle: "L'essentiel, et ce qui ne se voit pas.",
                             systemImage: "book.pages.fill", showsChevron: true)
             }
             CardDivider()
@@ -260,9 +272,23 @@ struct SettingsView: View {
 struct FavoritesOrderView: View {
     @Environment(StopStore.self) var stopStore
     @Environment(FavoritesViewModel.self) var favoritesViewModel
+    @State private var adding: FavoriteKind?
 //    @Binding var orderFavorites: Bool
     
     var body: some View {
+        Group {
+            if favoritesViewModel.favoriteStops.isEmpty {
+                VStack(spacing: 16) {
+                    Text("Vos arrêts favoris apparaissent sur l'accueil, avec leurs prochains départs.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    AddFavoriteButton("Ajouter un arrêt") { adding = .stops }
+                        .frame(maxWidth: 240)
+                }
+                .padding(30)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            } else {
                 List {
                     ForEach(favoritesViewModel.favoriteStops) { favorite in
                             SmallStopTitleView(stopName: favorite.name)
@@ -295,6 +321,16 @@ struct FavoritesOrderView: View {
 //                        }
 //                        .padding(.leading, 5)
 //                }
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { adding = .stops } label: {
+                    Label("Ajouter des arrêts", systemImage: "plus")
+                }
+            }
+        }
+        .addingFavorites($adding)
     }
 }
 

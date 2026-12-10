@@ -19,6 +19,7 @@ struct ScheduledNotificationsSheet: View {
     var body: some View {
         NavigationStack {
             ScheduledNotifications(previewAutomatic: previewAutomatic)
+                .appRouteDestinations()
                 .navigationTitle("Rappels prévus")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -56,8 +57,13 @@ struct ScheduledNotifications: View {
         let live = liveActivities.live.sorted { $0.value.state.arrival < $1.value.state.arrival }
         Group {
             if manual.isEmpty && automatic.isEmpty && live.isEmpty {
-                ContentUnavailableView("Aucun rappel programmé", systemImage: "bell.slash",
-                                       description: Text("Appuyez longuement sur un départ, sur la page d'un arrêt, pour être prévenu avant son passage."))
+                ContentUnavailableView {
+                    Label("Aucun rappel programmé", systemImage: "bell.slash")
+                } description: {
+                    Text("Appuyez longuement sur un départ, sur la page d'un arrêt, pour être prévenu avant son passage.")
+                } actions: {
+                    GuideHelpLink(topic: "notifications")
+                }
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
@@ -79,6 +85,8 @@ struct ScheduledNotifications: View {
                                 }
                             }
                         }
+                        GuideHelpLink(topic: "notifications")
+                            .padding(.horizontal, 8)
                     }
                     .padding()
                 }

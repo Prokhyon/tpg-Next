@@ -15,11 +15,13 @@ struct UserGuideView: View {
     @State private var query = ""
     @State private var showsTour = false
 
+    private var groups: [GuideGroup] { UserGuide.groups }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if query.isEmpty {
-                    Text("Tout ce que l'app sait faire, page par page. Les encadrés à la main se touchent : essayez-les !")
+                    Text("L'essentiel de l'app, et ce qui ne se voit pas au premier coup d'œil. Les encadrés à la main se touchent : essayez-les !")
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 8)
                     CardSection {
@@ -32,7 +34,7 @@ struct UserGuideView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    ForEach(UserGuide.groups) { group in
+                    ForEach(groups) { group in
                         CardSection(group.title) {
                             ForEach(Array(group.topics.enumerated()), id: \.element.id) { index, topic in
                                 if index > 0 {
@@ -63,7 +65,7 @@ struct UserGuideView: View {
     }
 
     @ViewBuilder private var searchResults: some View {
-        let results = UserGuide.search(query)
+        let results = UserGuide.search(query, in: groups)
         if results.isEmpty {
             ContentUnavailableView.search(text: query)
         } else {
@@ -231,7 +233,7 @@ extension UserGuide {
 
     /// Les points dont le titre ou le texte contient la recherche, sans tenir compte des
     /// majuscules ni des accents ; toute la rubrique quand son titre correspond.
-    static func search(_ query: String) -> [SearchResult] {
+    static func search(_ query: String, in groups: [GuideGroup] = groups) -> [SearchResult] {
         let words = query.split(separator: " ").map(String.init)
         guard !words.isEmpty else { return [] }
         func matches(_ text: String) -> Bool {

@@ -9,15 +9,22 @@ name: Données
 
 on:
   schedule:
-    # Le 1er de chaque mois, et le lendemain du changement d'horaire de décembre.
+    # Le 1er de chaque mois, et après le changement d'horaire de décembre. Le 1er décembre, les
+    # lignes et les couleurs sont déjà celles de l'horaire qui arrive (Scripts/timetable.py).
+    # Chaque mois, seules les lignes nouvelles sont demandées à search.ch ; le 15 décembre, tout
+    # est redemandé (environ 3 000 requêtes) : c'est là que les couleurs changent.
     - cron: "23 4 1 * *"
     - cron: "23 4 15 12 *"
   workflow_dispatch:
     inputs:
       colors:
-        description: "Relever aussi les couleurs (environ une heure)"
+        description: "Relever aussi les couleurs des lignes nouvelles"
         type: boolean
         default: true
+      full:
+        description: "Redemander toutes les couleurs (environ 3 000 requêtes, une heure)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,8 +46,10 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.colors
         continue-on-error: true
         shell: bash
+        env:
+          FULL: ${{ github.event.schedule == '23 4 15 12 *' || inputs.full }}
         run: |
-          python3 -u Scripts/line-colors.py 2>&1 | tee -a update.log \
+          python3 -u Scripts/line-colors.py $([ "$FULL" = true ] && echo --full) 2>&1 | tee -a update.log \
             || { echo "Échec du relevé des couleurs : LineColors.json conservé." | tee -a update.log; exit 1; }
 
       - name: Ouvrir la pull request

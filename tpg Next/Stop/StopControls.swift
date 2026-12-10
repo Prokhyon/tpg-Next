@@ -86,6 +86,9 @@ struct StopBottomBar: View {
     var isShifted = false
     var isTimeOpen = false
     var chooseTime: (() -> Void)?
+    /// Le guide n'en montre qu'une moitié : celle à essayer.
+    var showsSortAndFilter = true
+    var showsTimeShift = true
     // Le filtre rebondit quand il s'allume et tremble quand il s'éteint.
     @State private var filterOn = false
     @State private var filterOff = false
@@ -93,6 +96,7 @@ struct StopBottomBar: View {
     /// Dans le `GlassEffectContainer` de la barre (voir `StopView`), avec la capsule du filtre.
     var body: some View {
         HStack {
+            if showsSortAndFilter {
                 GlassBarGroup {
                     GlassBarButton("Trier par ligne", isActive: isGroupedByLine) {
                         isGroupedByLine.toggle()
@@ -107,9 +111,12 @@ struct StopBottomBar: View {
                             .symbolEffect(.wiggle, value: filterOff)
                     }
                 }
-                Spacer()
+            }
+            Spacer()
+            if showsTimeShift {
                 TimeShiftButtons(moveTime: moveTime, isShifted: isShifted, isClockOpen: isTimeOpen,
                                  chooseTime: chooseTime)
+            }
         }
         .padding(.horizontal)
         .padding(.bottom, 8)
@@ -553,25 +560,32 @@ struct StopFloatingControls: View {
     @Binding var showsFilters: Bool
     @Binding var isFiltered: Bool
     let moveTime: (_ earlier: Bool) -> Void
+    /// Le guide n'en montre qu'une moitié : celle à essayer.
+    var showsSortAndFilter = true
+    var showsTimeShift = true
 
     var body: some View {
         HStack {
-            // Chaque bouton occupe un carré de la hauteur de la capsule : les symboles sont
-            // centrés, et la pastille du filtre actif est à la même distance du bord partout.
-            HStack(spacing: 0) {
-                Button(action: toggleGrouping) {
-                    Image(systemName: isGroupedByLine ? "text.justify" : "rectangle.grid.1x2.fill")
-                        .contentTransition(.symbolEffect(.replace.upUp.byLayer))
-                        .foregroundStyle(.foreground)
-                        .floatingControlSquare()
-                }
+            if showsSortAndFilter {
+                // Chaque bouton occupe un carré de la hauteur de la capsule : les symboles sont
+                // centrés, et la pastille du filtre actif est à la même distance du bord partout.
+                HStack(spacing: 0) {
+                    Button(action: toggleGrouping) {
+                        Image(systemName: isGroupedByLine ? "text.justify" : "rectangle.grid.1x2.fill")
+                            .contentTransition(.symbolEffect(.replace.upUp.byLayer))
+                            .foregroundStyle(.foreground)
+                            .floatingControlSquare()
+                    }
 
-                Filterbutton(filterLines: $showsFilters, viewLineFiltered: $isFiltered)
-            }
-            .tpgSurface(interactive: true, legacy: .thinMaterial)
-            Spacer()
-            AdjustTimeButton(moveTime: moveTime)
+                    Filterbutton(filterLines: $showsFilters, viewLineFiltered: $isFiltered)
+                }
                 .tpgSurface(interactive: true, legacy: .thinMaterial)
+            }
+            Spacer()
+            if showsTimeShift {
+                AdjustTimeButton(moveTime: moveTime)
+                    .tpgSurface(interactive: true, legacy: .thinMaterial)
+            }
         }
         .padding(.horizontal)
         .foregroundStyle(.primary)
