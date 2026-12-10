@@ -48,7 +48,7 @@ struct WhatsNew {
                  description: "Le réseau, vos recherches récentes et les arrêts proches dès l'ouverture, avec le champ de recherche en haut"),
             Item(systemImage: "arrow.triangle.2.circlepath",
                  title: "Données à jour",
-                 description: "Arrêts, lignes et couleurs des lignes de toute la Suisse au 1er décembre 2026")
+                 description: "Arrêts de toute la Suisse au 1er décembre 2026 ; lignes et couleurs de l'horaire 2027, en vigueur dès le 13 décembre")
         ]
     )
 

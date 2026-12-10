@@ -3347,24 +3347,24 @@
         }
       }
     },
-    "Arrêts, lignes et couleurs des lignes de toute la Suisse au 1er décembre 2026" : {
+    "Arrêts de toute la Suisse au 1er décembre 2026 ; lignes et couleurs de l'horaire 2027, en vigueur dès le 13 décembre" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haltestellen, Linien und Linienfarben der ganzen Schweiz, Stand 1. Dezember 2026"
+            "value" : "Haltestellen der ganzen Schweiz, Stand 1. Dezember 2026; Linien und Linienfarben des Fahrplans 2027, gültig ab 13. Dezember"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stops, lines and line colors across Switzerland as of December 1, 2026"
+            "value" : "Stops across Switzerland as of December 1, 2026; lines and line colors for the 2027 timetable, valid from December 13"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stops, lines and line colours across Switzerland as of 1 December 2026"
+            "value" : "Stops across Switzerland as of 1 December 2026; lines and line colours for the 2027 timetable, valid from 13 December"
           }
         }
       }
