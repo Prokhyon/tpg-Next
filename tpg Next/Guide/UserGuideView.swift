@@ -12,19 +12,16 @@ import tpgNextFunc
 /// Les rubriques du guide, par groupe, en cartes comme le reste de l'app, et une recherche
 /// dans tous les points.
 struct UserGuideView: View {
-    /// TEMPORAIRE : l'ancien guide (1.2), pour comparer pendant les essais de 1.2.1.
-    var legacy = false
     @State private var query = ""
     @State private var showsTour = false
 
-    private var groups: [GuideGroup] { legacy ? UserGuideLegacy.groups : UserGuide.groups }
+    private var groups: [GuideGroup] { UserGuide.groups }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if query.isEmpty {
-                    Text(legacy ? "Tout ce que l'app sait faire, page par page. Les encadrés à la main se touchent : essayez-les !"
-                         : "L'essentiel de l'app, et ce qui ne se voit pas au premier coup d'œil. Les encadrés à la main se touchent : essayez-les !")
+                    Text("L'essentiel de l'app, et ce qui ne se voit pas au premier coup d'œil. Les encadrés à la main se touchent : essayez-les !")
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 8)
                     CardSection {
@@ -59,7 +56,7 @@ struct UserGuideView: View {
             .padding(.bottom, 30)
         }
         .readableScrollContent()
-        .navigationTitle(legacy ? "Ancien guide" : "Guide d'utilisation")
+        .navigationTitle("Guide d'utilisation")
         .searchable(text: $query, prompt: "Rechercher dans le guide")
         .sheet(isPresented: $showsTour) {
             GuideTourView { showsTour = false }

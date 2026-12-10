@@ -49,8 +49,6 @@ enum AppRoute: Hashable {
     case liveTripMap(key: String)
     /// Le guide d'utilisation.
     case userGuide
-    /// TEMPORAIRE : l'ancien guide (1.2), pour comparer pendant les essais de 1.2.1.
-    case userGuideLegacy
     /// L'usage des clés OJP et les échecs vus par cet appareil.
     case apiDiagnostics
     /// Une rubrique du guide ; `entry` : le point à montrer (depuis la recherche du guide).
@@ -129,8 +127,6 @@ struct AppRouteDestination: View {
             AppIconSettingsView()
         case .userGuide:
             UserGuideView()
-        case .userGuideLegacy:
-            UserGuideView(legacy: true)
         case .apiDiagnostics:
             APIDiagnosticsView()
         case let .userGuideTopic(id, entry):

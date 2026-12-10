@@ -61,7 +61,7 @@ struct GuideLink {
 
 enum UserGuide {
     static func topic(id: String) -> GuideTopic? {
-        (groups + UserGuideLegacy.groups).lazy.flatMap(\.topics).first { $0.id == id }
+        groups.lazy.flatMap(\.topics).first { $0.id == id }
     }
 
     static let groups: [GuideGroup] = [
