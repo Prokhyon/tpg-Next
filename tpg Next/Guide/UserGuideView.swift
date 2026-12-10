@@ -201,6 +201,14 @@ private struct GuideEntryRow: View {
                     Text(entry.text)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    ForEach(entry.legend) { symbol in
+                        HStack(spacing: 10) {
+                            Image(systemName: symbol.systemImage)
+                                .foregroundStyle(symbol.tint)
+                                .frame(width: 24)
+                            Text(symbol.title)
+                        }
+                    }
                 }
                 .accessibilityElement(children: .combine)
                 if let link = entry.link {
@@ -244,7 +252,7 @@ extension UserGuide {
                 return SearchResult(topic: topic, entries: topic.entries)
             }
             let entries = topic.entries.filter {
-                matches(String(localized: $0.title) + " " + String(localized: $0.text))
+                matches(([$0.title, $0.text] + $0.legend.map(\.title)).map { String(localized: $0) }.joined(separator: " "))
             }
             return entries.isEmpty ? nil : SearchResult(topic: topic, entries: entries)
         }

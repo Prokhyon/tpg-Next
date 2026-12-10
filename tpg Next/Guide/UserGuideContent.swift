@@ -21,6 +21,7 @@
 //
 
 import SwiftUI
+import tpgNextFunc
 
 struct GuideGroup: Identifiable {
     let title: LocalizedStringResource
@@ -49,8 +50,19 @@ struct GuideEntry: Identifiable {
     var link: GuideLink? = nil
     /// Une démonstration à essayer sous le texte (GuideDemos.swift).
     var demo: GuideDemo? = nil
+    /// Des symboles de l'app sous le texte, chacun suivi de son nom.
+    var legend: [GuideSymbol] = []
 
     var id: String { String(localized: title) }
+}
+
+/// Un symbole tel que l'app l'affiche, et ce qu'il veut dire.
+struct GuideSymbol: Identifiable {
+    let systemImage: String
+    let tint: Color
+    let title: LocalizedStringResource
+
+    var id: String { systemImage }
 }
 
 /// Un bouton sous le point, vers l'écran dont il parle.
@@ -182,8 +194,14 @@ enum UserGuide {
         summary: "Suppressions, déviations, travaux : où les voir.",
         entries: [
             GuideEntry(systemImage: "list.bullet",
-                       title: "Sur les départs",
-                       text: "Un départ barré est supprimé. Un repère orange signale un parcours modifié, des arrêts non desservis ou un horaire exceptionnel ; ⓘ, une perturbation annoncée."),
+                       title: "Les symboles des départs",
+                       text: "Un départ barré est supprimé.",
+                       legend: [
+                           GuideSymbol(systemImage: JourneyMarkSymbol.routeChanged, tint: .orange, title: "Parcours modifié"),
+                           GuideSymbol(systemImage: JourneyMarkSymbol.exceptional, tint: .orange, title: "Horaire exceptionnel"),
+                           GuideSymbol(systemImage: "exclamationmark.triangle.fill", tint: .orange, title: "Incident"),
+                           GuideSymbol(systemImage: "info.circle.fill", tint: .secondary, title: "Perturbation annoncée"),
+                       ]),
             GuideEntry(systemImage: "exclamationmark.triangle.fill",
                        title: "Perturbations annoncées",
                        text: "Travaux, déviations, service restreint : publiés par les transporteurs, ils apparaissent sur les itinéraires, les courses, vos trajets, le widget et la montre. Touchez « Perturbation annoncée » pour le détail."),
