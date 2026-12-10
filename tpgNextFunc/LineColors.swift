@@ -102,6 +102,9 @@ public struct LineColors {
             "L": lineOrange,
             "E+": .black,
             "G+": .black,
+            // Dès le 13.12.2026, E+ devient 30+ et G+ 35+ (hors ATLAS, donc hors LineColors.json).
+            "30+": .black,
+            "35+": .black,
         ]
     static let sbbColors: [String: Color] = [
         "RL1": .red,

@@ -2,21 +2,28 @@
 """Régénère tpgNextFunc/Stops Database/Lines.json depuis le registre national (ATLAS).
 
 Deux jeux de données publics, sans clé, sur https://data.opentransportdata.swiss :
-- « line-v2 » : les lignes en vigueur aujourd'hui (« actual-date-line.csv ») ;
-- « business-organisation-v2 » : les transporteurs (« actual-date-business-organisation.csv »).
+- « line-v2 » : toutes les versions des lignes (« full-line.csv ») ;
+- « business-organisation-v2 » : celles des transporteurs (« full-business-organisation.csv »).
+
+On garde les versions valables à la date de référence (Scripts/timetable.py) : aujourd'hui, ou en
+décembre le changement d'horaire qui arrive. Le 13.12.2026, la ligne tpg A (101 dans ATLAS)
+devient 36, E devient 30, G 35 et L 76.
 
 Les adresses des fichiers changent : elles sont relevées sur la page de chaque jeu de données.
 À relancer avec les autres scripts (Scripts/update-data.sh), à chaque horaire annuel ou quand une
 ligne change :
 
-    python3 Scripts/lines-from-atlas.py
+    python3 Scripts/lines-from-atlas.py [--date AAAA-MM-JJ]
 """
+import argparse
 import csv
 import io
 import json
 import pathlib
 import re
 import urllib.request
+
+from timetable import reference_date
 
 SITE = "https://data.opentransportdata.swiss"
 OUTPUT = pathlib.Path(__file__).resolve().parent.parent / "tpgNextFunc" / "Stops Database" / "Lines.json"
@@ -45,12 +52,22 @@ def csv_rows(dataset, filename):
     return list(csv.DictReader(io.StringIO(fetch(match.group(0))), delimiter=";"))
 
 
+def valid_on(rows, date):
+    """Les versions en vigueur le `date` (validFrom et validTo inclus, « 2026-12-13 »)."""
+    day = date.isoformat()
+    return [row for row in rows if row["validFrom"] <= day <= row["validTo"]]
+
+
 def main():
-    organisations = {row["sboid"]: row for row in csv_rows("business-organisation-v2",
-                                                           "actual-date-business-organisation.csv")}
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--date", help="les lignes valables ce jour-là (AAAA-MM-JJ)")
+    date = reference_date(parser.parse_args().date)
+    print(f"Lignes au {date:%d.%m.%Y}")
+    organisations = {row["sboid"]: row for row in valid_on(csv_rows("business-organisation-v2",
+                                                                     "full-business-organisation.csv"), date)}
     lines = []
     used = set()
-    for row in csv_rows("line-v2", "actual-date-line.csv"):
+    for row in valid_on(csv_rows("line-v2", "full-line.csv"), date):
         organisation = organisations.get(row["businessOrganisation"])
         number = (row["number"] or "").strip()
         # « 91-92 » : une concession de zone, pas une ligne (91 et 92 figurent à part).
@@ -79,7 +96,7 @@ def main():
             "ojpRef": f"ojp:{organisation['organisationNumber']}",
         })
     lines.sort(key=lambda line: (line["operator"], line["number"]))
-    operators.sort(key=lambda operator: operator["name"].lower())
+    operators.sort(key=lambda operator: (operator["name"].lower(), operator["id"]))
     before = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {"lines": []}
     # Un registre qui fond d'un coup trahit un jeu de données incomplet : on ne l'écrit pas.
     if len(lines) < 0.95 * len(before["lines"]):
