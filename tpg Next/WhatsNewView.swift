@@ -34,7 +34,7 @@ struct WhatsNew {
     static let current: WhatsNew? = WhatsNew(
         id: "1.2.1",
         items: [
-            Item(systemImage: "exclamationmark.triangle.fill",
+            Item(systemImage: "info.circle.fill",
                  title: "Perturbations annoncées",
                  description: "Travaux, déviations et service restreint annoncés par les transporteurs : sur vos itinéraires, les lignes, vos trajets, le widget et l'Apple Watch"),
             Item(systemImage: "exclamationmark.bubble.fill",
