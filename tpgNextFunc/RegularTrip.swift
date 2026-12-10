@@ -42,7 +42,7 @@ public enum Weekday: Int, Codable, CaseIterable, Comparable, Identifiable {
             guard let day = calendar.date(byAdding: .day, value: offset, to: startOfDay),
                   let weekday = Weekday(calendarWeekday: calendar.component(.weekday, from: day)),
                   weekdays.contains(weekday),
-                  let time = calendar.date(byAdding: .minute, value: minuteOfDay, to: day),
+                  let time = calendar.date(minuteOfDay: minuteOfDay, on: day),
                   time > date else { return nil }
             return time
         }.first
@@ -57,6 +57,16 @@ extension Calendar {
         calendar.firstWeekday = 2
         return calendar
     }()
+
+    /// `minuteOfDay` (minutes depuis minuit) ce jour-là, lue sur l'horloge : 15:46 reste 15:46.
+    /// Compter les minutes écoulées depuis minuit décalait d'une heure les jours de changement
+    /// d'heure, qui durent 23 ou 25 heures. Au-delà de 1440 minutes, le lendemain (et ainsi de suite).
+    public func date(minuteOfDay: Int, on day: Date) -> Date? {
+        let days = Int((Double(minuteOfDay) / 1440).rounded(.down))
+        let minutes = minuteOfDay - days * 1440
+        guard let base = date(byAdding: .day, value: days, to: startOfDay(for: day)) else { return nil }
+        return date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: base)
+    }
 
     /// « 2026-09-19 », dans le fuseau du calendrier.
     public func dayKey(for date: Date) -> String {
@@ -251,7 +261,7 @@ public struct RegularTrip: Identifiable, Codable, Hashable {
             let recipe = recipe(for: key, calendar: calendar)
             // L'itinéraire choisi donne son heure exacte, même s'il passe minuit.
             guard let target = dayOverrides?[key]?.anchorDate(anchor, timetabled: true)
-                    ?? calendar.date(byAdding: .minute, value: minuteOfDay, to: day) else { return nil }
+                    ?? calendar.date(minuteOfDay: minuteOfDay, on: day) else { return nil }
             let occurrence = RegularTripOccurrence(trip: recipe, day: key, target: target)
             return occurrence.plannedArrival > date ? occurrence : nil
         }

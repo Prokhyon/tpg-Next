@@ -284,7 +284,7 @@ struct NewRegularTripView: View {
         let calendar = Calendar.swissTransit
         let today = calendar.startOfDay(for: AppClock.now())
         return Binding {
-            calendar.date(byAdding: .minute, value: minuteOfDay, to: today) ?? today
+            calendar.date(minuteOfDay: minuteOfDay, on: today) ?? today
         } set: { date in
             let components = calendar.dateComponents([.hour, .minute], from: date)
             minuteOfDay = (components.hour ?? 0) * 60 + (components.minute ?? 0)
